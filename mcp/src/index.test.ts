@@ -315,7 +315,7 @@ describe('dingcard-mcp tool layer', () => {
     const both = await call<{ ok: boolean; error: string }>(client, 'inspect_document', { documentId: 'doc_1', document: {} })
     expect(both.error).toContain('只给')
     const unreadable = await call<{ ok: boolean; error: string }>(client, 'inspect_document', { documentPath: '/nonexistent/cards.json' })
-    expect(unreadable.error).toContain('/nonexistent/cards.json')
+    expect(unreadable.error.replace(/\\/g, '/')).toContain('/nonexistent/cards.json')
     await client.close()
   })
 

@@ -3,7 +3,7 @@
 - 日期：2026-07-25（2026-07-26 补充平台刊头）
 - 分支：`feature/template-center`
 - 状态：v15 模板与三套模板复用的 v20 社交平台刊头均已确认
-- 视觉基准：[三套模板预览](../../assets/markdown-template-redesign-v15.png)
+- 视觉基准：[三套模板预览](../../../assets/markdown-template-redesign-v15.png)
 
 ## 1. 背景
 

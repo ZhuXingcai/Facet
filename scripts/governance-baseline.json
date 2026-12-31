@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-29",
+  "note": "Ratchet baseline: metrics may stay flat or decrease; regressions fail govern:check.",
+  "metrics": {
+    "sourceFilesOver400Lines": 49,
+    "silentCatches": 40,
+    "staleEslintDisables": 4,
+    "tsAnyAndIgnore": 1,
+    "e2eHardWaits": 3
+  }
+}

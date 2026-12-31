@@ -1,5 +1,7 @@
 # 0.19.0 发布验证
 
+> 历史基线档案：本文件记录 `v0.19.0` 首次单镜像发布验证契约，由 `scripts/release-readiness.test.mjs` 锚定。当前版本（`v0.64.0`）及后续发布的变更与验证状态请查看 `CHANGELOG.md` 与 GitHub Actions CI。
+
 - 验证日期：2026-09-27
 - 版本标签：`v0.19.0`（指向 `68d20f8`）
 - Commit under test：`68d20f8f8100faea902f3c984ae3573184b53b6c`

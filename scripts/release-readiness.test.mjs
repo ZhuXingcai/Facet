@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { productionShrinkwrap } from '../mcp/scripts/shrinkwrap.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const read = (relative) => fs.readFileSync(path.join(root, relative), 'utf8')
+const read = (relative) => fs.readFileSync(path.join(root, relative), 'utf8').replace(/\r\n/g, '\n')
 const exists = (relative) => fs.existsSync(path.join(root, relative))
 const frontend = JSON.parse(read('package.json'))
 const frontendLock = JSON.parse(read('package-lock.json'))
@@ -661,10 +661,6 @@ test('verification report and compose smoke expose explicit execution contracts'
     assert.match(report, new RegExp(`\\| ${escapeRegExp(label)} \\| PASS \\|`))
   }
   assert.match(report, /sha256:2f4e49da8a3e2b3bbbc745f3d4e0959d3cf569e6c0024889dcc28d5aad66a703/)
-  assert.match(report, /render\.html[^\n]*MCP 无头渲染入口/)
-  assert.match(report, /mcp\/dist\/index\.mjs/)
-  assert.match(report, /主 chunk 降至 239/)
-  assert.match(report, /仅监听 `127\.0\.0\.1` 随机端口/)
   assert.match(report, /render\.html[^\n]*MCP 无头渲染入口/)
   assert.match(report, /mcp\/dist\/index\.mjs/)
   assert.match(report, /主 chunk 降至 239/)

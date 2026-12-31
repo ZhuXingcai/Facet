@@ -100,23 +100,29 @@ npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 | 命令 | 用途 |
 |---|---|
 | `npm run dev` | 启动 Vite 开发服务器。 |
+| `npm run typecheck` | 运行 TypeScript 静态类型检查（`tsc --noEmit`）。 |
 | `npm run build` | 运行 TypeScript 检查并生成生产构建。 |
 | `npm run preview` | 本地预览生产构建。 |
-| `npm test` | 依次运行前端单元、后端、MCP 和完整 E2E。 |
+| `npm run verify:local` | **推荐本地门禁**：一键顺序执行类型检查、前端/MCP/后端单测与构建、后端 HTTP 冒烟、发布契约测试与代码治理棘轮检查（不触发全量 E2E）。 |
+| `npm run govern:check` | 运行代码质量巡检与棘轮基线检查（拦截新增超长源码文件、静默吞错、废弃 `eslint-disable`、`any` 与 E2E 硬等待）。 |
+| `npm run govern:update-baseline` | 在偿还存量债务后刷新 `scripts/governance-baseline.json` 基线。 |
+| `npm test` | 依次运行前端单元、后端、MCP 和 `test:e2e`（本地因 `e2e-guard` 拒绝全量 E2E 会终止；本地全量回归请用 `npm run verify:local`）。 |
 | `npm run test:unit` | 运行前端 Vitest。 |
 | `npm run test:unit:watch` | 以监听模式运行前端单元测试。 |
-| `npm run test:server` | 运行后端 Node 测试。 |
+| `npm run test:server` | 运行后端 Node 测试（跨平台自动发现 `server/src/` 下所有 `*.test.*`）。 |
 | `node server/smoke-test.mjs` | 启动临时真实后端并验证 HTTP 契约。 |
 | `npm run test:mcp` | 运行 MCP 包单元测试（模板、文档校验、动作归约、静态服务器、协议层）。 |
 | `npm run test:mcp:render` | 运行 MCP 真实浏览器渲染管线测试（模板文档 → PNG）。 |
 | `npm run mcp` | 以 stdio 启动 dingcard-mcp 服务器，供 MCP 客户端接入。 |
-| `npm run test:e2e` | 运行 LocalStore E2E 与编辑器验收。 |
+| `npm run test:e2e` | 经 `scripts/e2e-guard.mjs` 闸门运行 LocalStore E2E 与编辑器验收（本地须带 `-g`）。 |
 | `npm run test:e2e:headed` | 在可见浏览器中运行 E2E。 |
 | `npm run test:acceptance` | 仅运行编辑器关键验收旅程。 |
 | `npm run test:integration` | 运行真实 Fastify + RemoteStore 集成套件。 |
 | `node --test scripts/release-readiness.test.mjs` | 检查发布文档、CI 和验证记录契约。 |
 
 本地的 E2E 一次只跑指定的用例：`npm run test:e2e -- e2e/<spec 文件> -g "用例名"`。`scripts/e2e-guard.mjs` 会拒绝不带 `-g` 的完整套件，机器负载高时也会先拒绝；完整套件在 CI 上跑（那里设置了 `DINGCARD_FULL_E2E=1`）。
+
+> **Git Worktree 提示**：使用并行 Worktree 开发时，`.gitignore` 已兼容将主仓库的 `node_modules` 软链/目录联接（Windows 可用 `mklink /J`）复用到子 Worktree，避免重复安装或触发 `npx` 联网拉取错误版本。
 
 后端自身还提供 `npm --prefix server start`、`npm --prefix server run dev` 和 `npm --prefix server test`。
 
