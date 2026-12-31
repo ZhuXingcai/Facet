@@ -7083,7 +7083,7 @@ export function FreeformWorkspace({
                 <CloseIcon />
               </button>
             </div>
-            <FreeformStylePanel onRestyle={restyleDeck} />
+            <FreeformStylePanel document={doc} onRestyle={restyleDeck} />
           </aside>
         )}
 

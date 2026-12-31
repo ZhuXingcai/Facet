@@ -754,6 +754,12 @@ export type FreeformAction =
       palette?: string
       /** A curated font set id (FONT_SETS): its heading font for large text, its body font for the rest. */
       fontSet?: string
+      /** Optional 0..3 role shuffle index when repeating a palette. */
+      shuffleSeed?: number
+      /** Custom brand palette applied via the same OKLab & WCAG pipeline. */
+      customPalette?: { background: string; text: string; accents: readonly string[] }
+      /** Custom heading/body font pair applied via the same HEADING_SCALE pipeline. */
+      customFontSet?: { heading: string; body: string }
       /** #RRGGBB → #RRGGBB, keyed by the colours the deck has now; wins over the palette. */
       colors?: Record<string, string>
       /** Font family → font family, keyed by the families the deck has now; wins over the font set. */

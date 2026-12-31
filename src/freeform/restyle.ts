@@ -4,6 +4,11 @@
 // panel and the MCP server (document/restyle) share it.
 
 import { isHexColor } from './paint'
+import {
+  adaptivePatternColor,
+  shufflePaletteColors,
+  type PaletteColors,
+} from './restyleShuffle'
 import type {
   ColorPaint,
   FreeformDocument,
@@ -77,6 +82,12 @@ export const STYLE_LOOKS: readonly StyleLook[] = [
 export interface RestyleRequest {
   palette?: string
   fontSet?: string
+  /** Optional 0..3 variant index for cycling palette role assignments (Shuffle). */
+  shuffleSeed?: number
+  /** Custom palette (e.g. from a user Brand Kit); takes precedence over `palette`. */
+  customPalette?: PaletteColors
+  /** Custom heading/body font pair (e.g. from a user Brand Kit); takes precedence over `fontSet`. */
+  customFontSet?: { heading: string; body: string }
   /** #RRGGBB → #RRGGBB, keyed by the colours the document has now. */
   colors?: Record<string, string>
   /** Font family → font family, keyed by the families the document has now. */
@@ -173,12 +184,17 @@ function recolorPaint<T extends ColorPaint>(paint: T, recolor: Recolor): T {
 }
 
 /** Page backgrounds and shape fills: colour paints change, pictures and "none" don't. */
-function recolorFill<T extends SlideBackground>(fill: T, recolor: Recolor): T {
+function recolorFill<T extends SlideBackground>(fill: T, recolor: Recolor, adaptPattern = false): T {
   if (fill.type === 'transparent' || fill.type === 'image') return fill
-  // A patterned page recolours only its flat base; the motif keeps its colour.
+  // A patterned page recolours its flat base; under a palette swap, adapt the motif colour so it stays legible.
   if (fill.type === 'pattern') {
     const color = recolor(fill.color)
-    return color === fill.color ? fill : { ...fill, color }
+    const patternColor = adaptPattern && color !== fill.color
+      ? adaptivePatternColor(color)
+      : fill.patternColor
+    return color === fill.color && patternColor === fill.patternColor
+      ? fill
+      : { ...fill, color, patternColor }
   }
   const recolored = recolorPaint(fill, recolor)
   return (recolored === fill ? fill : recolored) as T
@@ -281,11 +297,11 @@ function recolorNode(node: FreeformSceneNode, recolor: Recolor): FreeformSceneNo
   }
 }
 
-function recolorDocument(document: FreeformDocument, recolor: Recolor): FreeformDocument {
+function recolorDocument(document: FreeformDocument, recolor: Recolor, adaptPattern = false): FreeformDocument {
   const slides = document.slides.map((slide) => {
     const nodes = slide.nodes.map((node) => recolorNode(node, recolor))
     return patched(slide, {
-      background: recolorFill(slide.background, recolor),
+      background: recolorFill(slide.background, recolor, adaptPattern),
       ...(nodes.some((node, index) => node !== slide.nodes[index]) ? { nodes } : {}),
     })
   })
@@ -604,7 +620,7 @@ function keepWordsReadable(document: FreeformDocument): FreeformDocument {
  * it; colours of their own take the palette's accents, the most prominent
  * first. (restyleDocument then shades any words this leaves too faint.)
  */
-export function paletteColorMap(document: FreeformDocument, palette: Palette): Map<string, string> {
+export function paletteColorMap(document: FreeformDocument, palette: PaletteColors): Map<string, string> {
   const colors = deckColors(document)
   const map = new Map<string, string>()
   if (colors.length === 0) return map
@@ -652,6 +668,25 @@ export function restyleRequestProblem(request: RestyleRequest): string | null {
   if (request.fontSet !== undefined && !FONT_SETS.some((set) => set.id === request.fontSet)) {
     return `未知的字体组合 fontSet：${String(request.fontSet)}`
   }
+  if (request.shuffleSeed !== undefined && (typeof request.shuffleSeed !== 'number' || !Number.isInteger(request.shuffleSeed) || request.shuffleSeed < 0)) {
+    return `shuffleSeed 必须是非负整数：${String(request.shuffleSeed)}`
+  }
+  if (request.customPalette !== undefined) {
+    const cp = request.customPalette
+    if (
+      typeof cp !== 'object' || cp === null
+      || !isHexColor(cp.background) || !isHexColor(cp.text)
+      || !Array.isArray(cp.accents) || cp.accents.some((accent) => !isHexColor(accent))
+    ) {
+      return 'customPalette 里的颜色必须是 #RRGGBB'
+    }
+  }
+  if (request.customFontSet !== undefined) {
+    const cf = request.customFontSet
+    if (typeof cf !== 'object' || cf === null || !validFamily(cf.heading) || !validFamily(cf.body)) {
+      return 'customFontSet 里的字体名不能为空'
+    }
+  }
   if (request.colors !== undefined) {
     if (typeof request.colors !== 'object' || request.colors === null || Array.isArray(request.colors)) return 'colors 必须是 { "#原色": "#新色" } 对象'
     for (const [from, to] of Object.entries(request.colors)) {
@@ -664,7 +699,14 @@ export function restyleRequestProblem(request: RestyleRequest): string | null {
       if (!validFamily(from) || !validFamily(to)) return `fonts 里的字体名不能为空：${from} → ${String(to)}`
     }
   }
-  if (request.palette === undefined && request.fontSet === undefined && request.colors === undefined && request.fonts === undefined) {
+  if (
+    request.palette === undefined
+    && request.fontSet === undefined
+    && request.customPalette === undefined
+    && request.customFontSet === undefined
+    && request.colors === undefined
+    && request.fonts === undefined
+  ) {
     return 'document/restyle 至少要给 palette、fontSet、colors、fonts 之一'
   }
   return null
@@ -676,19 +718,21 @@ export function restyleDocument(document: FreeformDocument, request: RestyleRequ
   let next = document
 
   const colors = new Map<string, string>()
-  const palette = PALETTES.find((candidate) => candidate.id === request.palette)
+  const basePalette: PaletteColors | undefined = request.customPalette
+    ?? PALETTES.find((candidate) => candidate.id === request.palette)
+  const palette = basePalette ? shufflePaletteColors(basePalette, request.shuffleSeed) : undefined
   if (palette) paletteColorMap(document, palette).forEach((to, from) => colors.set(from, to))
   for (const [from, to] of Object.entries(request.colors ?? {})) colors.set(from.toLowerCase(), to.toLowerCase())
   if (colors.size > 0) {
     next = recolorDocument(next, (color) => {
       const to = colors.get(color.toLowerCase())
       return to === undefined || to === color.toLowerCase() ? color : to
-    })
+    }, Boolean(palette))
   }
   // A palette is a suggestion and keeps the words legible; exact replacements are taken as given.
   if (palette) next = keepWordsReadable(next)
 
-  const fontSet = FONT_SETS.find((candidate) => candidate.id === request.fontSet)
+  const fontSet = request.customFontSet ?? FONT_SETS.find((candidate) => candidate.id === request.fontSet)
   const bodySize = fontSet ? deckBodySize(document) : null
   const fonts = request.fonts ?? {}
   if (fontSet || Object.keys(fonts).length > 0) {

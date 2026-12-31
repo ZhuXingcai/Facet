@@ -1,0 +1,234 @@
+/* v0.65.0 isolated styles — zero edits to freeform.css to stay conflict-free
+   with parallel UI skin migrations, using shared semantic tokens from tokens.css. */
+
+.v65-brand-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.v65-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 16px;
+}
+
+.v65-section-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.v65-mini-pill {
+  height: 24px;
+  padding: 0 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: 500 11px/1 var(--ui-font);
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.v65-mini-pill:hover {
+  border-color: var(--text-3);
+}
+
+.v65-mini-pill.is-primary {
+  border-color: var(--btn, var(--accent));
+  background: var(--btn, var(--accent));
+  color: var(--on-btn, #fff);
+}
+
+.v65-brand-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 16px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.v65-brand-name-input {
+  width: 100%;
+  height: 28px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+.v65-brand-colors {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.v65-color-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: var(--text-2);
+  font: 500 10px/1.2 var(--ui-font);
+  cursor: pointer;
+}
+
+.v65-color-chip input[type='color'] {
+  width: 100%;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.v65-brand-fonts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.v65-font-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  color: var(--text-2);
+  font: 500 11px/1 var(--ui-font);
+}
+
+.v65-font-row select {
+  height: 26px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 11px/1 var(--ui-font);
+}
+
+.v65-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.v65-brand-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 16px;
+}
+
+.v65-brand-card {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  transition: border-color 140ms ease;
+}
+
+.v65-brand-card.is-active {
+  border-color: var(--canvas-select, var(--sys-ff, #1a44e6));
+}
+
+.v65-brand-apply {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  padding: 2px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.v65-brand-swatches {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.v65-brand-swatches i {
+  display: block;
+  width: 11px;
+  height: 20px;
+}
+
+.v65-brand-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.v65-brand-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 500 12px/1.2 var(--ui-font);
+}
+
+.v65-brand-ops {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.v65-icon-btn {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-3);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.v65-icon-btn:hover {
+  background: var(--bg-sink, var(--bg));
+  color: var(--text);
+}
+
+.v65-shuffle-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: var(--canvas-select, var(--sys-ff, #1a44e6));
+  color: #ffffff;
+  font: 600 10px/1.2 ui-monospace, 'JetBrains Mono', monospace;
+  flex-shrink: 0;
+}
+
+.freeform-drawer .freeform-palette.is-shuffled .freeform-palette-chip,
+.freeform-drawer .freeform-look.is-shuffled .freeform-look-page {
+  outline: 2px solid var(--canvas-select, var(--sys-ff, #1a44e6));
+  outline-offset: 1px;
+}
+
+.v65-palette-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 4px;
+}

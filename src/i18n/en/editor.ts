@@ -580,4 +580,21 @@ export const editor: Record<string, Translation> = {
   '添加色标': 'Add stop',
   '替换图片': 'Replace picture',
   '清除图片': 'Remove picture',
+
+  // v0.65 Brand Kit & Shuffle
+  '我的品牌': 'Brand Kit',
+  '提取': 'Extract',
+  '从当前画布提取品牌风格': 'Extract Brand Kit from current canvas',
+  '新建品牌': 'New brand',
+  '编辑品牌': 'Edit brand',
+  '删除品牌': 'Delete brand',
+  '品牌名称': 'Brand name',
+  '主色': 'Primary',
+  '辅色': 'Secondary',
+  '标题字': 'Heading',
+  '正文字': 'Body',
+  '保存品牌': 'Save brand',
+  '再点切换配色组合': 'Click again to shuffle colours',
+  '轮换配色': 'Shuffle palette',
+  '套用品牌风格': 'Apply brand style',
 }
