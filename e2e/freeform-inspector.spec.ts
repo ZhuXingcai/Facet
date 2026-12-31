@@ -95,7 +95,7 @@ test('inspector hierarchy shows only context-relevant sections in contract order
   await page.getByTestId('freeform-canvas').click({ position: { x: 10, y: 10 } })
   await expect(selectedFreeformElements(page)).toHaveCount(0)
   await expect(page.getByTestId('inspector-page')).toBeVisible()
-  await expect(inspector.locator('input[type="number"]')).toHaveCount(0)
+  await expect(inspector.locator('input.inspector-number-input')).toHaveCount(0)
   await expect(page.getByTestId('line-stroke-color')).toHaveCount(0)
   await expectSections(['page'])
 
@@ -164,7 +164,7 @@ test('shared inspector controls use 32px height, 8px radius, and custom native r
   const geometry = page.getByTestId('inspector-geometry')
   const shapeSegmentGroup = geometry.locator('.seg.stretch')
   const shapeSegment = geometry.getByRole('button', { name: '矩形', exact: true })
-  const geometryNumber = geometry.locator('input[type="number"]').first()
+  const geometryNumber = geometry.locator('input.inspector-number-input').first()
   const shapeFill = page.getByTestId('shape-fill-paint')
   const arrangeButton = page.getByTestId('inspector-arrange').getByRole('button', { name: '后移', exact: true })
   const deleteButton = page.getByTestId('inspector-danger').getByRole('button', { name: '删除', exact: true })
@@ -550,10 +550,10 @@ test('shared inspector controls expose a visible accent focus ring', async ({ pa
   const shapeFill = page.getByTestId('shape-fill-paint')
   await expectAccentFocus(geometry.getByRole('button', { name: '矩形', exact: true }))
   // A number field's box (label and value together) carries the ring for its input.
-  const geometryNumber = geometry.locator('input[type="number"]').first()
+  const geometryNumber = geometry.locator('input.inspector-number-input').first()
   await page.keyboard.press('Tab')
   await geometryNumber.focus()
-  const geometryField = geometry.locator('label').filter({ has: page.locator('input[type="number"]') }).first()
+  const geometryField = geometry.locator('label').filter({ has: page.locator('input.inspector-number-input') }).first()
   await expect(geometryField).toHaveCSS('outline-color', accentColor)
   await expect(geometryField).toHaveCSS('outline-style', 'solid')
   await expect(geometryField).toHaveCSS('outline-width', '2px')
@@ -900,7 +900,7 @@ test('number inspector keeps sibling drafts while previous fields commit', async
   const geometry = page.getByTestId('inspector-geometry')
   const xInput = geometry.getByLabel('X', { exact: true })
   const yInput = geometry.getByLabel('Y', { exact: true })
-  await geometry.locator('input[type="number"]').evaluateAll((inputs) => {
+  await geometry.locator('input.inspector-number-input').evaluateAll((inputs) => {
     const [x, y, width, height] = inputs as HTMLInputElement[]
     const setNativeValue = Object.getOwnPropertyDescriptor(
       HTMLInputElement.prototype,

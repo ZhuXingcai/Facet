@@ -164,6 +164,27 @@ export function directChildPathForScope(
   return findNodeAtPath(nodes, directPath) ? directPath : null
 }
 
+/**
+ * Resolve a Cmd/Ctrl+click deep-selection hit into a valid single-scope edit
+ * state: enters the hit leaf's immediate parent group and selects that leaf,
+ * preserving the invariant that selectionPaths are always direct children of
+ * activeGroupPath.
+ */
+export function deepSelectLeafTarget(
+  nodes: readonly FreeformSceneNode[],
+  hitPath: ScenePath,
+): { activeGroupPath: ScenePath; selectionId: string } | null {
+  if (hitPath.length === 0) return null
+  const node = findNodeAtPath(nodes, hitPath)
+  if (!node) return null
+  const state = effectiveSceneState(nodes, hitPath)
+  if (!state || state.hidden) return null
+  return {
+    activeGroupPath: hitPath.slice(0, -1),
+    selectionId: hitPath[hitPath.length - 1],
+  }
+}
+
 /** Keep one highest requested path per subtree while preserving request order. */
 export function dedupeScenePaths(paths: readonly ScenePath[]): ScenePath[] {
   const result: ScenePath[] = []

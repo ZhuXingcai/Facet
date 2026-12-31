@@ -311,7 +311,7 @@ test('font menu closes on Tab without trapping focus and handles Space selection
 
   await insertText(page)
   const trigger = page.getByTestId('freeform-font-select')
-  const fontSize = page.getByTestId('inspector-typography').locator('input[type="number"]').first()
+  const fontSize = page.getByTestId('inspector-typography').locator('input.inspector-number-input').first()
 
   await trigger.click()
   await page.keyboard.press('Tab')

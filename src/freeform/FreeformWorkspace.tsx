@@ -200,7 +200,10 @@ import {
   paintFallbackColor,
   slideBackgroundToCss,
 } from './paint'
+import { CommandPalette } from '../app/CommandPalette'
+import { buildCanvasCommands } from './canvasCommands'
 import {
+  deepSelectLeafTarget,
   directChildPathForScope,
   effectiveSceneState,
   lockedDescendantSourcePathForSelection,
@@ -1471,6 +1474,7 @@ export function FreeformWorkspace({
     () => new Set(),
   )
   const [framingSession, setFramingSession] = useState<ImageFramingSession | null>(null)
+  const [canvasPaletteOpen, setCanvasPaletteOpen] = useState(false)
   const framingSessionRef = useRef<ImageFramingSession | null>(null)
   const renderScale = calculateRenderScale(fitScale, zoomPercent)
   const imageCropSessionApi = useImageCropSession(renderScale)
@@ -4605,10 +4609,26 @@ export function FreeformWorkspace({
         pasteClipboard(inPlace)
         return
       }
+      if ((event.ctrlKey || event.metaKey) && key === 'k') {
+        event.preventDefault()
+        setCanvasPaletteOpen((open) => !open)
+        return
+      }
       if ((event.ctrlKey || event.metaKey) && key === 'g') {
         event.preventDefault()
         if (event.shiftKey) ungroupSelection()
         else groupSelection()
+        return
+      }
+      if (event.key === 'Enter' && event.shiftKey && activeGroupPath.length > 0 && isBareEnterContext(event.target)) {
+        event.preventDefault()
+        const parentGroupPath = activeGroupPath.slice(0, -1)
+        const exitedGroupPath = [...activeGroupPath]
+        setSceneUiState((current) => ({
+          ...current,
+          activeGroupPath: parentGroupPath,
+          selectionPaths: [exitedGroupPath],
+        }))
         return
       }
       if (event.key === 'Enter' && isBareEnterContext(event.target) && enterSelectedGroup()) {
@@ -4697,6 +4717,22 @@ export function FreeformWorkspace({
       blurActiveTypingTarget()
       showLockedOperationNotice()
       return
+    }
+
+    // Cmd/Ctrl+click penetrates groups to select the clicked leaf in its immediate parent scope.
+    if ((event.metaKey || event.ctrlKey) && !event.shiftKey && hitPath.length > activeGroupPath.length + 1) {
+      const target = deepSelectLeafTarget(activeSlide.nodes, hitPath)
+      if (target) {
+        event.preventDefault()
+        event.stopPropagation()
+        blurActiveTypingTarget()
+        setSceneUiState((current) => ({
+          ...current,
+          activeGroupPath: target.activeGroupPath,
+          selectionPaths: [[...target.activeGroupPath, target.selectionId]],
+        }))
+        return
+      }
     }
 
     if (event.shiftKey) {
@@ -10595,6 +10631,31 @@ export function FreeformWorkspace({
             {t('移到最后')}
           </button>
         </div>
+      )}
+      {canvasPaletteOpen && (
+        <CommandPalette
+          actions={buildCanvasCommands({
+            hasSelection: selection.length > 0,
+            canAlign: selection.length >= 1,
+            canDistribute: selection.length >= 3,
+            canGroup: selection.length >= 2,
+            canUngroup: menuSelectionHasGroup,
+            canUndo,
+            canRedo,
+            align: alignSelection,
+            distribute: distributeSelection,
+            group: () => { groupSelection() },
+            ungroup: () => { ungroupSelection() },
+            duplicate: duplicateSelection,
+            undo: undoDocument,
+            redo: redoDocument,
+            openStyleDrawer: () => setToolDrawer('styles'),
+            openLayersTab: () => togglePanel('layers'),
+            exportCurrentSlide: () => { void exportCurrentSlide() },
+          })}
+          placeholder={t('搜索画布命令（对齐、换肤、安全区、体检…）')}
+          onClose={() => setCanvasPaletteOpen(false)}
+        />
       )}
     </div>
     </DeckColorsContext.Provider>

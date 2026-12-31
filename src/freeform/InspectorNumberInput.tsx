@@ -1,4 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
+import { evaluateNumberExpression, stepNumberValue } from './numberExpr'
+import '../ui/freeform-v65.css'
 
 export interface InspectorNumberInputProps {
   ariaLabel: string
@@ -17,7 +19,11 @@ function formatNumber(value: number): string {
   return value.toExponential(2).replace('e+', 'e')
 }
 
-/** Buffered numeric inspector field: partial input never creates document history. */
+/**
+ * Buffered numeric inspector field: partial input never creates document
+ * history. Supports safe arithmetic expressions (e.g. `1080/2`, `+24`, `*1.5`)
+ * and ArrowUp/ArrowDown stepping (1px default, 10px with Shift).
+ */
 export function InspectorNumberInput({
   ariaLabel,
   value,
@@ -59,6 +65,26 @@ export function InspectorNumberInput({
     userChangedRef.current = false
   }
 
+  function commitValue(next: number) {
+    const valid = Number.isFinite(next)
+      && (min === undefined || next >= min)
+      && (max === undefined || next <= max)
+    if (!valid || next === value) {
+      reset()
+      return
+    }
+    const accepted = onCommit(next)
+    if (accepted === false) reset()
+    else {
+      const formatted = formatNumber(next)
+      draftRef.current = formatted
+      setDraft(formatted)
+      editStartDraftRef.current = formatted
+      userChangedRef.current = false
+      setEditing(false)
+    }
+  }
+
   function commit() {
     if (cancelBlurRef.current) {
       cancelBlurRef.current = false
@@ -69,27 +95,30 @@ export function InspectorNumberInput({
       reset()
       return
     }
-    const parsed = Number(currentDraft)
-    const valid = currentDraft.trim().length > 0 && Number.isFinite(parsed) &&
-      (min === undefined || parsed >= min) &&
-      (max === undefined || parsed <= max)
-    if (!valid || parsed === value) {
+    const parsed = evaluateNumberExpression(currentDraft, value)
+    if (parsed === null) {
       reset()
       return
     }
-    const accepted = onCommit(parsed)
-    if (accepted === false) reset()
-    else setEditing(false)
+    commitValue(parsed)
+  }
+
+  function stepBy(direction: 1 | -1, shifted: boolean) {
+    const baseStep = typeof step === 'number' && Number.isFinite(step) && step > 0 ? step : 1
+    const delta = direction * (shifted ? baseStep * 10 : baseStep)
+    const current = evaluateNumberExpression(draftRef.current, value) ?? value
+    const next = stepNumberValue(current, delta, min, max)
+    commitValue(next)
   }
 
   return (
     <input
-      type="number"
+      type="text"
+      inputMode="decimal"
+      className="inspector-number-input"
+      data-inspector-number="true"
       aria-label={ariaLabel}
       value={draft}
-      min={min}
-      max={max}
-      step={step}
       onFocus={() => {
         editStartDraftRef.current = draftRef.current
         userChangedRef.current = false
@@ -104,7 +133,11 @@ export function InspectorNumberInput({
       }}
       onBlur={commit}
       onKeyDown={(event) => {
-        if (event.key === 'Enter') {
+        if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+          event.preventDefault()
+          event.stopPropagation()
+          stepBy(event.key === 'ArrowUp' ? 1 : -1, event.shiftKey)
+        } else if (event.key === 'Enter') {
           event.preventDefault()
           event.currentTarget.blur()
         } else if (event.key === 'Escape') {

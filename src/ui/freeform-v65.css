@@ -246,3 +246,28 @@
   position: relative;
   z-index: 1;
 }
+
+/* Mirror legacy input[type='number'] inspector rules onto .inspector-number-input
+   without modifying freeform.css or styles.css. */
+.freeform-inspector input.inspector-number-input {
+  appearance: textfield;
+  font-variant-numeric: tabular-nums;
+}
+
+.freeform-inspector [data-testid='text-stroke-field'] input.inspector-number-input {
+  width: 52px;
+  min-width: 0;
+  height: 28px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: 500 12px/1 var(--ui-font);
+  text-align: right;
+}
+
+.freeform-inspector [data-testid='text-stroke-field'] input.inspector-number-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}

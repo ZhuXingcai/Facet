@@ -12,16 +12,21 @@ export interface PaletteAction {
   id: string
   label: string
   hint?: string
+  /** Optional subgroup heading (defaults to "操作"). */
+  group?: string
+  /** Optional extra search terms (English aliases, synonyms). */
+  keywords?: string
   icon: 'markdown' | 'freeform' | 'projects' | 'templates' | 'assets' | 'connect' | 'theme' | 'language'
   run: () => void
 }
 
 interface CommandPaletteProps {
-  projects: Draft[]
-  templates: TemplateDefinition[]
+  projects?: Draft[]
+  templates?: TemplateDefinition[]
   actions: PaletteAction[]
-  onOpenProject: (draft: Draft) => void
-  onUseTemplate: (template: TemplateDefinition) => void
+  placeholder?: string
+  onOpenProject?: (draft: Draft) => void
+  onUseTemplate?: (template: TemplateDefinition) => void
   onClose: () => void
 }
 
@@ -45,7 +50,15 @@ function matches(text: string, query: string) {
   return !query || text.toLocaleLowerCase().includes(query.toLocaleLowerCase())
 }
 
-export function CommandPalette({ projects, templates, actions, onOpenProject, onUseTemplate, onClose }: CommandPaletteProps) {
+export function CommandPalette({
+  projects = [],
+  templates = [],
+  actions,
+  placeholder,
+  onOpenProject,
+  onUseTemplate,
+  onClose,
+}: CommandPaletteProps) {
   const t = useT()
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
@@ -60,12 +73,22 @@ export function CommandPalette({ projects, templates, actions, onOpenProject, on
     const templateItems: Item[] = findTemplates(templates, { text: q })
       .slice(0, 4)
       .map((template) => ({ type: 'template', key: `t:${template.id}`, template }))
-    const actionItems: Item[] = actions.filter((action) => matches(action.label, q))
-      .map((action) => ({ type: 'action', key: `a:${action.id}`, action }))
+    const matchingActions = actions.filter((action) => (
+      matches(action.label, q)
+      || (action.keywords !== undefined && matches(action.keywords, q))
+      || (action.group !== undefined && matches(action.group, q))
+    ))
+    const actionGroups = new Map<string, Item[]>()
+    for (const action of matchingActions) {
+      const groupName = action.group ?? t('操作')
+      const list = actionGroups.get(groupName) ?? []
+      list.push({ type: 'action', key: `a:${action.id}`, action })
+      actionGroups.set(groupName, list)
+    }
     return [
       { label: t('项目'), items: projectItems },
       { label: t('模板'), items: templateItems },
-      { label: t('操作'), items: actionItems },
+      ...Array.from(actionGroups.entries(), ([label, items]) => ({ label, items })),
     ].filter((group) => group.items.length > 0)
   }, [actions, projects, q, t, templates])
   const flat = groups.flatMap((group) => group.items)
@@ -82,8 +105,8 @@ export function CommandPalette({ projects, templates, actions, onOpenProject, on
 
   function run(item: Item) {
     onClose()
-    if (item.type === 'project') onOpenProject(item.draft)
-    else if (item.type === 'template') onUseTemplate(item.template)
+    if (item.type === 'project') onOpenProject?.(item.draft)
+    else if (item.type === 'template') onUseTemplate?.(item.template)
     else item.action.run()
   }
 
@@ -113,8 +136,8 @@ export function CommandPalette({ projects, templates, actions, onOpenProject, on
             ref={inputRef}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder={t('搜索项目、模板，或输入操作')}
-            aria-label={t('搜索项目、模板和操作')}
+            placeholder={placeholder ?? t('搜索项目、模板，或输入操作')}
+            aria-label={placeholder ?? t('搜索项目、模板和操作')}
             role="combobox"
             aria-expanded="true"
             aria-controls="palette-list"
