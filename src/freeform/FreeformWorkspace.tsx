@@ -202,6 +202,10 @@ import {
 } from './paint'
 import { CommandPalette } from '../app/CommandPalette'
 import { buildCanvasCommands } from './canvasCommands'
+import { FreeformAuditHost, FreeformAuditPanel } from './FreeformAuditPanel'
+import { FreeformSafeAreaOverlay } from './FreeformSafeAreaOverlay'
+import { FreeformThumbnailPreview } from './FreeformThumbnailPreview'
+import { useLayoutAudit } from './useLayoutAudit'
 import {
   deepSelectLeafTarget,
   directChildPathForScope,
@@ -1475,6 +1479,10 @@ export function FreeformWorkspace({
   )
   const [framingSession, setFramingSession] = useState<ImageFramingSession | null>(null)
   const [canvasPaletteOpen, setCanvasPaletteOpen] = useState(false)
+  const [safeAreaVisible, setSafeAreaVisible] = useState(false)
+  const [thumbPreviewOpen, setThumbPreviewOpen] = useState(false)
+  const [auditPanelOpen, setAuditPanelOpen] = useState(false)
+  const layoutAudit = useLayoutAudit(doc)
   const framingSessionRef = useRef<ImageFramingSession | null>(null)
   const renderScale = calculateRenderScale(fitScale, zoomPercent)
   const imageCropSessionApi = useImageCropSession(renderScale)
@@ -6848,12 +6856,61 @@ export function FreeformWorkspace({
                       <path d="M5.5 6.75h3M11.5 6.75h3" />
                     </svg>
                   </button>
+                  <button
+                    className="bar-btn bar-icon"
+                    type="button"
+                    data-testid="freeform-safe-area-toggle"
+                    aria-label={t('小红书安全区')}
+                    title={t('小红书安全区')}
+                    aria-pressed={safeAreaVisible}
+                    onClick={() => setSafeAreaVisible((visible) => !visible)}
+                  >
+                    <svg viewBox="0 0 20 20" aria-hidden="true">
+                      <rect x="3.5" y="2.5" width="13" height="15" rx="1.5" />
+                      <path d="M5.5 14h9" strokeDasharray="2 1.5" />
+                    </svg>
+                  </button>
+                  <button
+                    className="bar-btn bar-icon"
+                    type="button"
+                    data-testid="freeform-thumb-preview-toggle"
+                    aria-label={t('1/4 瀑布流预览')}
+                    title={t('1/4 瀑布流预览')}
+                    aria-pressed={thumbPreviewOpen}
+                    onClick={() => setThumbPreviewOpen((open) => !open)}
+                  >
+                    <svg viewBox="0 0 20 20" aria-hidden="true">
+                      <rect x="3" y="3" width="6" height="8" rx="1" />
+                      <rect x="11" y="3" width="6" height="6" rx="1" />
+                      <rect x="3" y="13" width="6" height="4" rx="1" />
+                      <rect x="11" y="11" width="6" height="6" rx="1" />
+                    </svg>
+                  </button>
                 </div>
               </ToolbarGroup>
             </WorkspaceToolbar>
           )}
           primary={(
             <>
+              <button
+                type="button"
+                className="bar-btn"
+                data-testid="freeform-audit-trigger"
+                aria-pressed={auditPanelOpen}
+                onClick={() => {
+                  setAuditPanelOpen(true)
+                  layoutAudit.runAudit()
+                }}
+                title={t('运行 22 项排版体检')}
+                aria-label={t('排版体检')}
+              >
+                {t('排版体检')}
+                {layoutAudit.report && (
+                  <span className="v65-audit-trigger-badge">
+                    {layoutAudit.report.passedKinds}/{layoutAudit.report.totalKinds}
+                  </span>
+                )}
+              </button>
               <button
                 type="button"
                 className="bar-btn"
@@ -7654,6 +7711,13 @@ export function FreeformWorkspace({
                         setTextSelection(range ? { path, start: range.start, end: range.end } : null)
                       }}
                     />
+                    {safeAreaVisible && renderScale !== null && (
+                      <FreeformSafeAreaOverlay
+                        width={activeSlide.width}
+                        height={activeSlide.height}
+                        renderScale={renderScale}
+                      />
+                    )}
                     {marqueeRect && (
                       <div
                         className="freeform-ui-only freeform-marquee"
@@ -10652,11 +10716,65 @@ export function FreeformWorkspace({
             openStyleDrawer: () => setToolDrawer('styles'),
             openLayersTab: () => togglePanel('layers'),
             exportCurrentSlide: () => { void exportCurrentSlide() },
+            toggleSafeArea: () => setSafeAreaVisible((visible) => !visible),
+            safeAreaActive: safeAreaVisible,
+            toggleThumbPreview: () => setThumbPreviewOpen((open) => !open),
+            thumbPreviewActive: thumbPreviewOpen,
+            openAudit: () => {
+              setAuditPanelOpen(true)
+              layoutAudit.runAudit()
+            },
           })}
           placeholder={t('搜索画布命令（对齐、换肤、安全区、体检…）')}
           onClose={() => setCanvasPaletteOpen(false)}
         />
       )}
+      {thumbPreviewOpen && (
+        <FreeformThumbnailPreview
+          slide={activeSlide}
+          onClose={() => setThumbPreviewOpen(false)}
+        />
+      )}
+      <FreeformAuditHost
+        slide={layoutAudit.measuringSlide}
+        artboardRef={layoutAudit.artboardRef}
+      />
+      <FreeformAuditPanel
+        open={auditPanelOpen}
+        session={layoutAudit}
+        onClose={() => {
+          layoutAudit.cancelAudit()
+          setAuditPanelOpen(false)
+        }}
+        onSelectIssue={(slideId, path) => {
+          if (slideId !== activeSlide.id) {
+            applyAction({ type: 'slide/select', slideId })
+          }
+          if (path && path.length > 0) {
+            setSceneUiState((current) => ({
+              ...current,
+              activeGroupPath: path.slice(0, -1),
+              selectionPaths: [path],
+            }))
+          }
+        }}
+        onAutoFix={() => {
+          const actions = layoutAudit.report?.fixActions ?? []
+          if (actions.length === 0 || blockDocumentMutationDuringInteraction()) return
+          const start = currentDocumentRef.current
+          let next = start
+          for (const action of actions) {
+            const reduced = freeformReducer(next, action)
+            if (!Object.is(reduced, next)) next = reduced
+          }
+          if (Object.is(next, start)) return
+          updateHistory((current) => (
+            Object.is(current.current, start) ? pushHistory(current, next, t('一键修复排版')) : current
+          ))
+          setSavedAt(null)
+          layoutAudit.runAudit(next)
+        }}
+      />
     </div>
     </DeckColorsContext.Provider>
   )
