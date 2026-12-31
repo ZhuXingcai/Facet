@@ -10753,12 +10753,14 @@ export function FreeformWorkspace({
           if (path && path.length > 0) {
             setSceneUiState((current) => ({
               ...current,
+              identity: { ...current.identity, activeSlideId: slideId },
               activeGroupPath: path.slice(0, -1),
               selectionPaths: [path],
             }))
           }
         }}
         onAutoFix={() => {
+          if (layoutAudit.stale) return
           const actions = layoutAudit.report?.fixActions ?? []
           if (actions.length === 0 || blockDocumentMutationDuringInteraction()) return
           const start = currentDocumentRef.current

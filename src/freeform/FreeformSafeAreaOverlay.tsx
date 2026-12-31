@@ -1,6 +1,6 @@
 import { memo } from 'react'
 import { t, useLang } from '../i18n'
-import '../ui/freeform-v65.css'
+import '../ui/freeform-v65-audit.css'
 
 interface FreeformSafeAreaOverlayProps {
   width: number

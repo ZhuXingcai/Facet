@@ -24,12 +24,16 @@ export interface AuditReport {
   fixActions: FreeformAction[]
   corsSkippedSlides: number
   completedAt: number
+  /** Snapshot reference audited; compared with live doc to prevent applying stale fixes. */
+  auditedDocument: FreeformDocument
 }
 
 export interface LayoutAuditSession {
   running: boolean
   progress: { current: number; total: number } | null
   report: AuditReport | null
+  /** True when the canvas changed after the last audit completed. */
+  stale: boolean
   error: string | null
   /** Active slide mounted inside the offscreen 1:1 measurement host while running. */
   measuringSlide: FreeformSlide | null
@@ -115,6 +119,7 @@ export function useLayoutAudit(document: FreeformDocument): LayoutAuditSession {
           fixActions: buildAuditFixActions(issues),
           corsSkippedSlides: inspected.filter((entry) => entry.corsSkippedImages).length,
           completedAt: Date.now(),
+          auditedDocument: snap,
         })
       } catch (err) {
         if (runIdRef.current !== runId) return
@@ -137,6 +142,7 @@ export function useLayoutAudit(document: FreeformDocument): LayoutAuditSession {
     running,
     progress,
     report,
+    stale: report !== null && report.auditedDocument !== document,
     error,
     measuringSlide,
     artboardRef,

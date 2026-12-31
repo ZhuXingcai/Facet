@@ -115,6 +115,10 @@ export function InspectorNumberInput({
     <input
       type="text"
       inputMode="decimal"
+      role="spinbutton"
+      aria-valuenow={Number.isFinite(value) ? value : undefined}
+      aria-valuemin={min}
+      aria-valuemax={max}
       className="inspector-number-input"
       data-inspector-number="true"
       aria-label={ariaLabel}

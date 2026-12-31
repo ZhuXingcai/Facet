@@ -15,6 +15,7 @@ describe('evaluateNumberExpression', () => {
 
   it('supports relative leading operators while keeping plain negatives literal', () => {
     expect(evaluateNumberExpression('+24', 100)).toBe(124)
+    expect(evaluateNumberExpression('- 16', 100)).toBe(84)
     expect(evaluateNumberExpression('*1.5', 200)).toBe(300)
     expect(evaluateNumberExpression('/2', 1080)).toBe(540)
     expect(evaluateNumberExpression('-45', 100)).toBe(-45)

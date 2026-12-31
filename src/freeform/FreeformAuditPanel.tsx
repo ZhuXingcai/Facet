@@ -6,7 +6,7 @@ import { slideBackgroundToCss } from './paint'
 import type { LayoutIssue, LayoutIssueKind } from './layoutAudit'
 import type { LayoutAuditSession } from './useLayoutAudit'
 import type { FreeformSlide, ScenePath } from './types'
-import '../ui/freeform-v65.css'
+import '../ui/freeform-v65-audit.css'
 
 const ISSUE_KIND_LABELS: Record<LayoutIssueKind, string> = {
   'text-overflow': '文字溢出',
@@ -93,9 +93,9 @@ export const FreeformAuditPanel = memo(function FreeformAuditPanel({
   useLang()
   if (!open) return null
 
-  const { running, progress, report, error } = session
+  const { running, progress, report, stale, error } = session
   const fixCount = report?.fixActions.length ?? 0
-  const allClean = report !== null && report.issues.length === 0
+  const allClean = report !== null && report.issues.length === 0 && !stale
 
   return (
     <aside
@@ -113,7 +113,7 @@ export const FreeformAuditPanel = memo(function FreeformAuditPanel({
           )}
         </div>
         <div className="v65-audit-actions">
-          {fixCount > 0 && !running && (
+          {fixCount > 0 && !running && !stale && (
             <button
               type="button"
               className="v65-mini-pill is-primary"
@@ -150,6 +150,10 @@ export const FreeformAuditPanel = memo(function FreeformAuditPanel({
       )}
 
       {error && <div className="v65-audit-warn">{error}</div>}
+
+      {stale && !running && (
+        <div className="v65-audit-warn">{t('画布已更新，请重新体检以获取最新结果')}</div>
+      )}
 
       {report && report.corsSkippedSlides > 0 && (
         <div className="v65-audit-warn">

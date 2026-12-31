@@ -640,6 +640,7 @@ export const editor: Record<string, Translation> = {
   '体检中…': 'Auditing…',
   '重新体检': 'Re-run',
   '正在实测第 {current}/{total} 页…': 'Measuring page {current}/{total}…',
+  '画布已更新，请重新体检以获取最新结果': 'Canvas changed — re-run audit for up-to-date results',
   '{n} 页含跨域外链背景图，浏览器无法采样底色对比度': '{n} page(s) use cross-origin background images; contrast sampling skipped.',
   '22 项排版体检全部通过': 'All 22 layout checks passed',
   '文字溢出': 'Text overflow',

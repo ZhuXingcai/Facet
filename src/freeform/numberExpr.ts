@@ -127,11 +127,11 @@ export function evaluateNumberExpression(input: string, currentValue: number): n
   if (trimmed.length === 0 || trimmed.length > 64) return null
 
   const normalized = trimmed.replace(/×/g, '*').replace(/÷/g, '/')
-  // Leading '+', '*', '/' always means relative to current value (e.g. "+24", "*2", "/2").
-  // Leading '-' is relative only if followed by space (e.g. "- 16") or if the user wrote "--16";
-  // plain "-16" stays a literal negative number so negative offsets/rotations still work naturally.
+  // Leading '+', '*', '/' (and '- ' with trailing space, e.g. "- 16") apply relative to currentValue;
+  // compact negative literals like "-16" remain literal negative numbers.
   const first = normalized[0]
-  const expr = (first === '+' || first === '*' || first === '/') && Number.isFinite(currentValue)
+  const isRelativeMinus = first === '-' && normalized.length > 1 && /\s/.test(normalized[1])
+  const expr = (first === '+' || first === '*' || first === '/' || isRelativeMinus) && Number.isFinite(currentValue)
     ? `(${currentValue})${normalized}`
     : normalized
 

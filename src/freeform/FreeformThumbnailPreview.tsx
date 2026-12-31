@@ -2,7 +2,7 @@ import { memo } from 'react'
 import { t, useLang } from '../i18n'
 import { FreeformSlidePreview } from './FreeformSlidePreview'
 import type { FreeformSlide } from './types'
-import '../ui/freeform-v65.css'
+import '../ui/freeform-v65-audit.css'
 
 interface FreeformThumbnailPreviewProps {
   slide: FreeformSlide
