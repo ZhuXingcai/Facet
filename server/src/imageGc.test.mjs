@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 
 import { reclaimExpiredImages } from './imageGc.js'
 
-const BASE_UPLOADS_DIR = path.join(tmpdir(), 'dinka-image-gc-test-uploads')
+const BASE_UPLOADS_DIR = path.join(tmpdir(), 'facet-image-gc-test-uploads')
 
 function image(overrides = {}) {
   return {

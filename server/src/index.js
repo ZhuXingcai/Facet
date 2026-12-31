@@ -1,4 +1,4 @@
-// DingCard backend process entry.
+// Facet backend process entry.
 
 import { buildApp } from './app.js'
 import { config } from './config.js'

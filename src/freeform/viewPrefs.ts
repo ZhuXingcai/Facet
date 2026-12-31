@@ -22,7 +22,7 @@ export interface FreeformViewPrefs {
   pagesVisible: boolean
 }
 
-const KEY = 'slicer.freeform.prefs.v1'
+const KEY = 'facet.freeform.prefs.v1'
 
 export const DEFAULT_VIEW_PREFS: FreeformViewPrefs = {
   rulersVisible: false,

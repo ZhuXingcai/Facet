@@ -1,16 +1,16 @@
 {
-  "name": "dingcard-mcp",
-  "version": "0.64.0",
-  "mcpName": "io.github.lottshin/dingcard",
+  "name": "facet-mcp",
+  "version": "0.65.0",
+  "mcpName": "io.github.zhuxingcai/facet",
   "type": "module",
-  "description": "MCP server for DingCard: AI clients make posters, social cards and slide decks, check the layout and render PNG, JPG or PDF. 叮卡 MCP 服务器",
+  "description": "MCP server for Facet: AI clients make posters, social cards and slide decks, check the layout and render PNG, JPG or PDF. 琢面 MCP 服务器",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lottshin/DingCard.git",
+    "url": "git+https://github.com/ZhuXingcai/Facet.git",
     "directory": "mcp"
   },
-  "homepage": "https://github.com/lottshin/DingCard/blob/master/docs/mcp.md",
+  "homepage": "https://github.com/ZhuXingcai/Facet/blob/master/docs/mcp.md",
   "keywords": [
     "mcp",
     "mcp-server",
@@ -21,11 +21,11 @@
     "social-media",
     "xiaohongshu",
     "cards",
-    "dingcard"
+    "facet"
   ],
   "bin": {
-    "dingcard-mcp": "dist/index.mjs",
-    "dingcard": "dist/cli.mjs"
+    "facet-mcp": "dist/index.mjs",
+    "facet": "dist/cli.mjs"
   },
   "files": [
     "dist/index.mjs",

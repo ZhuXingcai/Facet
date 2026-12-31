@@ -144,7 +144,7 @@ function shareShell(body, title, head = '', script = '') {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>${escapeHtml(title)} · 叮卡分享</title>
+<title>${escapeHtml(title)} · 琢面分享</title>
 ${head}
 <style>${PAGE_CSS}</style>
 </head>
@@ -190,7 +190,7 @@ function sharePage(title, imagePaths, meta = {}) {
 <p class="meta">${imagePaths.length} 张${expiry ? ` · 有效期至 ${escapeHtml(expiry)}` : ''} · 长按图片保存到相册</p>
 ${pages}
 <div class="pager" id="pager" aria-hidden="true">1 / ${imagePaths.length}</div>
-<footer>由 叮卡 生成分享</footer>
+<footer>由 琢面 生成分享</footer>
 </main>`,
     title,
     socialHead,

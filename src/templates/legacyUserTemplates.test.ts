@@ -4,7 +4,7 @@ import type { SaveDraftInput } from '../drafts'
 import type { FreeformDocument } from '../freeform/types'
 import { legacyTemplateToProject, migrateLegacyUserTemplates } from './legacyUserTemplates'
 
-const KEY = 'slicer.user-templates.user-1'
+const KEY = 'facet.user-templates.user-1'
 
 function freeformDocument(): FreeformDocument {
   return {
@@ -29,8 +29,8 @@ const MARKDOWN_DOCUMENT = {
   themeId: 'light',
   fontFamily: "'Noto Sans SC', sans-serif",
   profile: {
-    nickname: '叮卡',
-    handle: 'dingcard',
+    nickname: '琢面',
+    handle: 'facet',
     location: '',
     avatarColor: '#f97316',
     avatarImage: null,

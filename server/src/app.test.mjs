@@ -8,7 +8,7 @@ import { buildApp } from './app.js'
 import { config } from './config.js'
 
 test('a cross-origin client from CORS_ORIGINS may also PATCH and DELETE', async (t) => {
-  const uploadsDir = await mkdtemp(path.join(tmpdir(), 'dingcard-cors-'))
+  const uploadsDir = await mkdtemp(path.join(tmpdir(), 'facet-cors-'))
   t.after(() => rm(uploadsDir, { recursive: true, force: true }))
   const origin = 'http://localhost:5173'
   const app = await buildApp({

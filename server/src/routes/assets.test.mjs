@@ -218,7 +218,7 @@ test('DELETE removes the asset, then reclaims images, even when GC fails', async
 })
 
 test('SQLite assets keep an expired, undrafted upload alive until the asset is deleted', async (t) => {
-  const root = await mkdtemp(path.join(tmpdir(), 'dingcard-assets-'))
+  const root = await mkdtemp(path.join(tmpdir(), 'facet-assets-'))
   const { db, stmts } = createDatabase({
     dbPath: path.join(root, 'data', 'data.db'),
     uploadsDir: path.join(root, 'uploads'),

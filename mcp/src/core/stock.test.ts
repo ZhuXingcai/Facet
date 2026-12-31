@@ -4,9 +4,9 @@
 
 import { describe, expect, test } from 'vitest'
 import { importStockImage, searchStockImages } from './stock'
-import type { DingcardServer } from './serverClient'
+import type { FacetServer } from './serverClient'
 
-function fakeServer(answers: { get?: unknown; post?: unknown; getError?: Error; postError?: Error }): DingcardServer {
+function fakeServer(answers: { get?: unknown; post?: unknown; getError?: Error; postError?: Error }): FacetServer {
   return {
     serverUrl: 'https://cards.example.com',
     apiGet: async () => {

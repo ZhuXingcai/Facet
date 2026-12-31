@@ -375,7 +375,7 @@ test('flips a heart left-right and top-bottom from the inspector (v40)', async (
   await expect(flipX).toHaveAttribute('aria-pressed', 'false')
   await expect(page.getByTestId('editor-save-state')).toHaveText(/已保存/)
   const stored = await page.evaluate(() => {
-    const key = Object.keys(localStorage).find((value) => value.startsWith('slicer.drafts.'))
+    const key = Object.keys(localStorage).find((value) => value.startsWith('facet.drafts.'))
     const drafts = key ? JSON.parse(localStorage.getItem(key) ?? '[]') : []
     return drafts.find((entry: { mode?: string }) => entry.mode === 'freeform-slide') ?? null
   })
@@ -416,7 +416,7 @@ test('dashes a rect outline with the exact length and a heart along its own outl
   // The stored draft carries v41 with the heart's dash.
   await expect(page.getByTestId('editor-save-state')).toHaveText(/已保存/)
   const stored = await page.evaluate(() => {
-    const key = Object.keys(localStorage).find((value) => value.startsWith('slicer.drafts.'))
+    const key = Object.keys(localStorage).find((value) => value.startsWith('facet.drafts.'))
     const drafts = key ? JSON.parse(localStorage.getItem(key) ?? '[]') : []
     return drafts.find((entry: { mode?: string }) => entry.mode === 'freeform-slide') ?? null
   })
@@ -459,7 +459,7 @@ test('rounds each rect corner on its own (v42)', async ({ page }) => {
   // The stored draft carries v42 with the four values.
   await expect(page.getByTestId('editor-save-state')).toHaveText(/已保存/)
   const stored = await page.evaluate(() => {
-    const key = Object.keys(localStorage).find((value) => value.startsWith('slicer.drafts.'))
+    const key = Object.keys(localStorage).find((value) => value.startsWith('facet.drafts.'))
     const drafts = key ? JSON.parse(localStorage.getItem(key) ?? '[]') : []
     return drafts.find((entry: { mode?: string }) => entry.mode === 'freeform-slide') ?? null
   })

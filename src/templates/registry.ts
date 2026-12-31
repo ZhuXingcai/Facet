@@ -350,7 +350,7 @@ const markdownDocuments: Record<MarkdownTemplateSeriesId, MarkdownTemplateDocume
     themeId: 'template-column',
     fontFamily: "'Noto Serif SC', serif",
     radius: 0,
-    profile: { ...DEFAULT_PROFILE, nickname: '叮卡', handle: 'dingcard' },
+    profile: { ...DEFAULT_PROFILE, nickname: '琢面', handle: 'facet' },
   },
   memo: {
     source: `# 搬家前一周要做的事
@@ -394,7 +394,7 @@ const markdownDocuments: Record<MarkdownTemplateSeriesId, MarkdownTemplateDocume
     themeId: 'template-memo',
     fontFamily: "'Noto Sans SC', sans-serif",
     radius: 0,
-    profile: { ...DEFAULT_PROFILE, nickname: '叮卡', handle: 'dingcard' },
+    profile: { ...DEFAULT_PROFILE, nickname: '琢面', handle: 'facet' },
   },
   letter: {
     source: `# 给一年后的自己
@@ -437,7 +437,7 @@ const markdownDocuments: Record<MarkdownTemplateSeriesId, MarkdownTemplateDocume
     themeId: 'template-letter',
     fontFamily: "'LXGW WenKai TC', cursive",
     radius: 0,
-    profile: { ...DEFAULT_PROFILE, nickname: '叮卡', handle: 'dingcard' },
+    profile: { ...DEFAULT_PROFILE, nickname: '琢面', handle: 'facet' },
   },
   night: {
     source: `# 失眠的夜里，我读完了一本书
@@ -481,7 +481,7 @@ const markdownDocuments: Record<MarkdownTemplateSeriesId, MarkdownTemplateDocume
     themeId: 'template-night',
     fontFamily: "'Noto Serif SC', serif",
     radius: 0,
-    profile: { ...DEFAULT_PROFILE, nickname: '叮卡', handle: 'dingcard' },
+    profile: { ...DEFAULT_PROFILE, nickname: '琢面', handle: 'facet' },
   },
   aurora: {
     source: `# 让生活变好的 5 个小习惯
@@ -537,7 +537,7 @@ const markdownDocuments: Record<MarkdownTemplateSeriesId, MarkdownTemplateDocume
     themeId: 'template-aurora',
     fontFamily: "'Noto Sans SC', sans-serif",
     radius: 0,
-    profile: { ...DEFAULT_PROFILE, nickname: '叮卡', handle: 'dingcard' },
+    profile: { ...DEFAULT_PROFILE, nickname: '琢面', handle: 'facet' },
   },
   doc: {
     source: `# Markdown 写作速查
@@ -600,7 +600,7 @@ const markdownDocuments: Record<MarkdownTemplateSeriesId, MarkdownTemplateDocume
     themeId: 'template-doc',
     fontFamily: "'Noto Sans SC', sans-serif",
     radius: 0,
-    profile: { ...DEFAULT_PROFILE, nickname: '叮卡', handle: 'dingcard' },
+    profile: { ...DEFAULT_PROFILE, nickname: '琢面', handle: 'facet' },
   },
   xuan: {
     source: `# 霜降 · 草木黄落
@@ -644,7 +644,7 @@ const markdownDocuments: Record<MarkdownTemplateSeriesId, MarkdownTemplateDocume
     themeId: 'template-xuan',
     fontFamily: "'Noto Serif SC', serif",
     radius: 0,
-    profile: { ...DEFAULT_PROFILE, nickname: '叮卡', handle: 'dingcard' },
+    profile: { ...DEFAULT_PROFILE, nickname: '琢面', handle: 'facet' },
   },
   swiss: {
     source: `# 好的设计，先做减法
@@ -696,7 +696,7 @@ const markdownDocuments: Record<MarkdownTemplateSeriesId, MarkdownTemplateDocume
     themeId: 'template-swiss',
     fontFamily: "'Noto Sans SC', sans-serif",
     radius: 0,
-    profile: { ...DEFAULT_PROFILE, nickname: '叮卡', handle: 'dingcard' },
+    profile: { ...DEFAULT_PROFILE, nickname: '琢面', handle: 'facet' },
   },
   journal: {
     source: `# 秋天的周末，慢慢过
@@ -746,7 +746,7 @@ const markdownDocuments: Record<MarkdownTemplateSeriesId, MarkdownTemplateDocume
     themeId: 'template-journal',
     fontFamily: "'LXGW WenKai TC', cursive",
     radius: 0,
-    profile: { ...DEFAULT_PROFILE, nickname: '叮卡', handle: 'dingcard' },
+    profile: { ...DEFAULT_PROFILE, nickname: '琢面', handle: 'facet' },
   },
 }
 
@@ -783,7 +783,7 @@ function createEditorialDocument(): FreeformDocument {
       lineNode(88, 130, 904, ink, 3, { name: '刊头线' }),
       shapeNode('rect', 88, 712, 132, 12, solid(red), { name: '标题线', cornerRadius: 0 }),
       lineNode(88, 1294, 904, ink, 2, { name: '页脚线' }),
-      masthead('THE DINGCARD REVIEW', ink),
+      masthead('THE FACET REVIEW', ink),
       textNode('2026 · AUTUMN', 692, 72, 300, 48, { name: '期号', fontSize: 24, fontFamily: UI, textFill: solid(muted), align: 'right', letterSpacing: 3 }),
       textNode('FIELD NOTES', 88, 194, 420, 60, {
         name: '栏目', fontSize: 28, fontFamily: UI, textFill: solid('#ffffff'), fontWeight: 'bold', letterSpacing: 5,
@@ -799,7 +799,7 @@ function createEditorialDocument(): FreeformDocument {
         name: '大期号', fontSize: 340, fontFamily: SERIF, textFill: solid(red), fontWeight: 'bold', align: 'right', lineHeight: 1,
         effect: { type: 'hollow', amount: 30 },
       }),
-      textNode('叮卡编辑部', 88, 1318, 400, 44, { name: '署名', fontSize: 24, fontFamily: UI, textFill: solid(ink), letterSpacing: 2 }),
+      textNode('琢面编辑部', 88, 1318, 400, 44, { name: '署名', fontSize: 24, fontFamily: UI, textFill: solid(ink), letterSpacing: 2 }),
       textNode('先判断，再展开', 592, 1318, 400, 44, { name: '页脚主题', fontSize: 24, fontFamily: UI, textFill: solid(muted), align: 'right', letterSpacing: 2 }),
     ]),
     slide('内页', solid(paper), [
@@ -808,7 +808,7 @@ function createEditorialDocument(): FreeformDocument {
       shapeNode('rect', -TEMPLATE_EDGE_BLEED, 1004, 1080 + TEMPLATE_EDGE_BLEED * 2, 250, solid(band), { name: '引文底板', cornerRadius: 0 }),
       shapeNode('rect', 88, 1052, 10, 154, solid(red), { name: '引文竖线', cornerRadius: 0 }),
       lineNode(88, 1294, 904, ink, 2, { name: '页脚线' }),
-      masthead('THE DINGCARD REVIEW', ink),
+      masthead('THE FACET REVIEW', ink),
       textNode('02', 792, 72, 200, 48, { name: '页码', fontSize: 28, fontFamily: UI, textFill: solid(red), fontWeight: 'bold', align: 'right', letterSpacing: 2 }),
       textNode('每一页\n都要往前走', 80, 192, 920, 300, {
         name: '标题', fontSize: 112, fontFamily: SERIF, textFill: solid(ink), fontWeight: 'bold', lineHeight: 1.2, letterSpacing: -1,
@@ -830,7 +830,7 @@ function createEditorialDocument(): FreeformDocument {
       shapeNode('rect', 88, 772, 132, 10, solid(redOnInk), { name: '正文线', cornerRadius: 0 }),
       shapeNode('rect', 806, 1080, 176, 176, solid(red), { name: '印章', cornerRadius: 20, rotation: -8 }),
       lineNode(88, 1294, 904, '#3b3732', 2, { name: '页脚线' }),
-      masthead('THE DINGCARD REVIEW · 03', paper),
+      masthead('THE FACET REVIEW · 03', paper),
       textNode('03', 792, 72, 200, 48, { name: '页码', fontSize: 28, fontFamily: UI, textFill: solid(redOnInk), fontWeight: 'bold', align: 'right', letterSpacing: 2 }),
       textNode('结尾要让文章\n真正落地', 80, 192, 920, 300, {
         name: '标题', fontSize: 112, fontFamily: SERIF, textFill: solid(paper), fontWeight: 'bold', lineHeight: 1.2, letterSpacing: -1,
@@ -842,7 +842,7 @@ function createEditorialDocument(): FreeformDocument {
       textNode('完', 806, 1088, 176, 160, {
         name: '印章文字', fontSize: 104, fontFamily: SERIF, textFill: solid(paper), fontWeight: 'bold', align: 'center', lineHeight: 1, rotation: -8,
       }),
-      textNode('THE DINGCARD REVIEW', 88, 1318, 600, 44, { name: '页脚', fontSize: 24, fontFamily: UI, textFill: solid('#948b7e'), letterSpacing: 6 }),
+      textNode('THE FACET REVIEW', 88, 1318, 600, 44, { name: '页脚', fontSize: 24, fontFamily: UI, textFill: solid('#948b7e'), letterSpacing: 6 }),
     ]),
   ])
 }
@@ -852,7 +852,7 @@ const CHECKLIST = {
   frame: '#cfd8cb', ruleOnGreen: '#3c6a56', mutedOnGreen: '#a8c3b5',
 }
 
-const checklistFooter = (color: string) => textNode('DINGCARD WORKBOOK', 88, 1318, 600, 44, {
+const checklistFooter = (color: string) => textNode('FACET WORKBOOK', 88, 1318, 600, 44, {
   name: '页脚', fontSize: 24, fontFamily: UI, textFill: solid(color), fontWeight: 'bold', letterSpacing: 4,
 })
 
@@ -1046,7 +1046,7 @@ function createSignalDocument(): FreeformDocument {
       textNode('先行', 64, 640, 952, 240, { name: '标题下', fontSize: 175, textFill: solid(black), fontWeight: 'bold', letterSpacing: -6, lineHeight: 1.1 }),
       textNode('别让读者读完三段，\n才发现你真正想说什么。', 64, 944, 952, 180, { name: '主张', fontSize: 56, textFill: solid(black), fontWeight: 'bold', lineHeight: 1.35 }),
       textNode('判断站在第一屏，证据跟在后面。', 64, 1146, 952, 60, { name: '说明', fontSize: 34, textFill: solid('#55524c') }),
-      textNode('DINGCARD SIGNAL', 64, 1318, 600, 44, { name: '页脚', fontSize: 24, fontFamily: UI, textFill: solid(black), fontWeight: 'bold', letterSpacing: 4 }),
+      textNode('FACET SIGNAL', 64, 1318, 600, 44, { name: '页脚', fontSize: 24, fontFamily: UI, textFill: solid(black), fontWeight: 'bold', letterSpacing: 4 }),
       textNode('2026', 816, 1318, 200, 44, { name: '页脚编号', fontSize: 24, fontFamily: UI, textFill: solid(black), align: 'right', letterSpacing: 4 }),
     ]),
     slide('论证', solid(paper), [
@@ -1077,7 +1077,7 @@ function createSignalDocument(): FreeformDocument {
       textNode('今天试一次', 120, 776, 840, 110, { name: '行动标题', fontSize: 80, textFill: solid('#ffffff'), fontWeight: 'bold' }),
       textNode('明天回来，看结果。', 120, 904, 840, 70, { name: '行动说明', fontSize: 40, textFill: solid('#ffffff') }),
       textNode('能被执行的观点，才会真正留下来。', 64, 1104, 952, 110, { name: '收束句', fontSize: 40, textFill: solid('#bdbab3'), lineHeight: 1.45 }),
-      textNode('DINGCARD SIGNAL', 64, 1318, 600, 44, { name: '页脚', fontSize: 24, fontFamily: UI, textFill: solid(paper), fontWeight: 'bold', letterSpacing: 4 }),
+      textNode('FACET SIGNAL', 64, 1318, 600, 44, { name: '页脚', fontSize: 24, fontFamily: UI, textFill: solid(paper), fontWeight: 'bold', letterSpacing: 4 }),
     ]),
   ])
 }
@@ -1091,7 +1091,7 @@ const EDITORIAL_LAYOUTS: Record<DeckLayoutId, () => FreeformSlide> = {
       lineNode(88, 130, 904, ink, 3, { name: '刊头线' }),
       shapeNode('rect', 88, 892, 132, 12, solid(red), { name: '标题线', cornerRadius: 0 }),
       lineNode(88, 1294, 904, ink, 2, { name: '页脚线' }),
-      editorialMasthead('THE DINGCARD REVIEW', ink),
+      editorialMasthead('THE FACET REVIEW', ink),
       textNode('02', 792, 72, 200, 48, { name: '页码', fontSize: 28, fontFamily: UI, textFill: solid(red), fontWeight: 'bold', align: 'right', letterSpacing: 2 }),
       textNode('02', 64, 160, 640, 360, {
         name: '大页码', fontSize: 340, fontFamily: SERIF, textFill: solid(red), fontWeight: 'bold', lineHeight: 1,
@@ -1128,7 +1128,7 @@ const EDITORIAL_LAYOUTS: Record<DeckLayoutId, () => FreeformSlide> = {
       ...row(2, '最后给动作', '读完知道下一步做什么'),
       ...row(3, '删掉重复', '同一句话不说两遍'),
       ...row(4, '留一句话', '让读者记住的那一句'),
-      editorialMasthead('THE DINGCARD REVIEW', ink),
+      editorialMasthead('THE FACET REVIEW', ink),
       textNode('02', 792, 72, 200, 48, { name: '页码', fontSize: 28, fontFamily: UI, textFill: solid(red), fontWeight: 'bold', align: 'right', letterSpacing: 2 }),
       textNode('照着这几步\n一项项做', 80, 192, 920, 270, {
         name: '标题', fontSize: 112, fontFamily: SERIF, textFill: solid(ink), fontWeight: 'bold', lineHeight: 1.2, letterSpacing: -1,
@@ -1147,7 +1147,7 @@ const EDITORIAL_LAYOUTS: Record<DeckLayoutId, () => FreeformSlide> = {
       lineNode(88, 590, 904, ink, 3, { name: '图表顶线' }),
       lineNode(88, 1294, 904, ink, 2, { name: '页脚线' }),
       chartNode('bar', ['一月', '二月', '三月', '四月', '五月', '六月'], [{ name: '阅读', values: [32, 51, 46, 84, 97, 128], color: red }], 88, 660, 904, 560, { name: '示例图表', showValues: true }),
-      editorialMasthead('THE DINGCARD REVIEW', ink),
+      editorialMasthead('THE FACET REVIEW', ink),
       textNode('02', 792, 72, 200, 48, { name: '页码', fontSize: 28, fontFamily: UI, textFill: solid(red), fontWeight: 'bold', align: 'right', letterSpacing: 2 }),
       textNode('数字\n先说话', 80, 192, 920, 260, {
         name: '标题', fontSize: 96, fontFamily: SERIF, textFill: solid(ink), fontWeight: 'bold', lineHeight: 1.2, letterSpacing: -1,
@@ -1168,7 +1168,7 @@ function editorialClosing(): FreeformSlide {
     lineNode(88, 130, 904, paper, 3, { name: '刊头线' }),
     shapeNode('rect', 806, 1080, 176, 176, solid(red), { name: '印章', cornerRadius: 20, rotation: -8 }),
     lineNode(88, 1294, 904, '#3b3732', 2, { name: '页脚线' }),
-    editorialMasthead('THE DINGCARD REVIEW · 03', paper),
+    editorialMasthead('THE FACET REVIEW · 03', paper),
     textNode('03', 792, 72, 200, 48, { name: '页码', fontSize: 28, fontFamily: UI, textFill: solid(redOnInk), fontWeight: 'bold', align: 'right', letterSpacing: 2 }),
     textNode('最后\n留一句话', 80, 192, 920, 300, {
       name: '标题', fontSize: 112, fontFamily: SERIF, textFill: solid(paper), fontWeight: 'bold', lineHeight: 1.2, letterSpacing: -1,
@@ -1179,7 +1179,7 @@ function editorialClosing(): FreeformSlide {
     textNode('完', 806, 1088, 176, 160, {
       name: '印章文字', fontSize: 104, fontFamily: SERIF, textFill: solid(paper), fontWeight: 'bold', align: 'center', lineHeight: 1, rotation: -8,
     }),
-    textNode('THE DINGCARD REVIEW', 88, 1318, 600, 44, { name: '页脚', fontSize: 24, fontFamily: UI, textFill: solid('#948b7e'), letterSpacing: 6 }),
+    textNode('THE FACET REVIEW', 88, 1318, 600, 44, { name: '页脚', fontSize: 24, fontFamily: UI, textFill: solid('#948b7e'), letterSpacing: 6 }),
   ])
 }
 
@@ -1198,7 +1198,7 @@ function signalClosing(): FreeformSlide {
     textNode('能被执行的观点，才会真正留下来。今天就试一次，明天回来看结果。', 64, 700, 952, 560, {
       name: '收束句', fontSize: 64, textFill: solid(yellow), fontWeight: 'bold', lineHeight: 1.35, verticalAlign: 'middle',
     }),
-    textNode('DINGCARD SIGNAL', 64, 1318, 600, 44, { name: '页脚', fontSize: 24, fontFamily: UI, textFill: solid(paper), fontWeight: 'bold', letterSpacing: 4 }),
+    textNode('FACET SIGNAL', 64, 1318, 600, 44, { name: '页脚', fontSize: 24, fontFamily: UI, textFill: solid(paper), fontWeight: 'bold', letterSpacing: 4 }),
   ])
 }
 
@@ -1219,7 +1219,7 @@ const SIGNAL_LAYOUTS: Record<DeckLayoutId, () => FreeformSlide> = {
       textNode('先把判断说出来，理由放到后面几页；这一页只负责让人记住它。', 64, 800, 952, 460, {
         name: '主张', fontSize: 60, textFill: solid(black), fontWeight: 'bold', lineHeight: 1.35, verticalAlign: 'middle',
       }),
-      textNode('DINGCARD SIGNAL', 64, 1318, 600, 44, { name: '页脚', fontSize: 24, fontFamily: UI, textFill: solid(black), fontWeight: 'bold', letterSpacing: 4 }),
+      textNode('FACET SIGNAL', 64, 1318, 600, 44, { name: '页脚', fontSize: 24, fontFamily: UI, textFill: solid(black), fontWeight: 'bold', letterSpacing: 4 }),
     ])
   },
   // The section's lettered column, five deep, without the conclusion bar.
@@ -1340,7 +1340,7 @@ function createNightFlightDocument(): FreeformDocument {
       textNode('重新判断', 692, 800, 300, 50, { name: '节点三', fontSize: 32, textFill: solid(night), fontWeight: 'bold', align: 'right' }),
       textNode('答案是肯定的，\n就排进今天。', 136, 944, 808, 160, { name: '结论', fontSize: 56, textFill: solid(cream), fontWeight: 'bold', lineHeight: 1.3 }),
       textNode('否则留在草稿里，也没关系。', 136, 1114, 808, 50, { name: '补充结论', fontSize: 32, textFill: solid(muted) }),
-      textNode('DINGCARD / NIGHT FLIGHT', 88, 1318, 600, 44, { name: '页脚', fontSize: 24, fontFamily: UI, textFill: solid(night), fontWeight: 'bold', letterSpacing: 3 }),
+      textNode('FACET / NIGHT FLIGHT', 88, 1318, 600, 44, { name: '页脚', fontSize: 24, fontFamily: UI, textFill: solid(night), fontWeight: 'bold', letterSpacing: 3 }),
     ]),
   ])
 }
@@ -1410,7 +1410,7 @@ const NIGHT_FLIGHT_LAYOUTS: Record<DeckLayoutId, () => FreeformSlide> = {
       textNode('00:15 · ALTITUDE', 692, 92, 300, 44, { name: '当前时间', fontSize: 26, fontFamily: UI, textFill: solid(amber), fontWeight: 'bold', align: 'right', letterSpacing: 3 }),
       textNode('一路的高度', 80, 196, 920, 150, { name: '标题', fontSize: 104, fontFamily: SERIF, textFill: solid(cream), fontWeight: 'bold' }),
       textNode('起飞后一路爬升，过了午夜趋于平稳，天亮前开始下降。', 88, 362, 904, 100, { name: '导语', fontSize: 34, textFill: solid(muted), lineHeight: 1.5 }),
-      textNode('DINGCARD / NIGHT FLIGHT', 88, 1318, 600, 44, { name: '页脚', fontSize: 24, fontFamily: UI, textFill: solid(muted), fontWeight: 'bold', letterSpacing: 3 }),
+      textNode('FACET / NIGHT FLIGHT', 88, 1318, 600, 44, { name: '页脚', fontSize: 24, fontFamily: UI, textFill: solid(muted), fontWeight: 'bold', letterSpacing: 3 }),
     ])
   },
   // Landing for a sentence or two: the arrival bar, the heading, the route flown, the words above the sunrise.
@@ -1431,7 +1431,7 @@ const NIGHT_FLIGHT_LAYOUTS: Record<DeckLayoutId, () => FreeformSlide> = {
       textNode('夜里记下的，天亮后再读一遍；\n还想继续写的，就是今天的事。', 88, 700, 904, 420, {
         name: '收束句', fontSize: 60, textFill: solid(night), fontWeight: 'bold', lineHeight: 1.4, verticalAlign: 'middle',
       }),
-      textNode('DINGCARD / NIGHT FLIGHT', 88, 1318, 600, 44, { name: '页脚', fontSize: 24, fontFamily: UI, textFill: solid(night), fontWeight: 'bold', letterSpacing: 3 }),
+      textNode('FACET / NIGHT FLIGHT', 88, 1318, 600, 44, { name: '页脚', fontSize: 24, fontFamily: UI, textFill: solid(night), fontWeight: 'bold', letterSpacing: 3 }),
     ])
   },
 }
@@ -1789,7 +1789,7 @@ const SPOTLIGHT = { paper: '#f5f3ee', ink: '#151515', orange: '#ff5a1f', muted: 
 function spotlightFoot(color: string, rule: string, number = '02 / 06'): FreeformSceneNode[] {
   return [
     lineNode(120, 984, 1680, rule, 2, { name: '页脚线', cap: 'butt' }),
-    textNode('DINGCARD KEYNOTE', 120, 1010, 600, 40, { name: '页脚', fontSize: 22, fontFamily: SANS, textFill: solid(color), fontWeight: 'bold', letterSpacing: 6 }),
+    textNode('FACET KEYNOTE', 120, 1010, 600, 40, { name: '页脚', fontSize: 22, fontFamily: SANS, textFill: solid(color), fontWeight: 'bold', letterSpacing: 6 }),
     textNode(number, 1500, 1006, 300, 44, { name: '页码', fontSize: 26, fontFamily: ARCHIVO, textFill: solid(color), align: 'right', letterSpacing: 2 }),
   ]
 }
@@ -1821,7 +1821,7 @@ function createSpotlightDocument(): FreeformDocument {
     slide('封面', solid(paper), [
       pathNode(circlePath(480, 480, 480), 1040, 70, 960, 960, { name: '橙色大圆', fill: solid(orange), strokeWidth: 0 }),
       pathNode(circlePath(520, 520, 520), 1000, 30, 1040, 1040, { name: '光晕', stroke: ink, strokeWidth: 1.5 }),
-      textNode('DINGCARD KEYNOTE', 120, 92, 700, 40, { name: '刊头', fontSize: 24, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', letterSpacing: 6 }),
+      textNode('FACET KEYNOTE', 120, 92, 700, 40, { name: '刊头', fontSize: 24, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', letterSpacing: 6 }),
       textNode('把复杂的事\n讲简单', 110, 290, 1180, 360, { name: '主标题', fontSize: 150, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', lineHeight: 1.12, letterSpacing: -4 }),
       textNode('一套为汇报、路演和课程准备的演示模板', 120, 694, 900, 60, { name: '导语', fontSize: 40, fontFamily: SANS, textFill: solid(muted), letterSpacing: 1 }),
       lineNode(120, 930, 880, ink, 2, { name: '封面线', cap: 'butt' }),
@@ -2394,7 +2394,7 @@ function createSalePosterDocument(): FreeformDocument {
       textNode('活动时间  10.1 – 10.31', 72, 1560, 936, 52, { name: '信息一', fontSize: 34, textFill: solid(coffee), align: 'center' }),
       textNode('全国直营门店可用', 72, 1616, 936, 52, { name: '信息二', fontSize: 34, textFill: solid(coffee), align: 'center' }),
       textNode('立即领券', 290, 1724, 500, 64, { name: '按钮文字', fontSize: 44, textFill: solid(cream), fontWeight: 'bold', align: 'center', letterSpacing: 4 }),
-      textNode('DINGCARD COFFEE', 72, 1846, 936, 40, { name: '品牌', fontSize: 24, fontFamily: UI, textFill: solid(brown), fontWeight: 'bold', align: 'center', letterSpacing: 8 }),
+      textNode('FACET COFFEE', 72, 1846, 936, 40, { name: '品牌', fontSize: 24, fontFamily: UI, textFill: solid(brown), fontWeight: 'bold', align: 'center', letterSpacing: 8 }),
     ], STORY),
   ])
 }
@@ -2422,7 +2422,7 @@ function salePosterTextOnly(): FreeformSlide {
     textNode('活动时间  10.1 – 10.31', 72, 1384, 936, 52, { name: '信息一', fontSize: 34, textFill: solid(coffee), align: 'center' }),
     textNode('全国直营门店可用', 72, 1440, 936, 52, { name: '信息二', fontSize: 34, textFill: solid(coffee), align: 'center' }),
     textNode('立即领券', 290, 1624, 500, 64, { name: '按钮文字', fontSize: 44, textFill: solid(cream), fontWeight: 'bold', align: 'center', letterSpacing: 4 }),
-    textNode('DINGCARD COFFEE', 72, 1846, 936, 40, { name: '品牌', fontSize: 24, fontFamily: UI, textFill: solid(brown), fontWeight: 'bold', align: 'center', letterSpacing: 8 }),
+    textNode('FACET COFFEE', 72, 1846, 936, 40, { name: '品牌', fontSize: 24, fontFamily: UI, textFill: solid(brown), fontWeight: 'bold', align: 'center', letterSpacing: 8 }),
   ], STORY)
 }
 
@@ -2489,8 +2489,8 @@ function createHiringPosterDocument(): FreeformDocument {
       ...position(1, '全职 · 可远程', '前端工程师'),
       ...position(2, '每周 4 天 · 3 个月起', '设计实习生'),
       textNode('弹性工作 · 不打卡 · 每年一次团队旅行', 72, 1500, 936, 60, { name: '正文', fontSize: 36, textFill: solid(blue), fontWeight: 'bold' }),
-      textNode('简历发到 hr@dingcard.app', 72, 1632, 936, 60, { name: '按钮文字', fontSize: 40, textFill: solid('#ffffff'), fontWeight: 'bold', align: 'center' }),
-      textNode('DINGCARD 叮卡', 72, 1806, 936, 44, { name: '品牌', fontSize: 26, fontFamily: UI, textFill: solid(ink), fontWeight: 'bold', letterSpacing: 6 }),
+      textNode('简历发到 hr@facet.app', 72, 1632, 936, 60, { name: '按钮文字', fontSize: 40, textFill: solid('#ffffff'), fontWeight: 'bold', align: 'center' }),
+      textNode('FACET 琢面', 72, 1806, 936, 44, { name: '品牌', fontSize: 26, fontFamily: UI, textFill: solid(ink), fontWeight: 'bold', letterSpacing: 6 }),
     ], STORY),
   ])
 }
@@ -2516,7 +2516,7 @@ function createFestivalPosterDocument(): FreeformDocument {
       textNode('中秋', 96, 1498, 120, 84, { name: '印章文字', fontSize: 44, fontFamily: SERIF, textFill: solid('#ffffff'), fontWeight: 'bold', align: 'center', rotation: -4, lineHeight: 1.4 }),
       textNode('丙午年 八月十五', 96, 1636, 500, 52, { name: '信息一', fontSize: 34, fontFamily: SERIF, textFill: solid(soft), letterSpacing: 4 }),
       textNode('2026.09.25', 96, 1742, 500, 44, { name: '信息二', fontSize: 28, fontFamily: UI, textFill: solid(soft), letterSpacing: 4 }),
-      textNode('叮卡 敬贺', 96, 1800, 500, 52, { name: '品牌', fontSize: 32, fontFamily: SERIF, textFill: solid(gold), letterSpacing: 6 }),
+      textNode('琢面 敬贺', 96, 1800, 500, 52, { name: '品牌', fontSize: 32, fontFamily: SERIF, textFill: solid(gold), letterSpacing: 6 }),
     ], STORY),
   ])
 }
@@ -2545,12 +2545,12 @@ function createInvitationDocument(): FreeformDocument {
       shapeNode('rect', 340, 1500, 400, 100, { type: 'transparent' }, { name: '按钮底板', cornerRadius: 50, stroke: gold, strokeWidth: 2 }),
       textNode('INVITATION', 140, 180, 800, 50, { name: '英文标语', fontSize: 28, fontFamily: UI, textFill: solid(gold), align: 'center', letterSpacing: 14 }),
       textNode('诚邀您参加', 140, 420, 800, 70, { name: '副标题', fontSize: 48, fontFamily: SERIF, textFill: solid(cream), align: 'center', letterSpacing: 8 }),
-      textNode('叮卡五周年\n年度设计之夜', 96, 520, 888, 300, { name: '标题', fontSize: 108, fontFamily: SERIF, textFill: solid(cream), fontWeight: 'bold', align: 'center', lineHeight: 1.3 }),
+      textNode('琢面五周年\n年度设计之夜', 96, 520, 888, 300, { name: '标题', fontSize: 108, fontFamily: SERIF, textFill: solid(cream), fontWeight: 'bold', align: 'center', lineHeight: 1.3 }),
       ...row(0, '时间', '2026 年 12 月 20 日 19:00'),
       ...row(1, '地点', '外滩源壹号 · 宴会厅'),
       ...row(2, '着装', '深色正装'),
       textNode('敬请回复', 340, 1522, 400, 56, { name: '按钮文字', fontSize: 36, fontFamily: SERIF, textFill: solid(gold), align: 'center', letterSpacing: 6 }),
-      textNode('叮卡团队 敬邀', 140, 1680, 800, 52, { name: '品牌', fontSize: 32, fontFamily: SERIF, textFill: solid(soft), align: 'center', letterSpacing: 4 }),
+      textNode('琢面团队 敬邀', 140, 1680, 800, 52, { name: '品牌', fontSize: 32, fontFamily: SERIF, textFill: solid(soft), align: 'center', letterSpacing: 4 }),
     ], STORY),
   ])
 }
@@ -2568,7 +2568,7 @@ function createQuoteCardDocument(): FreeformDocument {
       textNode('把复杂的事说简单，\n是一种能力。', 96, 300, 888, 380, { name: '标题', fontSize: 80, fontFamily: SERIF, textFill: solid(ink), fontWeight: 'bold', lineHeight: 1.4 }),
       textNode('—— 林一《写给自己的设计笔记》', 96, 760, 888, 56, { name: '副标题', fontSize: 34, textFill: solid(gray) }),
       textNode('每日一句 · 第 120 天', 96, 916, 600, 50, { name: '信息一', fontSize: 28, fontFamily: UI, textFill: solid(gray), letterSpacing: 2 }),
-      textNode('DINGCARD', 684, 916, 300, 50, { name: '品牌', fontSize: 28, fontFamily: UI, textFill: solid(ink), fontWeight: 'bold', align: 'right', letterSpacing: 6 }),
+      textNode('FACET', 684, 916, 300, 50, { name: '品牌', fontSize: 28, fontFamily: UI, textFill: solid(ink), fontWeight: 'bold', align: 'right', letterSpacing: 6 }),
     ], SQUARE),
   ])
 }
@@ -2600,7 +2600,7 @@ function createProductCardDocument(): FreeformDocument {
       ...point(2, '敏感肌也能用'),
       textNode('到手价', 64, 746, 300, 56, { name: '价格标签', fontSize: 40, textFill: solid(white), fontWeight: 'bold', align: 'center', letterSpacing: 4 }),
       textNode('¥59', 64, 802, 300, 130, { name: '角标', fontSize: 110, fontFamily: UI, textFill: solid(white), fontWeight: 'bold', align: 'center', letterSpacing: -2 }),
-      textNode('DINGCARD 植物所', 560, 980, 456, 44, { name: '品牌', fontSize: 26, fontFamily: UI, textFill: solid(green), fontWeight: 'bold', align: 'right', letterSpacing: 4 }),
+      textNode('FACET 植物所', 560, 980, 456, 44, { name: '品牌', fontSize: 26, fontFamily: UI, textFill: solid(green), fontWeight: 'bold', align: 'right', letterSpacing: 4 }),
     ], SQUARE),
   ])
 }
@@ -2631,7 +2631,7 @@ function productCardTextOnly(): FreeformSlide {
     ...point(2, '敏感肌也能用'),
     textNode('到手价', 576, 548, 436, 64, { name: '价格标签', fontSize: 44, textFill: solid(white), fontWeight: 'bold', align: 'center', letterSpacing: 6 }),
     textNode('¥59', 576, 612, 436, 180, { name: '角标', fontSize: 150, fontFamily: UI, textFill: solid(white), fontWeight: 'bold', align: 'center', letterSpacing: -2 }),
-    textNode('DINGCARD 植物所', 560, 980, 456, 44, { name: '品牌', fontSize: 26, fontFamily: UI, textFill: solid(green), fontWeight: 'bold', align: 'right', letterSpacing: 4 }),
+    textNode('FACET 植物所', 560, 980, 456, 44, { name: '品牌', fontSize: 26, fontFamily: UI, textFill: solid(green), fontWeight: 'bold', align: 'right', letterSpacing: 4 }),
   ], SQUARE)
 }
 
@@ -2677,7 +2677,7 @@ function createVideoCoverDocument(): FreeformDocument {
         name: '副标题', fontSize: 52, textFill: solid(black), fontWeight: 'bold',
         effect: { type: 'background', color: yellow, amount: 30, radius: 0 },
       }),
-      textNode('叮卡财经', 140, 934, 700, 52, { name: '品牌', fontSize: 34, textFill: solid(white), fontWeight: 'bold', letterSpacing: 2 }),
+      textNode('琢面财经', 140, 934, 700, 52, { name: '品牌', fontSize: 34, textFill: solid(white), fontWeight: 'bold', letterSpacing: 2 }),
       textNode('4K · 60FPS', 1376, 848, 392, 36, { name: '规格', fontSize: 22, fontFamily: UI, textFill: solid(grey), fontWeight: 'bold', letterSpacing: 4 }),
       ...(['-2', '0', '+2'] as const).map((stop, index) => textNode(stop, 1340 + index * 192, 942, 80, 36, {
         name: `曝光值${index + 1}`, fontSize: 22, fontFamily: UI, textFill: solid(grey), align: 'center',
@@ -2702,7 +2702,7 @@ function createArticleCoverDocument(): FreeformDocument {
       }),
       textNode('一座城市的\n步行友好度', 88, 196, 920, 320, { name: '标题', fontSize: 120, textFill: solid(cream), fontWeight: 'bold', lineHeight: 1.18, letterSpacing: -2 }),
       textNode('我们走了 30 条街，记下这些细节', 96, 536, 920, 64, { name: '副标题', fontSize: 40, textFill: solid(muted) }),
-      textNode('叮卡周刊', 96, 670, 600, 48, { name: '品牌', fontSize: 28, fontFamily: UI, textFill: solid(muted), fontWeight: 'bold', letterSpacing: 4 }),
+      textNode('琢面周刊', 96, 670, 600, 48, { name: '品牌', fontSize: 28, fontFamily: UI, textFill: solid(muted), fontWeight: 'bold', letterSpacing: 4 }),
     ], WECHAT_COVER),
   ])
 }
@@ -2721,7 +2721,7 @@ function articleCoverTextOnly(): FreeformSlide {
     }),
     textNode('一座城市的\n步行友好度', 96, 164, 1608, 352, { name: '标题', fontSize: 120, textFill: solid(cream), fontWeight: 'bold', align: 'center', lineHeight: 1.18, letterSpacing: -2, verticalAlign: 'middle' }),
     textNode('我们走了 30 条街，记下这些细节', 196, 536, 1408, 64, { name: '副标题', fontSize: 40, textFill: solid(muted), align: 'center' }),
-    textNode('叮卡周刊', 600, 670, 600, 48, { name: '品牌', fontSize: 28, fontFamily: UI, textFill: solid(muted), fontWeight: 'bold', align: 'center', letterSpacing: 4 }),
+    textNode('琢面周刊', 600, 670, 600, 48, { name: '品牌', fontSize: 28, fontFamily: UI, textFill: solid(muted), fontWeight: 'bold', align: 'center', letterSpacing: 4 }),
   ], WECHAT_COVER)
 }
 
@@ -2835,7 +2835,7 @@ function createNoteCoverDocument(): FreeformDocument {
       ...point(1, '一页只说一件事'),
       ...point(2, '字号至少拉开两档'),
       decorationNode('star', 912, 1218, 112, { name: '星星', rotation: 14 }),
-      textNode('@叮卡设计笔记', 88, 1334, 700, 56, { name: '品牌', fontSize: 32, textFill: solid(muted), fontWeight: 'bold' }),
+      textNode('@琢面设计笔记', 88, 1334, 700, 56, { name: '品牌', fontSize: 32, textFill: solid(muted), fontWeight: 'bold' }),
     ]),
   ])
 }
@@ -2861,7 +2861,7 @@ function createPhotoCoverDocument(): FreeformDocument {
       textNode('周末去哪儿\n城市漫步路线', 80, 920, 920, 300, { name: '标题', fontSize: 112, textFill: solid(ink), fontWeight: 'bold', lineHeight: 1.24, letterSpacing: -2 }),
       textNode('6 个小众打卡点，附路线图', 88, 1236, 904, 64, { name: '副标题', fontSize: 42, textFill: solid(muted) }),
       decorationNode('underline-wave', 88, 1316, 240, { name: '波浪线', color: '#d9503f' }),
-      textNode('@叮卡周末', 88, 1352, 600, 52, { name: '品牌', fontSize: 30, textFill: solid(muted), fontWeight: 'bold' }),
+      textNode('@琢面周末', 88, 1352, 600, 52, { name: '品牌', fontSize: 30, textFill: solid(muted), fontWeight: 'bold' }),
     ]),
   ])
 }
@@ -2889,7 +2889,7 @@ function photoCoverTextOnly(): FreeformSlide {
     textNode('必去', 806, 898, 200, 76, { name: '角标', fontSize: 50, textFill: solid('#ffffff'), fontWeight: 'bold', align: 'center', rotation: -10, lineHeight: 1.2 }),
     textNode('6 个小众打卡点，附路线图', 88, 1092, 904, 64, { name: '副标题', fontSize: 42, textFill: solid(muted) }),
     decorationNode('underline-wave', 88, 1172, 240, { name: '波浪线', color: '#d9503f' }),
-    textNode('@叮卡周末', 88, 1208, 600, 52, { name: '品牌', fontSize: 30, textFill: solid(muted), fontWeight: 'bold' }),
+    textNode('@琢面周末', 88, 1208, 600, 52, { name: '品牌', fontSize: 30, textFill: solid(muted), fontWeight: 'bold' }),
   ])
 }
 
@@ -2925,7 +2925,7 @@ function createMenuDocument(): FreeformDocument {
       ...item(7, '柚子美式', '30'),
       lineNode(110, 1440, 1020, ink, 3, { name: '底线', cap: 'butt' }),
       textNode('所有咖啡可换燕麦奶 +3 元，可做冰、可少糖', 110, 1476, 1020, 56, { name: '正文', fontSize: 30, textFill: solid(muted) }),
-      textNode('DINGCARD COFFEE · 城南创意园 B 座 1 层', 110, 1630, 1020, 50, { name: '品牌', fontSize: 28, fontFamily: UI, textFill: solid(ink), fontWeight: 'bold', letterSpacing: 2 }),
+      textNode('FACET COFFEE · 城南创意园 B 座 1 层', 110, 1630, 1020, 50, { name: '品牌', fontSize: 28, fontFamily: UI, textFill: solid(ink), fontWeight: 'bold', letterSpacing: 2 }),
     ], A4),
   ])
 }
@@ -2996,7 +2996,7 @@ function createPriceListDocument(): FreeformDocument {
       textNode('以上价格含基础修型 · 节假日正常营业', 160, 1486, 760, 48, { name: '正文', fontSize: 28, textFill: solid(muted), align: 'center' }),
       textNode('私信预约', 290, 1574, 500, 60, { name: '按钮文字', fontSize: 38, textFill: solid(wine), fontWeight: 'bold', align: 'center', letterSpacing: 8 }),
       textNode('0 2026 1013 0001 8', 290, 1770, 500, 34, { name: '条码数字', fontSize: 22, fontFamily: UI, textFill: solid(ink), align: 'center', letterSpacing: 8 }),
-      textNode('@叮卡美甲工作室', 80, 1858, 920, 44, { name: '品牌', fontSize: 28, textFill: solid('#ead9d4'), align: 'center', letterSpacing: 2 }),
+      textNode('@琢面美甲工作室', 80, 1858, 920, 44, { name: '品牌', fontSize: 28, textFill: solid('#ead9d4'), align: 'center', letterSpacing: 2 }),
     ], STORY),
   ])
 }
@@ -3023,10 +3023,10 @@ function createCertificateDocument(): FreeformDocument {
       textNode('CERTIFICATE OF HONOR', 0, 150, 1754, 50, { name: '英文标题', fontSize: 28, fontFamily: UI, textFill: solid(goldInk), fontWeight: 'bold', align: 'center', letterSpacing: 14 }),
       textNode('荣誉证书', 0, 208, 1754, 176, { name: '标题', fontSize: 128, fontFamily: SERIF, textFill: solid(ink), fontWeight: 'bold', align: 'center', letterSpacing: 36 }),
       textNode('林一', 427, 452, 900, 150, { name: '获得者', fontSize: 104, fontFamily: KAI, textFill: solid(ink), align: 'center', letterSpacing: 12 }),
-      textNode('在 2026 年度「叮卡设计挑战赛」中表现突出，荣获一等奖。\n特发此证，以资鼓励。', 227, 652, 1300, 170, {
+      textNode('在 2026 年度「琢面设计挑战赛」中表现突出，荣获一等奖。\n特发此证，以资鼓励。', 227, 652, 1300, 170, {
         name: '正文', fontSize: 40, fontFamily: SERIF, textFill: solid(muted), align: 'center', lineHeight: 1.75,
       }),
-      textNode('叮卡设计委员会', 220, 996, 600, 60, { name: '颁发单位', fontSize: 36, fontFamily: SERIF, textFill: solid(ink), fontWeight: 'bold', align: 'center', letterSpacing: 4 }),
+      textNode('琢面设计委员会', 220, 996, 600, 60, { name: '颁发单位', fontSize: 36, fontFamily: SERIF, textFill: solid(ink), fontWeight: 'bold', align: 'center', letterSpacing: 4 }),
       textNode('二〇二六年十月', 220, 1060, 600, 52, { name: '信息一', fontSize: 30, fontFamily: SERIF, textFill: solid(muted), align: 'center', letterSpacing: 4 }),
       textNode('No. 2026-018', 1300, 100, 360, 40, { name: '信息二', fontSize: 22, fontFamily: UI, textFill: solid(goldInk), align: 'right', letterSpacing: 2 }),
     ], A4_LANDSCAPE),
@@ -3042,7 +3042,7 @@ function createMomentsGridDocument(): FreeformDocument {
     textNode('2026 · 10', 150, 170, 900, 140, { name: '角标', fontSize: 96, fontFamily: UI, textFill: solid('#5b2a4e'), fontWeight: 'bold', letterSpacing: 8 }),
     textNode('你好，十月', 0, 1290, 3240, 660, { name: '标题', fontSize: 500, fontFamily: SERIF, textFill: solid(cream), fontWeight: 'bold', align: 'center', letterSpacing: 24, lineHeight: 1.2, shadow: shade }),
     textNode('愿你被温柔以待', 1080, 2520, 1080, 150, { name: '副标题', fontSize: 92, fontFamily: SERIF, textFill: solid(cream), align: 'center', letterSpacing: 8, shadow: shade }),
-    textNode('@叮卡', 2280, 3010, 810, 100, { name: '品牌', fontSize: 64, fontFamily: UI, textFill: solid(cream), fontWeight: 'bold', align: 'right', letterSpacing: 4, shadow: shade }),
+    textNode('@琢面', 2280, 3010, 810, 100, { name: '品牌', fontSize: 64, fontFamily: UI, textFill: solid(cream), fontWeight: 'bold', align: 'right', letterSpacing: 4, shadow: shade }),
   ], MOMENTS_GRID)
   // Guides on the cuts, so the nine squares show while laying it out.
   page.guides = [1080, 2160].flatMap((position) => (['x', 'y'] as const).map((axis) => ({ id: uuid(), axis, position })))
@@ -3059,7 +3059,7 @@ function createTimetableDocument(): FreeformDocument {
       decorationNode('sparkle', 1394, 64, 44, { color: '#ffc53d' }),
       textNode('课程表', 86, 66, 900, 140, { name: '标题', fontSize: 100, textFill: solid(ink), fontWeight: 'bold', letterSpacing: 6 }),
       textNode('三年级二班 · 2026 秋季学期', 92, 206, 1000, 60, { name: '副标题', fontSize: 36, textFill: solid(muted) }),
-      textNode('叮卡实验小学', 1100, 208, 564, 56, { name: '品牌', fontSize: 32, textFill: solid(muted), fontWeight: 'bold', align: 'right', letterSpacing: 2 }),
+      textNode('琢面实验小学', 1100, 208, 564, 56, { name: '品牌', fontSize: 32, textFill: solid(muted), fontWeight: 'bold', align: 'right', letterSpacing: 2 }),
       ...tableNodes(TIMETABLE_TABLE, TIMETABLE_SAMPLE, uuid),
     ], A4_LANDSCAPE),
   ])
@@ -3089,7 +3089,7 @@ function createCompareTableDocument(): FreeformDocument {
         name: '对比表', ink, headerFill: pale, grid: 'rows', lineColor: '#c9c4b8', lineWidth: 2, fontSize: 38, colWidths: [1.3, 1, 1],
       }),
       textNode('最后选了乙 App：\n自动同步省心', 108, 1482, 908, 140, { name: '结论', fontSize: 46, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', lineHeight: 1.4 }),
-      textNode('@叮卡工作室', 64, 1826, 640, 48, { name: '品牌', fontSize: 28, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', letterSpacing: 2 }),
+      textNode('@琢面工作室', 64, 1826, 640, 48, { name: '品牌', fontSize: 28, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', letterSpacing: 2 }),
     ], STORY),
   ])
 }
@@ -3167,7 +3167,7 @@ function createSolarTermDocument(): FreeformDocument {
       textNode("FROST'S DESCENT", 96, 300, 480, 40, { name: '英文', fontSize: 24, fontFamily: SERIF, textFill: solid(muted), letterSpacing: 8 }),
       textNode('10 月 23 日', 96, 352, 500, 84, { name: '信息一', fontSize: 64, fontFamily: SERIF, textFill: solid(ink), fontWeight: 'bold' }),
       textNode('二十四节气的第十八个，\n秋天就到这里了。', 96, 452, 500, 120, { name: '信息二', fontSize: 32, fontFamily: SERIF, textFill: solid(muted), lineHeight: 1.75 }),
-      textNode('叮卡 · 节气日历', 96, 1800, 600, 48, { name: '品牌', fontSize: 28, fontFamily: SERIF, textFill: solid(ink), letterSpacing: 6 }),
+      textNode('琢面 · 节气日历', 96, 1800, 600, 48, { name: '品牌', fontSize: 28, fontFamily: SERIF, textFill: solid(ink), letterSpacing: 6 }),
     ], STORY),
   ])
 }
@@ -3205,7 +3205,7 @@ function createDataRoundupDocument(): FreeformDocument {
       chartNode('bar', ['一月', '二月', '三月', '四月', '五月', '六月'], [{ name: '作品', values: [8, 12, 15, 24, 20, 28], color: vermilion }], 64, 1270, 952, 480, {
         name: '图表', showValues: true, ink,
       }),
-      textNode('@叮卡工作室', 64, 1826, 640, 48, { name: '品牌', fontSize: 28, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', letterSpacing: 2 }),
+      textNode('@琢面工作室', 64, 1826, 640, 48, { name: '品牌', fontSize: 28, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', letterSpacing: 2 }),
     ], STORY),
   ])
 }
@@ -3238,7 +3238,7 @@ function createGrowthTimelineDocument(): FreeformDocument {
       ...step(3, '9 月', '粉丝破万，开始做系列内容'),
       ...step(4, '12 月', '工作室成立，全职做内容'),
       textNode('明年，把画画捡回来', 64, 1680, 952, 70, { name: '结论', fontSize: 46, fontFamily: SERIF, textFill: solid(mustard), fontWeight: 'bold' }),
-      textNode('@叮卡成长记录', 64, 1826, 640, 48, { name: '品牌', fontSize: 28, fontFamily: SERIF, textFill: solid(soft), letterSpacing: 2 }),
+      textNode('@琢面成长记录', 64, 1826, 640, 48, { name: '品牌', fontSize: 28, fontFamily: SERIF, textFill: solid(soft), letterSpacing: 2 }),
     ], STORY),
   ])
 }
@@ -3307,7 +3307,7 @@ function createPodcastCoverDocument(): FreeformDocument {
       lineNode(60, 266, 96, black, 6, { name: '标题线', cap: 'butt' }),
       textNode('和林一聊聊设计里的耐心', 60, 286, 640, 48, { name: '副标题', fontSize: 30, fontFamily: SANS, textFill: solid(black), letterSpacing: 2 }),
       textNode('EP.12', 384, 742, 320, 110, { name: '角标', fontSize: 92, fontFamily: ARCHIVO, textFill: solid(black), letterSpacing: -2 }),
-      textNode('叮卡电台', 388, 960, 300, 52, { name: '品牌', fontSize: 34, fontFamily: SANS, textFill: solid(black), fontWeight: 'bold', letterSpacing: 6 }),
+      textNode('琢面电台', 388, 960, 300, 52, { name: '品牌', fontSize: 34, fontFamily: SANS, textFill: solid(black), fontWeight: 'bold', letterSpacing: 6 }),
     ], SQUARE),
   ])
 }
@@ -3325,7 +3325,7 @@ function createPitchCoverDocument(): FreeformDocument {
       glow('光斑三', '#cec7ee', 1220, -380, 900, 800, 0.9),
       glow('光斑四', '#ecdacd', 80, 640, 1000, 760, 0.8),
       lineNode(96, 136, 1728, ink, 2, { name: '刊头线', cap: 'butt' }),
-      textNode('DINGCARD', 96, 70, 700, 48, { name: '品牌', fontSize: 30, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', letterSpacing: 8 }),
+      textNode('FACET', 96, 70, 700, 48, { name: '品牌', fontSize: 30, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', letterSpacing: 8 }),
       textNode('汇报人  林一', 1224, 72, 600, 48, { name: '信息一', fontSize: 30, fontFamily: SANS, textFill: solid(muted), align: 'right', letterSpacing: 2 }),
       textNode('增长计划', 76, 330, 1360, 420, { name: '标题', fontSize: 320, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', letterSpacing: -12, lineHeight: 1.2 }),
       textNode('商业计划书\nPitch Deck 2027', 1440, 560, 400, 140, { name: '副标题', fontSize: 40, fontFamily: SANS, textFill: solid(muted), lineHeight: 1.4 }),
@@ -3402,7 +3402,7 @@ function createDessertMenuDocument(): FreeformDocument {
       ...item(7, '焦糖布丁', '26'),
       pathNode('M 0 10 Q 15 0 30 10 T 60 10 T 90 10 T 120 10 T 150 10', 120, 1410, 150, 20, { name: '波浪线', stroke: orange, strokeWidth: 3, cap: 'round' }),
       textNode('整只蛋糕请提前一天预订，\n所有甜品都可以做小份。', 120, 1452, 640, 110, { name: '正文', fontSize: 30, fontFamily: SERIF, textFill: solid(brown), lineHeight: 1.7 }),
-      textNode('叮卡甜品店 · 每日 10:00 – 20:00', 120, 1620, 680, 48, { name: '品牌', fontSize: 30, fontFamily: SERIF, textFill: solid(ink), fontWeight: 'bold', letterSpacing: 2 }),
+      textNode('琢面甜品店 · 每日 10:00 – 20:00', 120, 1620, 680, 48, { name: '品牌', fontSize: 30, fontFamily: SERIF, textFill: solid(ink), fontWeight: 'bold', letterSpacing: 2 }),
     ], A4),
   ])
 }
@@ -3451,7 +3451,7 @@ function createAutumnMarketDocument(): FreeformDocument {
       textNode('手作 · 咖啡 · 旧书 · 音乐', 260, 838, 560, 64, { name: '正文', fontSize: 40, fontFamily: SERIF, textFill: solid(orange), fontWeight: 'bold', align: 'center', letterSpacing: 2 }),
       textNode('10 月 24 – 25 日  10:00 起', 90, 938, 900, 70, { name: '信息一', fontSize: 50, fontFamily: SERIF, textFill: solid(brown), fontWeight: 'bold', align: 'center' }),
       textNode('城南创意园 · 中央草坪', 90, 1020, 900, 56, { name: '信息二', fontSize: 36, fontFamily: SERIF, textFill: solid(muted), align: 'center', letterSpacing: 4 }),
-      textNode('叮卡生活节', 90, 1088, 900, 44, { name: '品牌', fontSize: 26, fontFamily: SERIF, textFill: solid(brown), fontWeight: 'bold', align: 'center', letterSpacing: 10 }),
+      textNode('琢面生活节', 90, 1088, 900, 44, { name: '品牌', fontSize: 26, fontFamily: SERIF, textFill: solid(brown), fontWeight: 'bold', align: 'center', letterSpacing: 10 }),
     ]),
   ])
 }
@@ -3584,7 +3584,7 @@ function createWordOfYearDocument(): FreeformDocument {
       textNode('稳，是这一年最想对自己说的话。\n不急，不慌，一步一步，把日子过稳。', 88, 1410, 904, 150, { name: '正文', fontSize: 40, fontFamily: SERIF, textFill: solid(ink), align: 'center', lineHeight: 1.75 }),
       lineNode(500, 1610, 80, red, 3, { name: '短线', cap: 'butt' }),
       textNode('你的年度汉字是哪一个？', 88, 1648, 904, 56, { name: '信息一', fontSize: 34, fontFamily: SERIF, textFill: solid(muted), align: 'center', letterSpacing: 4 }),
-      textNode('叮卡 · 年终特辑', 88, 1796, 904, 48, { name: '品牌', fontSize: 28, fontFamily: SERIF, textFill: solid(ink), align: 'center', letterSpacing: 8 }),
+      textNode('琢面 · 年终特辑', 88, 1796, 904, 48, { name: '品牌', fontSize: 28, fontFamily: SERIF, textFill: solid(ink), align: 'center', letterSpacing: 8 }),
     ], STORY),
   ])
 }
@@ -3761,7 +3761,7 @@ function createDoubleElevenDocument(): FreeformDocument {
       }),
       textNode('COUPON', ticket.x + 72, ticket.y + ticket.tear + 64, 400, 72, { name: '券名', fontSize: 52, fontFamily: ARCHIVO, textFill: solid(red), letterSpacing: 6 }),
       textNode('¥50', ticket.x + 452, ticket.y + ticket.tear + 40, 380, 120, { name: '券额', fontSize: 96, fontFamily: SANS, textFill: solid(red), fontWeight: 'bold', align: 'right' }),
-      textNode('叮卡生活馆 · 官方旗舰店', 88, 96, 904, 48, { name: '品牌', fontSize: 30, fontFamily: SANS, textFill: solid(cream), fontWeight: 'bold', align: 'center', letterSpacing: 6 }),
+      textNode('琢面生活馆 · 官方旗舰店', 88, 96, 904, 48, { name: '品牌', fontSize: 30, fontFamily: SANS, textFill: solid(cream), fontWeight: 'bold', align: 'center', letterSpacing: 6 }),
       textNode('年终好价节', 88, 868, 904, 320, {
         name: '标题', fontSize: 132, fontFamily: SANS, textFill: solid(cream), fontWeight: 'bold', align: 'center', letterSpacing: 12, lineHeight: 1.15, verticalAlign: 'bottom',
       }),
@@ -3839,7 +3839,7 @@ function createChristmasCardDocument(): FreeformDocument {
       lineNode(500, 962, 80, cream, 3, { name: '分隔线', cap: 'butt' }),
       textNode('愿你今晚有热可可、有礼物，\n也有想见的人。', 88, 992, 904, 120, { name: '正文', fontSize: 34, fontFamily: SANS, textFill: solid(cream), align: 'center', lineHeight: 1.7 }),
       textNode('12 月 24 日 · 平安夜', 88, 1136, 904, 44, { name: '信息一', fontSize: 30, fontFamily: SANS, textFill: solid(cream), align: 'center', letterSpacing: 4 }),
-      textNode('—— 叮卡 敬上', 88, 1196, 904, 48, { name: '署名', fontSize: 32, fontFamily: SANS, textFill: solid(cream), fontWeight: 'bold', align: 'center', letterSpacing: 4 }),
+      textNode('—— 琢面 敬上', 88, 1196, 904, 48, { name: '署名', fontSize: 32, fontFamily: SANS, textFill: solid(cream), fontWeight: 'bold', align: 'center', letterSpacing: 4 }),
     ]),
   ])
 }
@@ -3889,7 +3889,7 @@ function createNewYearCalendarDocument(): FreeformDocument {
       }),
       ...row(0, '宜', '重新开始　早睡早起', red),
       ...row(1, '忌', '回头看　熬夜', ink),
-      textNode('叮卡 · 新年快乐', 88, 1318, 904, 48, { name: '品牌', fontSize: 30, fontFamily: SERIF, textFill: solid(paper), align: 'center', letterSpacing: 8 }),
+      textNode('琢面 · 新年快乐', 88, 1318, 904, 48, { name: '品牌', fontSize: 30, fontFamily: SERIF, textFill: solid(paper), align: 'center', letterSpacing: 8 }),
     ]),
   ])
 }
@@ -3931,7 +3931,7 @@ function createSpringFestivalDocument(): FreeformDocument {
       textNode('愿新的一年，日子有盼头，\n心里有光，身边有人。', 88, 1290, 904, 144, { name: '正文', fontSize: 38, fontFamily: SERIF, textFill: solid(pale), align: 'center', lineHeight: 1.8 }),
       ...row(0, '除夕', '2 月 5 日 · 周五'),
       ...row(1, '春节', '2 月 6 日 · 周六'),
-      textNode('叮卡 敬贺', 88, 1744, 904, 52, { name: '品牌', fontSize: 34, fontFamily: SERIF, textFill: solid(pale), align: 'center', letterSpacing: 10 }),
+      textNode('琢面 敬贺', 88, 1744, 904, 52, { name: '品牌', fontSize: 34, fontFamily: SERIF, textFill: solid(pale), align: 'center', letterSpacing: 10 }),
     ], STORY),
   ])
 }
@@ -4018,7 +4018,7 @@ function createListicleCoverDocument(): FreeformDocument {
       pathNode(circlePath(300, 300, 300), 60, 83, 600, 600, { name: '圆环', stroke: paper, strokeWidth: 3, opacity: 0.45 }),
       textNode('Nº', 72, 40, 200, 76, { name: '编号', fontSize: 64, fontFamily: PLAYFAIR, textFill: solid(paper), italic: true }),
       textNode('07', 24, 120, 672, 560, { name: '角标', fontSize: 460, fontFamily: ARCHIVO, textFill: solid(paper), align: 'center', letterSpacing: -12, lineHeight: 1.1 }),
-      textNode('叮卡排版课 · 第 38 期', 800, 150, 904, 40, { name: '品牌', fontSize: 26, fontFamily: SANS, textFill: solid(red), fontWeight: 'bold', letterSpacing: 4 }),
+      textNode('琢面排版课 · 第 38 期', 800, 150, 904, 40, { name: '品牌', fontSize: 26, fontFamily: SANS, textFill: solid(red), fontWeight: 'bold', letterSpacing: 4 }),
       textNode('让文章更好读的\n排版习惯', 796, 214, 908, 270, { name: '标题', fontSize: 96, fontFamily: SERIF, textFill: solid(ink), fontWeight: 'bold', lineHeight: 1.3, letterSpacing: 2, verticalAlign: 'middle' }),
       lineNode(800, 512, 88, ink, 6, { name: '标题线', cap: 'butt' }),
       textNode('从字号、行距到留白，一次讲清', 800, 548, 904, 56, { name: '副标题', fontSize: 36, fontFamily: SANS, textFill: solid(muted), letterSpacing: 1 }),
@@ -4054,7 +4054,7 @@ function createRidgeCoverDocument(): FreeformDocument {
       ridge('远山四', '#46697a', [[-16, 674], [340, 656], [700, 680], [1040, 652], [1340, 628], [1600, 650], [1816, 624]]),
       ridge('远山五', '#20404d', [[-16, 716], [420, 700], [860, 722], [1260, 700], [1560, 714], [1816, 690]]),
       textNode('旅行笔记', 96, 96, 400, 40, { name: '角标', fontSize: 26, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', letterSpacing: 6 }),
-      textNode('叮卡周刊', 1404, 96, 300, 40, { name: '品牌', fontSize: 26, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', align: 'right', letterSpacing: 6 }),
+      textNode('琢面周刊', 1404, 96, 300, 40, { name: '品牌', fontSize: 26, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', align: 'right', letterSpacing: 6 }),
       textNode('去山里\n住三天', 90, 150, 900, 260, { name: '标题', fontSize: 100, fontFamily: SERIF, textFill: solid(ink), fontWeight: 'bold', lineHeight: 1.25, letterSpacing: 4, verticalAlign: 'middle' }),
       textNode('一个人的徒步与慢生活', 96, 426, 800, 52, { name: '副标题', fontSize: 34, fontFamily: SANS, textFill: solid(deep), letterSpacing: 2 }),
     ], WECHAT_COVER),
@@ -4102,7 +4102,7 @@ function createSummitVisualDocument(): FreeformDocument {
       moon('卫星一', 620, 210, -18, 110, 22, lime),
       moon('卫星二', 520, 160, 28, 24, 16, white),
       moon('卫星三', 420, 420, 0, 300, 12, '#7f8fd6'),
-      textNode('DINGCARD SUMMIT', 120, 96, 800, 44, { name: '品牌', fontSize: 28, fontFamily: SANS, textFill: solid(white), fontWeight: 'bold', letterSpacing: 8 }),
+      textNode('FACET SUMMIT', 120, 96, 800, 44, { name: '品牌', fontSize: 28, fontFamily: SANS, textFill: solid(white), fontWeight: 'bold', letterSpacing: 8 }),
       textNode('2026', 1500, 92, 300, 52, { name: '角标', fontSize: 40, fontFamily: ARCHIVO, textFill: solid(lime), align: 'right' }),
       textNode('第五届 · 设计与智能大会', 120, 318, 1000, 56, { name: '副标题', fontSize: 38, fontFamily: SANS, textFill: solid(lime), letterSpacing: 4 }),
       textNode('未来的\n设计工具', 110, 386, 1100, 360, { name: '标题', fontSize: 150, fontFamily: SANS, textFill: solid(white), fontWeight: 'bold', lineHeight: 1.15, letterSpacing: 2, verticalAlign: 'middle' }),
@@ -4153,7 +4153,7 @@ function createGalaBackdropDocument(): FreeformDocument {
       lineNode(1000, 772, 260, gold, 2, { name: '饰线右', cap: 'butt' }),
       ...row(0, '时间', '2027.01.16  18:30'),
       ...row(1, '地点', '外滩华尔道夫酒店'),
-      textNode('叮卡科技 · 全体同仁', 160, 950, 1600, 44, { name: '品牌', fontSize: 28, fontFamily: SERIF, textFill: solid(gold), align: 'center', letterSpacing: 12 }),
+      textNode('琢面科技 · 全体同仁', 160, 950, 1600, 44, { name: '品牌', fontSize: 28, fontFamily: SERIF, textFill: solid(gold), align: 'center', letterSpacing: 12 }),
     ], LANDSCAPE),
   ])
 }
@@ -4180,7 +4180,7 @@ function createAgendaSheetDocument(): FreeformDocument {
     slide('议程', solid(paper), [
       shapeNode('rect', -TEMPLATE_EDGE_BLEED, -TEMPLATE_EDGE_BLEED, 636, 1240 + TEMPLATE_EDGE_BLEED * 2, solid(blue), { name: '色块', cornerRadius: 0 }),
       pathNode(arcs, 0, 920, 320, 320, { name: '弧线', stroke: '#6f88ff', strokeWidth: 2, opacity: 0.55 }),
-      textNode('DINGCARD FORUM', 96, 96, 460, 40, { name: '品牌', fontSize: 26, fontFamily: SANS, textFill: solid('#ffffff'), fontWeight: 'bold', letterSpacing: 8 }),
+      textNode('FACET FORUM', 96, 96, 460, 40, { name: '品牌', fontSize: 26, fontFamily: SANS, textFill: solid('#ffffff'), fontWeight: 'bold', letterSpacing: 8 }),
       textNode('第五届年度大会', 96, 296, 460, 48, { name: '副标题', fontSize: 32, fontFamily: SANS, textFill: solid(pale), letterSpacing: 4 }),
       textNode('设计与\n智能峰会', 88, 352, 480, 304, { name: '标题', fontSize: 104, fontFamily: SANS, textFill: solid('#ffffff'), fontWeight: 'bold', lineHeight: 1.15, letterSpacing: 2, verticalAlign: 'middle' }),
       textNode('11 月 18 日 · 星期三\n上海西岸艺术中心 B 馆', 96, 684, 460, 110, { name: '正文', fontSize: 32, fontFamily: SANS, textFill: solid('#ffffff'), lineHeight: 1.65 }),
@@ -4205,7 +4205,7 @@ function createAnnualReportDocument(): FreeformDocument {
   return documentFromSlides([
     slide('封面', solid(paper), [
       contourNode('等高线', 930, 940, 8, 50, 1.25, gold, 0.8),
-      textNode('叮卡科技有限公司', 100, 100, 640, 44, { name: '品牌', fontSize: 28, fontFamily: SANS, textFill: solid(navy), fontWeight: 'bold', letterSpacing: 4 }),
+      textNode('琢面科技有限公司', 100, 100, 640, 44, { name: '品牌', fontSize: 28, fontFamily: SANS, textFill: solid(navy), fontWeight: 'bold', letterSpacing: 4 }),
       textNode('ANNUAL REPORT', 640, 104, 500, 40, { name: '英文', fontSize: 24, fontFamily: SANS, textFill: solid(navy), fontWeight: 'bold', align: 'right', letterSpacing: 8 }),
       lineNode(100, 166, 1040, navy, 2, { name: '刊头线', cap: 'butt' }),
       textNode('2026', 84, 210, 1080, 400, { name: '角标', fontSize: 360, fontFamily: ARCHIVO, textFill: solid(navy), letterSpacing: -10, lineHeight: 1.05 }),
@@ -4248,12 +4248,12 @@ function createCountdownDocument(): FreeformDocument {
       pathNode(dialTicks(ring, ring, radius, 16, 60, (index) => index % 5 !== 0), box.x, box.y, box.size, box.size, { name: '刻度', stroke: ink, strokeWidth: 3, cap: 'butt' }),
       pathNode(dialTicks(ring, ring, radius, 36, 60, (index) => index % 5 === 0), box.x, box.y, box.size, box.size, { name: '大刻度', stroke: ink, strokeWidth: 6, cap: 'butt' }),
       pathNode('M 0 0 L 28 0 L 14 24 Z', cx - 14, box.y - 30, 28, 24, { name: '指针', fill: solid(red), strokeWidth: 0 }),
-      textNode('叮卡', 88, 64, 400, 44, { name: '品牌', fontSize: 28, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', letterSpacing: 6 }),
+      textNode('琢面', 88, 64, 400, 44, { name: '品牌', fontSize: 28, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', letterSpacing: 6 }),
       textNode('COUNTDOWN', 592, 68, 400, 40, { name: '英文', fontSize: 22, fontFamily: SANS, textFill: solid(muted), fontWeight: 'bold', align: 'right', letterSpacing: 8 }),
       textNode('距离新品发布还有', 290, 268, 500, 48, { name: '副标题', fontSize: 34, fontFamily: SANS, textFill: solid(ink), align: 'center', letterSpacing: 2 }),
       textNode('3', 290, 338, 500, 296, { name: '角标', fontSize: 280, fontFamily: ARCHIVO, textFill: solid(ink), align: 'center', lineHeight: 1.05 }),
       textNode('DAYS', 290, 644, 500, 52, { name: '单位', fontSize: 40, fontFamily: SANS, textFill: solid(red), fontWeight: 'bold', align: 'center', letterSpacing: 16 }),
-      textNode('叮卡 App 3.0 发布会', 88, 838, 904, 80, { name: '标题', fontSize: 60, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', align: 'center' }),
+      textNode('琢面 App 3.0 发布会', 88, 838, 904, 80, { name: '标题', fontSize: 60, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', align: 'center' }),
       textNode('11 月 18 日 20:00 · 线上直播', 88, 934, 904, 48, { name: '信息一', fontSize: 32, fontFamily: SANS, textFill: solid(muted), align: 'center' }),
     ], SQUARE),
   ])
@@ -4321,7 +4321,7 @@ function createHabitTrackerDocument(): FreeformDocument {
       textNode('每天 6:30 起床，做一件喜欢的事', 88, 462, 904, 52, { name: '副标题', fontSize: 36, fontFamily: SANS, textFill: solid(muted), letterSpacing: 1 }),
       textNode('坚持到第 30 天，奖励自己一次短途旅行。', 88, 1300, 904, 52, { name: '正文', fontSize: 32, fontFamily: SANS, textFill: solid(ink), letterSpacing: 1 }),
       lineNode(88, 1366, 64, greenInk, 4, { name: '短线', cap: 'butt' }),
-      textNode('叮卡打卡本', 168, 1356, 600, 40, { name: '品牌', fontSize: 26, fontFamily: SANS, textFill: solid(muted), fontWeight: 'bold', letterSpacing: 4 }),
+      textNode('琢面打卡本', 168, 1356, 600, 40, { name: '品牌', fontSize: 26, fontFamily: SANS, textFill: solid(muted), fontWeight: 'bold', letterSpacing: 4 }),
     ]),
   ])
 }
@@ -4340,7 +4340,7 @@ function createFunFactDocument(): FreeformDocument {
       lineNode(88, 156, 72, ink, 6, { name: '短线', cap: 'butt' }),
       textNode('为什么猫咪\n喜欢钻纸箱？', 84, 880, 912, 260, { name: '标题', fontSize: 100, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', lineHeight: 1.2, letterSpacing: -2 }),
       textNode('纸箱又窄又暗，猫咪钻进去会觉得安全；纸板还能保温，冬天尤其舒服。', 88, 1156, 904, 120, { name: '正文', fontSize: 34, fontFamily: SANS, textFill: solid(muted), lineHeight: 1.6 }),
-      textNode('叮卡百科', 88, 1356, 600, 44, { name: '品牌', fontSize: 28, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', letterSpacing: 4 }),
+      textNode('琢面百科', 88, 1356, 600, 44, { name: '品牌', fontSize: 28, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', letterSpacing: 4 }),
     ]),
   ])
 }
@@ -4389,7 +4389,7 @@ function createTripRouteDocument(): FreeformDocument {
       textNode('N', 920, 1322, 60, 36, { name: '北', fontSize: 24, fontFamily: ARCHIVO, textFill: solid(ink), align: 'center' }),
       textNode('杭州\n四日慢游', 84, 84, 760, 336, { name: '标题', fontSize: 120, fontFamily: SERIF, textFill: solid(ink), fontWeight: 'bold', lineHeight: 1.2, letterSpacing: 4, verticalAlign: 'bottom' }),
       textNode('跟着这条线走，景点不绕路', 88, 432, 904, 52, { name: '副标题', fontSize: 34, fontFamily: SANS, textFill: solid(muted), letterSpacing: 1 }),
-      textNode('叮卡旅行', 88, 1356, 600, 44, { name: '品牌', fontSize: 28, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', letterSpacing: 4 }),
+      textNode('琢面旅行', 88, 1356, 600, 44, { name: '品牌', fontSize: 28, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', letterSpacing: 4 }),
     ]),
   ])
 }
@@ -4420,7 +4420,7 @@ function createRankingCoverDocument(): FreeformDocument {
       ...row(3, '护眼台灯'),
       ...row(4, '折叠收纳箱'),
       lineNode(88, 1320, 904, '#333333', 2, { name: '页脚线', cap: 'butt' }),
-      textNode('叮卡好物志', 88, 1344, 600, 44, { name: '品牌', fontSize: 28, fontFamily: SANS, textFill: solid('#ffffff'), fontWeight: 'bold', letterSpacing: 4 }),
+      textNode('琢面好物志', 88, 1344, 600, 44, { name: '品牌', fontSize: 28, fontFamily: SANS, textFill: solid('#ffffff'), fontWeight: 'bold', letterSpacing: 4 }),
     ]),
   ])
 }
@@ -4520,7 +4520,7 @@ function createRaceBibDocument(): FreeformDocument {
       ...row(0, '时间', '11 月 16 日 7:30 鸣枪'),
       ...row(1, '起点', '滨江公园南门'),
       ...row(2, '报名', '即日起至 10 月 31 日'),
-      textNode('城市体育局 · 叮卡跑团', 88, 1800, 904, 48, { name: '品牌', fontSize: 30, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', align: 'center', letterSpacing: 6 }),
+      textNode('城市体育局 · 琢面跑团', 88, 1800, 904, 48, { name: '品牌', fontSize: 30, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', align: 'center', letterSpacing: 6 }),
     ], STORY),
   ])
 }
@@ -4621,7 +4621,7 @@ function createQixiStarsDocument(): FreeformDocument {
       textNode('七夕', 88, 1110, 904, 440, { name: '标题', fontSize: 230, fontFamily: SERIF, textFill: solid(gold), fontWeight: 'bold', align: 'center', letterSpacing: 30, lineHeight: 1.15, verticalAlign: 'bottom' }),
       textNode('一年一会，鹊桥相见', 88, 1570, 904, 64, { name: '副标题', fontSize: 44, fontFamily: SERIF, textFill: solid(gold), align: 'center', letterSpacing: 14 }),
       textNode('农历七月初七 · 8 月 19 日', 88, 1660, 904, 48, { name: '信息一', fontSize: 30, fontFamily: SANS, textFill: solid(lilac), align: 'center', letterSpacing: 6 }),
-      textNode('叮卡 敬贺', 88, 1800, 904, 44, { name: '品牌', fontSize: 28, fontFamily: SERIF, textFill: solid(gold), align: 'center', letterSpacing: 12 }),
+      textNode('琢面 敬贺', 88, 1800, 904, 44, { name: '品牌', fontSize: 28, fontFamily: SERIF, textFill: solid(gold), align: 'center', letterSpacing: 12 }),
     ], STORY),
   ])
 }
@@ -4667,7 +4667,7 @@ function createDragonBoatDocument(): FreeformDocument {
       textNode('端午安康', 668, 130, 322, 860, { name: '标题', fontSize: 190, fontFamily: BRUSH, textFill: solid(ink), vertical: true, lineHeight: 1.1 }),
       textNode('粽叶飘香　龙舟竞渡', 600, 180, 80, 640, { name: '副标题', fontSize: 40, fontFamily: SERIF, textFill: solid(ink), vertical: true, letterSpacing: 10, lineHeight: 1.2 }),
       // The sign-off under the subtitle, set the same way.
-      textNode('叮卡 敬贺', 604, 860, 72, 340, { name: '品牌', fontSize: 30, fontFamily: SERIF, textFill: solid(muted), vertical: true, letterSpacing: 8, lineHeight: 1.2 }),
+      textNode('琢面 敬贺', 604, 860, 72, 340, { name: '品牌', fontSize: 30, fontFamily: SERIF, textFill: solid(muted), vertical: true, letterSpacing: 8, lineHeight: 1.2 }),
       shapeNode('rect', 96, 150, 110, 110, solid(red), { name: '印章', cornerRadius: 8, rotation: -4 }),
       textNode('端午', 96, 166, 110, 78, { name: '印章文字', fontSize: 44, fontFamily: BRUSH, textFill: solid('#ffffff'), align: 'center', rotation: -4, lineHeight: 1.2 }),
       textNode('五月初五', 96, 320, 420, 72, { name: '信息一', fontSize: 54, fontFamily: SERIF, textFill: solid(ink), fontWeight: 'bold', letterSpacing: 6 }),
@@ -4795,7 +4795,7 @@ function createDailyQuoteDocument(): FreeformDocument {
       textNode('星期六 · 农历九月十五', 88, 566, 904, 44, { name: '副标题', fontSize: 28, fontFamily: SANS, textFill: solid(muted), align: 'center', letterSpacing: 6 }),
       lineNode(500, 648, 80, pale, 2, { name: '短线', cap: 'butt' }),
       textNode('慢慢来，比较快。', 120, 690, 840, 200, { name: '标题', fontSize: 60, fontFamily: SERIF, textFill: solid('#ffffff'), align: 'center', lineHeight: 1.5, verticalAlign: 'middle' }),
-      textNode('叮卡日签', 88, 968, 904, 40, { name: '品牌', fontSize: 24, fontFamily: SANS, textFill: solid(muted), align: 'center', letterSpacing: 10 }),
+      textNode('琢面日签', 88, 968, 904, 40, { name: '品牌', fontSize: 24, fontFamily: SANS, textFill: solid(muted), align: 'center', letterSpacing: 10 }),
     ], SQUARE),
   ])
 }
@@ -4821,7 +4821,7 @@ function createMastheadCoverDocument(): FreeformDocument {
   }
   return documentFromSlides([
     slide('首图', solid(paper), [
-      textNode('叮卡周报', 80, 36, 1640, 150, { name: '品牌', fontSize: 112, fontFamily: SERIF, textFill: solid(ink), fontWeight: 'bold', align: 'center', letterSpacing: 30, lineHeight: 1.2 }),
+      textNode('琢面周报', 80, 36, 1640, 150, { name: '品牌', fontSize: 112, fontFamily: SERIF, textFill: solid(ink), fontWeight: 'bold', align: 'center', letterSpacing: 30, lineHeight: 1.2 }),
       lineNode(80, 194, 1640, ink, 4, { name: '报头线', cap: 'butt' }),
       lineNode(80, 202, 1640, ink, 1.5, { name: '报头细线', cap: 'butt' }),
       textNode('第 128 期 · 2026 年 10 月 24 日 · 星期六', 80, 220, 1100, 36, { name: '角标', fontSize: 24, fontFamily: SANS, textFill: solid(muted), letterSpacing: 2 }),
@@ -4856,7 +4856,7 @@ function createInterviewCoverDocument(): FreeformDocument {
       ...mark('一', 99, 249),
       ...mark('二', 318, 249),
       textNode('人物访谈 · 第 12 期', 680, 150, 640, 40, { name: '角标', fontSize: 26, fontFamily: SANS, textFill: solid(clay), fontWeight: 'bold', letterSpacing: 6 }),
-      textNode('叮卡人物', 1320, 150, 400, 40, { name: '品牌', fontSize: 24, fontFamily: SANS, textFill: solid(muted), fontWeight: 'bold', align: 'right', letterSpacing: 6 }),
+      textNode('琢面人物', 1320, 150, 400, 40, { name: '品牌', fontSize: 24, fontFamily: SANS, textFill: solid(muted), fontWeight: 'bold', align: 'right', letterSpacing: 6 }),
       textNode('开一家书店，是为了让陌生人\n有个地方坐一会儿。', 680, 210, 1040, 210, { name: '标题', fontSize: 64, fontFamily: SERIF, textFill: solid(ink), fontWeight: 'bold', lineHeight: 1.4 }),
       lineNode(680, 452, 72, clay, 4, { name: '短线', cap: 'butt' }),
       textNode('对话 阿澄 · 独立书店「慢读」店主', 680, 484, 1040, 50, { name: '副标题', fontSize: 34, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold' }),
@@ -4892,7 +4892,7 @@ function createResumeDocument(): FreeformDocument {
       textNode('做了七年产品设计，擅长把复杂的流程做简单。喜欢和工程师坐在一起，把想法尽快做成能用的东西。', 96, 476, 1048, 110, { name: '正文', fontSize: 28, fontFamily: SANS, textFill: solid(ink), lineHeight: 1.7 }),
       ...heading('经历', '工作与教育', 634),
       lineNode(96, 700, 1048, rule, 2, { name: '经历线', cap: 'butt' }),
-      ...entry(0, '2022 — 至今', '叮卡科技 · 资深产品设计师，负责编辑器和模板中心，带两名设计师'),
+      ...entry(0, '2022 — 至今', '琢面科技 · 资深产品设计师，负责编辑器和模板中心，带两名设计师'),
       ...entry(1, '2019 — 2022', '山野咖啡 · 产品设计师，从零做了点单小程序，月活十二万'),
       ...entry(2, '2017 — 2019', '城市报业 · 视觉设计师，做新闻专题和数据图表'),
       ...entry(3, '2013 — 2017', '中国美术学院 · 视觉传达设计 本科'),
@@ -4918,8 +4918,8 @@ function createNoticeDocument(): FreeformDocument {
   const item = (index: number, text: string) => textNode(text, 120, 872 + index * 104, 1000, 96, { name: `信息${NUMBERED[index]}`, fontSize: 32, fontFamily: SERIF, textFill: solid(ink), lineHeight: 1.75 })
   return documentFromSlides([
     slide('通知', solid('#fffdf8'), [
-      textNode('叮卡科技有限公司', 96, 150, 1048, 140, { name: '品牌', fontSize: 96, fontFamily: SERIF, textFill: solid(red), fontWeight: 'bold', align: 'center', letterSpacing: 10, lineHeight: 1.2 }),
-      textNode('叮卡〔2026〕18 号', 96, 318, 1048, 44, { name: '角标', fontSize: 28, fontFamily: SERIF, textFill: solid(ink), align: 'center', letterSpacing: 2 }),
+      textNode('琢面科技有限公司', 96, 150, 1048, 140, { name: '品牌', fontSize: 96, fontFamily: SERIF, textFill: solid(red), fontWeight: 'bold', align: 'center', letterSpacing: 10, lineHeight: 1.2 }),
+      textNode('琢面〔2026〕18 号', 96, 318, 1048, 44, { name: '角标', fontSize: 28, fontFamily: SERIF, textFill: solid(ink), align: 'center', letterSpacing: 2 }),
       // The red rule across the head, a star at its middle.
       lineNode(96, 398, 500, red, 4, { name: '红线左', cap: 'butt' }),
       pathNode(starPath(22, 22, 22, 9), 598, 382, 44, 44, { name: '红星', fill: solid(red), strokeWidth: 0 }),
@@ -4932,7 +4932,7 @@ function createNoticeDocument(): FreeformDocument {
       item(2, '三、假期中如有急事，请联系行政部值班电话。'),
       item(3, '四、外出旅行请注意人身和财产安全。'),
       item(4, '五、请各部门于 9 月 28 日前把值班表报行政部。'),
-      textNode('叮卡科技有限公司\n2026 年 9 月 21 日', 640, 1430, 480, 130, { name: '落款', fontSize: 32, fontFamily: SERIF, textFill: solid(ink), align: 'right', lineHeight: 1.75 }),
+      textNode('琢面科技有限公司\n2026 年 9 月 21 日', 640, 1430, 480, 130, { name: '落款', fontSize: 32, fontFamily: SERIF, textFill: solid(ink), align: 'right', lineHeight: 1.75 }),
       // The seal over the sign-off: two rings and a star, in red ink the words show through.
       pathNode(`${circlePath(100, 100, 96)} ${circlePath(100, 100, 84)}`, 830, 1396, 200, 200, { name: '印章环', stroke: red, strokeWidth: 5, opacity: 0.85, blendMode: 'multiply' }),
       pathNode(starPath(100, 100, 38, 15), 830, 1396, 200, 200, { name: '印章星', fill: solid(red), strokeWidth: 0, opacity: 0.85, blendMode: 'multiply' }),
@@ -5061,7 +5061,7 @@ function createCourseCoverDocument(): FreeformDocument {
       pencil('笔棱', 'M 64 19 L 440 19 M 64 37 L 440 37', { stroke: '#d98a17', strokeWidth: 2 }),
       pencil('笔箍', 'M 440 0 L 478 0 L 478 56 L 440 56 Z', { fill: solid('#c9ced6'), strokeWidth: 0 }),
       pencil('橡皮', 'M 478 0 L 504 0 Q 520 0 520 16 L 520 40 Q 520 56 504 56 L 478 56 Z', { fill: solid('#ef8fa3'), strokeWidth: 0 }),
-      textNode('叮卡学堂', 120, 100, 600, 44, { name: '品牌', fontSize: 30, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', letterSpacing: 6 }),
+      textNode('琢面学堂', 120, 100, 600, 44, { name: '品牌', fontSize: 30, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', letterSpacing: 6 }),
       textNode('用 Python\n画一张数据图', 112, 250, 980, 300, { name: '标题', fontSize: 112, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', lineHeight: 1.15, letterSpacing: -2 }),
       textNode('从读表格到出图，四十分钟学会', 120, 590, 900, 56, { name: '副标题', fontSize: 38, fontFamily: SANS, textFill: solid(muted), letterSpacing: 1 }),
       ...row(0, '讲师', '阿澄 · 数据分析师'),
@@ -5138,7 +5138,7 @@ function createEventBannerDocument(): FreeformDocument {
       textNode('No.', 1380, 386, 340, 40, { name: '票号前', fontSize: 28, fontFamily: PLAYFAIR, textFill: solid(muted), italic: true, align: 'center' }),
       textNode('0826', 1380, 424, 340, 130, { name: '票号', fontSize: 112, fontFamily: ARCHIVO, textFill: solid(red), align: 'center', letterSpacing: 2, lineHeight: 1.1 }),
       pathNode(barcode, 1550 - at / 2, 590, at, 110, { name: '条码', fill: solid(ink), strokeWidth: 0 }),
-      textNode('叮卡书店 主办', 1380, 744, 340, 44, { name: '品牌', fontSize: 28, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', align: 'center', letterSpacing: 4 }),
+      textNode('琢面书店 主办', 1380, 744, 340, 44, { name: '品牌', fontSize: 28, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', align: 'center', letterSpacing: 4 }),
     ], LANDSCAPE),
   ])
 }

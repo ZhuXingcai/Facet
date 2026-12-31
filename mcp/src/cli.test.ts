@@ -1,4 +1,4 @@
-// Offline unit tests for the dingcard CLI (no browser launched).
+// Offline unit tests for the facet CLI (no browser launched).
 
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -17,12 +17,12 @@ function captureIo(cwd = process.cwd()) {
   return { io, stdout, stderr }
 }
 
-describe('dingcard CLI', () => {
+describe('facet CLI', () => {
   test('prints help and version', async () => {
     const help = captureIo()
     expect(await runCli(['--help'], help.io)).toBe(0)
-    expect(help.stdout.join('\n')).toContain('dingcard templates')
-    expect(help.stdout.join('\n')).toContain('dingcard poster')
+    expect(help.stdout.join('\n')).toContain('facet templates')
+    expect(help.stdout.join('\n')).toContain('facet poster')
 
     const ver = captureIo()
     expect(await runCli(['--version'], ver.io)).toBe(0)
@@ -44,14 +44,14 @@ describe('dingcard CLI', () => {
   })
 
   test('composes a poster or outline offline into a saved JSON document without launching Chrome', async () => {
-    const dir = mkdtempSync(path.join(tmpdir(), 'dingcard-cli-'))
+    const dir = mkdtempSync(path.join(tmpdir(), 'facet-cli-'))
     const posterDoc = path.join(dir, 'poster.json')
     const posterIo = captureIo(dir)
     const posterCode = await runCli([
       'poster',
       '--template', 'quote-card-freeform',
       '--title', 'Ship small, ship often',
-      '--brand', 'DingCard',
+      '--brand', 'Facet',
       '--save', posterDoc,
       '--json',
     ], posterIo.io)

@@ -2,9 +2,9 @@
 
 **English** · [简体中文](deployment.md)
 
-Deploy the full DingCard application (browser editor + Fastify API + SQLite + headless Chromium rendering) as a single Docker Compose service (`app`). One container serves the frontend, `/api`, and `/uploads`, persists data in named volumes (`db`, `uploads`), and requires no separate Nginx container or host browser.
+Deploy the full Facet application (browser editor + Fastify API + SQLite + headless Chromium rendering) as a single Docker Compose service (`app`). One container serves the frontend, `/api`, and `/uploads`, persists data in named volumes (`db`, `uploads`), and requires no separate Nginx container or host browser.
 
-Prebuilt multi-architecture images (`linux/amd64`, `linux/arm64`) are published to GHCR at `ghcr.io/lottshin/dingcard`.
+Prebuilt multi-architecture images (`linux/amd64`, `linux/arm64`) are published to GHCR at `ghcr.io/zhuxingcai/facet`.
 
 ---
 
@@ -13,8 +13,8 @@ Prebuilt multi-architecture images (`linux/amd64`, `linux/arm64`) are published 
 Prerequisites on a Linux host: Git, Docker Engine, Docker Compose v2, and OpenSSL.
 
 ```bash
-git clone https://github.com/lottshin/DingCard.git
-cd DingCard
+git clone https://github.com/ZhuXingcai/Facet.git
+cd Facet
 
 cp .env.example .env
 JWT_SECRET="$(openssl rand -hex 32)"
@@ -23,7 +23,7 @@ unset JWT_SECRET
 chmod 600 .env
 ```
 
-`.env.example` pins a published release (`DINGCARD_VERSION=0.63.0`; avoid `latest` in production). Validate the config, pull the image, and start `app`:
+`.env.example` pins a published release (`FACET_VERSION=0.63.0`; avoid `latest` in production). Validate the config, pull the image, and start `app`:
 
 ```bash
 docker compose config --quiet
@@ -75,7 +75,7 @@ docker compose up -d --force-recreate app
 Add to `/etc/caddy/Caddyfile`:
 
 ```caddyfile
-dingcard.example.com {
+facet.example.com {
     reverse_proxy 127.0.0.1:8080
 }
 ```
@@ -103,7 +103,7 @@ Reload Nginx and verify over HTTPS:
 
 ```bash
 sudo nginx -t && sudo systemctl reload nginx
-curl -f https://dingcard.example.com/api/health
+curl -f https://facet.example.com/api/health
 ```
 
 ---
@@ -114,13 +114,13 @@ See [`.env.example`](../.env.example) for the complete annotated list.
 
 | Variable | Purpose |
 | --- | --- |
-| `DINGCARD_VERSION` | Pinned GHCR image tag (currently `0.63.0`). Do not default to `latest`. |
+| `FACET_VERSION` | Pinned GHCR image tag (currently `0.63.0`). Do not default to `latest`. |
 | `JWT_SECRET` | Random secret signing auth tokens. Required; never commit `.env`. |
 | `WEB_PORT` | Host port binding. Use `127.0.0.1:8080` behind a host reverse proxy. |
 | `JWT_EXPIRY` | Session token lifetime (default `7d`). |
 | `USER_QUOTA_BYTES` | Per-user image storage quota. |
 | `MAX_UPLOAD_BYTES` | Per-image upload limit enforced by Fastify (recreate `app` after changing). |
-| `DINGCARD_ADMIN_TOKEN` | Optional admin dashboard token. When set, `/admin` shows instance totals (users, drafts, uploads, shares, API tokens); when unset, `/admin` is not registered. |
+| `FACET_ADMIN_TOKEN` | Optional admin dashboard token. When set, `/admin` shows instance totals (users, drafts, uploads, shares, API tokens); when unset, `/admin` is not registered. |
 | `PIXABAY_KEY` / `UNSPLASH_KEY` / `PEXELS_KEY` | Optional stock-photo search keys (proxied server-side, never baked into the frontend). When all three are empty, stock search falls back to keyless CC0 Openverse. |
 
 The container bundles headless Chromium and CJK fonts so `POST /api/decks` can render and share freeform documents directly on the server. Renders run sequentially in a single queue; keep at least 1 GB of free RAM available.
@@ -191,7 +191,7 @@ Always back up first. Stop the old container before pulling updated Compose defi
 ```bash
 docker compose down --remove-orphans
 git pull --ff-only
-sed -i 's/^DINGCARD_VERSION=.*/DINGCARD_VERSION=0.63.0/' .env
+sed -i 's/^FACET_VERSION=.*/FACET_VERSION=0.63.0/' .env
 docker compose config --quiet
 docker compose pull
 docker compose up -d --no-build

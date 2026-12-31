@@ -5,7 +5,7 @@ import path from 'node:path'
 import http from 'node:http'
 import { createStaticServer, type StaticServer } from './staticServer'
 
-const fixtureRoot = mkdtempSync(path.join(tmpdir(), 'dingcard-static-'))
+const fixtureRoot = mkdtempSync(path.join(tmpdir(), 'facet-static-'))
 writeFileSync(path.join(fixtureRoot, 'render.html'), '<!doctype html><title>render</title>')
 writeFileSync(path.join(fixtureRoot, 'app.js'), 'console.log("ok")')
 writeFileSync(path.join(fixtureRoot, 'style.css'), 'body{margin:0}')

@@ -13,7 +13,7 @@ import { collectImages } from './imageStore'
 import type { Profile } from './theme'
 import type { WorkspaceMode } from './workspaces/types'
 
-const KEY_PREFIX = 'slicer.drafts.'
+const KEY_PREFIX = 'facet.drafts.'
 const DEFAULT_CARD_RADIUS = 18
 
 export interface MarkdownCardDocument {

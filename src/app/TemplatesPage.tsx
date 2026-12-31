@@ -24,7 +24,7 @@ interface TemplatesPageProps {
 }
 
 /** Where template contributions are explained. */
-export const TEMPLATE_GUIDE_URL = 'https://github.com/lottshin/DingCard/blob/master/docs/templates.md'
+export const TEMPLATE_GUIDE_URL = 'https://github.com/ZhuXingcai/Facet/blob/master/docs/templates.md'
 
 const ALL = 'all'
 

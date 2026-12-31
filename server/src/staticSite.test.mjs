@@ -9,12 +9,12 @@ import Fastify from 'fastify'
 
 import { registerStaticSite } from './staticSite.js'
 
-const INDEX_HTML = '<!doctype html><title>DingCard test app</title>'
+const INDEX_HTML = '<!doctype html><title>Facet test app</title>'
 const FAVICON_SVG = '<svg xmlns="http://www.w3.org/2000/svg"></svg>'
-const APP_JS = 'globalThis.__dingcardTest = true\n'
+const APP_JS = 'globalThis.__facetTest = true\n'
 
 async function createWebRoot() {
-  const webRoot = await mkdtemp(path.join(tmpdir(), 'dingcard-static-site-'))
+  const webRoot = await mkdtemp(path.join(tmpdir(), 'facet-static-site-'))
   await mkdir(path.join(webRoot, 'assets'))
   await Promise.all([
     writeFile(path.join(webRoot, 'index.html'), INDEX_HTML),
@@ -217,7 +217,7 @@ test('returns a finite 404 or 500 when the fallback index disappears at runtime'
     import path from 'node:path'
     import { registerStaticSite } from ${JSON.stringify(staticSiteUrl)}
 
-    const webRoot = await mkdtemp(path.join(tmpdir(), 'dingcard-static-runtime-index-'))
+    const webRoot = await mkdtemp(path.join(tmpdir(), 'facet-static-runtime-index-'))
     const app = Fastify()
     try {
       await mkdir(path.join(webRoot, 'assets'))
@@ -277,7 +277,7 @@ test('required static sites reject empty roots with a stable error', async () =>
 })
 
 test('required static sites reject missing and non-directory roots with a stable error', async (t) => {
-  const parent = await mkdtemp(path.join(tmpdir(), 'dingcard-static-validation-'))
+  const parent = await mkdtemp(path.join(tmpdir(), 'facet-static-validation-'))
   t.after(() => rm(parent, { recursive: true, force: true }))
   const missingRoot = path.join(parent, 'missing')
   const fileRoot = path.join(parent, 'root.txt')
@@ -297,8 +297,8 @@ test('required static sites reject missing and non-directory roots with a stable
 })
 
 test('required static sites reject missing and non-file indexes with a stable error', async (t) => {
-  const missingIndexRoot = await mkdtemp(path.join(tmpdir(), 'dingcard-static-missing-index-'))
-  const directoryIndexRoot = await mkdtemp(path.join(tmpdir(), 'dingcard-static-directory-index-'))
+  const missingIndexRoot = await mkdtemp(path.join(tmpdir(), 'facet-static-missing-index-'))
+  const directoryIndexRoot = await mkdtemp(path.join(tmpdir(), 'facet-static-directory-index-'))
   await mkdir(path.join(directoryIndexRoot, 'index.html'))
   t.after(() => Promise.all([
     rm(missingIndexRoot, { recursive: true, force: true }),

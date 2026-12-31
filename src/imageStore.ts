@@ -12,7 +12,7 @@
 // images. Saved drafts carry their own copy of every referenced image (kept in
 // IndexedDB by storage/localPictures.ts) so they survive across sessions.
 
-const KEY = 'slicer.images.v1'
+const KEY = 'facet.images.v1'
 const PREFIX = 'img:'
 
 type Store = Record<string, string>

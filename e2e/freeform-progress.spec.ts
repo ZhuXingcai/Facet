@@ -47,7 +47,7 @@ test('inserts a progress bar that renders its track, fill, and share and saves',
 
   // The stored draft carries documentVersion 38 (v38 adds the progress).
   const stored = await page.evaluate(() => {
-    const key = Object.keys(localStorage).find((value) => value.startsWith('slicer.drafts.'))
+    const key = Object.keys(localStorage).find((value) => value.startsWith('facet.drafts.'))
     const drafts = key ? JSON.parse(localStorage.getItem(key) ?? '[]') : []
     const draft = drafts.find((entry: { mode?: string }) => entry.mode === 'freeform-slide')
     return draft ?? null

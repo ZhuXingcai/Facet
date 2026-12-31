@@ -1,4 +1,4 @@
-// A minimal client for a deployed dingcard server: log in, upload rendered
+// A minimal client for a deployed facet server: log in, upload rendered
 // pages, put a deck behind a share link, and read the account's saved
 // drafts. Agents hand their work to humans as a link (or QR code) instead
 // of a file the human never receives — and pick up work a human started in
@@ -37,7 +37,7 @@ export interface SaveDraftInput {
 export interface ServerClientOptions {
   /** The deployed server's origin, e.g. https://cards.example.com */
   serverUrl: string
-  /** A dingcard account; both are required before the first request. */
+  /** A facet account; both are required before the first request. */
   username?: string
   password?: string
   /** A scoped API token (dc_…, minted on the server); used as-is, no login. */
@@ -45,7 +45,7 @@ export interface ServerClientOptions {
   fetchImpl?: typeof fetch
 }
 
-export interface DingcardServer {
+export interface FacetServer {
   /** The configured origin, without a trailing slash. */
   readonly serverUrl: string
   /** One authenticated GET, parsed as JSON; throws a readable error on failure. */
@@ -126,18 +126,18 @@ function toDraft(raw: unknown): ServerDraft | null {
 }
 
 /** A client for the configured server, or null when no server is configured. */
-export function serverClientFromEnv(env: { [key: string]: string | undefined } = process.env): DingcardServer | null {
-  const serverUrl = (env.DINGCARD_SERVER_URL ?? '').trim()
+export function serverClientFromEnv(env: { [key: string]: string | undefined } = process.env): FacetServer | null {
+  const serverUrl = (env.FACET_SERVER_URL ?? '').trim()
   if (serverUrl === '') return null
   return createServerClient({
     serverUrl,
-    username: env.DINGCARD_SERVER_USERNAME,
-    password: env.DINGCARD_SERVER_PASSWORD,
-    apiToken: env.DINGCARD_SERVER_TOKEN,
+    username: env.FACET_SERVER_USERNAME,
+    password: env.FACET_SERVER_PASSWORD,
+    apiToken: env.FACET_SERVER_TOKEN,
   })
 }
 
-export function createServerClient(options: ServerClientOptions): DingcardServer {
+export function createServerClient(options: ServerClientOptions): FacetServer {
   const base = options.serverUrl.trim().replace(/\/+$/, '')
   if (base === '') throw new Error('服务端地址为空')
   const fetchImpl: typeof fetch = options.fetchImpl ?? ((input, init) => fetch(input, init))
@@ -146,17 +146,17 @@ export function createServerClient(options: ServerClientOptions): DingcardServer
 
   async function login(): Promise<void> {
     if (apiToken !== '') {
-      throw new Error('API 令牌被服务端拒绝：DINGCARD_SERVER_TOKEN 可能已被撤销，或缺少 images / shares 权限')
+      throw new Error('API 令牌被服务端拒绝：FACET_SERVER_TOKEN 可能已被撤销，或缺少 images / shares 权限')
     }
     if (!options.username || !options.password) {
-      throw new Error('未配置服务端账号：设置 DINGCARD_SERVER_TOKEN（一个 API 令牌），或 DINGCARD_SERVER_USERNAME 和 DINGCARD_SERVER_PASSWORD（一个叮卡账号），重启 MCP 后再分享')
+      throw new Error('未配置服务端账号：设置 FACET_SERVER_TOKEN（一个 API 令牌），或 FACET_SERVER_USERNAME 和 FACET_SERVER_PASSWORD（一个琢面账号），重启 MCP 后再分享')
     }
     const response = await fetchImpl(`${base}/api/auth/login`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ username: options.username, password: options.password }),
     })
-    if (!response.ok) throw new Error(`登录失败（${await errorText(response)}）：检查 DINGCARD_SERVER_USERNAME / DINGCARD_SERVER_PASSWORD`)
+    if (!response.ok) throw new Error(`登录失败（${await errorText(response)}）：检查 FACET_SERVER_USERNAME / FACET_SERVER_PASSWORD`)
     const data = await response.json() as { token?: unknown } | null
     if (typeof data?.token !== 'string' || data.token === '') {
       throw new Error('登录失败：服务器没有返回令牌')

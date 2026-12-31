@@ -1,8 +1,8 @@
-// English reference guides and schema hints for dingcard-mcp.
+// English reference guides and schema hints for facet-mcp.
 //
 // Tool descriptions stay compact (a catalogue pointing to get_guide topics);
 // complete reference texts live here and are shared by get_guide and the
-// dingcard://schema/* MCP resources. Version numbers and node-type lists come
+// facet://schema/* MCP resources. Version numbers and node-type lists come
 // from source constants so doc-drift tests catch any mismatch.
 
 import { FREEFORM_DOCUMENT_VERSION, type FreeformSceneNode } from '../../src/freeform/types'
@@ -30,7 +30,7 @@ const BLEND_HINT = "blendMode?('normal'|'multiply'|'screen'|'overlay'|'darken'|'
 const TEXT_STROKE_HINT = 'stroke?(#RRGGBB text outline; pair with strokeWidth), strokeWidth?(0.5–100 px), vertical?(true for vertical CJK text)'
 const TEXT_EFFECT_HINT = `one effect per text node: { type: 'neon', color, amount } | { type: 'outline', color, amount } (sticker outline) | { type: 'hollow', amount } | { type: 'splice', color, amount, angle } | { type: 'offset', color, amount, angle } (hard drop shadow) | { type: 'echo', color, amount, angle } (two fading echoes) | { type: 'glitch', color, color2, amount } | { type: 'extrude', color, amount, angle } (3D) | { type: 'background', color, amount, radius } (per-line label pill) | { type: 'marker', color, amount } (highlighter); color/color2 #RRGGBB, amount 0–100 (default 50), angle 0–360 (0 right, 90 down), radius 0–100; pass null in node/update-style to clear. Presets in list_assets("text_styles")`
 
-export const DOCUMENT_SCHEMA_HINT = `document: DingCard freeform v${FREEFORM_DOCUMENT_VERSION} JSON (v1–v${FREEFORM_DOCUMENT_VERSION - 1} inputs auto-migrate to v${FREEFORM_DOCUMENT_VERSION}).
+export const DOCUMENT_SCHEMA_HINT = `document: Facet freeform v${FREEFORM_DOCUMENT_VERSION} JSON (v1–v${FREEFORM_DOCUMENT_VERSION - 1} inputs auto-migrate to v${FREEFORM_DOCUMENT_VERSION}).
 Top-level: { documentVersion: ${FREEFORM_DOCUMENT_VERSION}, slides: [...], activeSlideId }; each slide: { id, name, width(128–4096), height(128–4096), background, nodes, guides? }.
 guides?: editor ruler guides [{ id(non-empty, unique per slide), axis('x'|'y'), position(0..width or 0..height) }], max 64 per slide (editor snapping only, not rendered).
 background: { type: 'solid', color } | { type: 'linear-gradient', from, to, angle } | { type: 'linear-gradient', stops: [{ offset(0–1 ascending), color }×2–8], angle } | { type: 'radial-gradient', stops: [{ offset(0–1 ascending), color }×2–8] } | { type: 'transparent' } | { type: 'image', src(URL, data URL, or local path), fit('cover'|'contain'), framing({ focusX(0–1), focusY(0–1), zoom(1–4) }) } | { type: 'pattern', color(#RRGGBB), patternColor(#RRGGBB), pattern('dots'|'grid'|'lines'|'checks'|'paper-grain'|'dot-matrix'|'fine-grid'|'notebook'|'dark-grid'), size(8–64 px) }.
@@ -166,4 +166,4 @@ export const GUIDE_TOPICS = Object.entries(GUIDE_SECTIONS)
   .join(', ')
 
 /** Short pointer appended to document-taking tools. */
-export const DOCUMENT_GUIDE_POINTER = 'Schema: dingcard://schema/freeform or get_guide("document-model")'
+export const DOCUMENT_GUIDE_POINTER = 'Schema: facet://schema/freeform or get_guide("document-model")'

@@ -129,7 +129,7 @@ async function buildApp({
 }
 
 async function createStaticRoots(t) {
-  const root = await mkdtemp(path.join(tmpdir(), 'dingcard-app-assembly-'))
+  const root = await mkdtemp(path.join(tmpdir(), 'facet-app-assembly-'))
   const webRoot = path.join(root, 'web')
   const uploadsDir = path.join(root, 'uploads')
   const dataDir = path.join(root, 'data')
@@ -153,7 +153,7 @@ async function createStaticRoots(t) {
 }
 
 test('importing the app factory does not create default data or SQLite files', async (t) => {
-  const cwd = await mkdtemp(path.join(tmpdir(), 'dingcard-app-import-'))
+  const cwd = await mkdtemp(path.join(tmpdir(), 'facet-app-import-'))
   t.after(() => rm(cwd, { recursive: true, force: true }))
   const appUrl = new URL('../app.js', import.meta.url).href
   const {
@@ -233,7 +233,7 @@ test('server app auth uses injected statements, JWT settings, and bcrypt cost', 
 })
 
 test('lazy db exports initialize only on first access and close cleanly', async (t) => {
-  const cwd = await mkdtemp(path.join(tmpdir(), 'dingcard-db-lazy-'))
+  const cwd = await mkdtemp(path.join(tmpdir(), 'facet-db-lazy-'))
   t.after(() => rm(cwd, { recursive: true, force: true }))
   const dataDir = path.join(cwd, 'data')
   const dbPath = path.join(dataDir, 'data.db')
@@ -264,7 +264,7 @@ test('lazy db exports initialize only on first access and close cleanly', async 
 })
 
 test('server entry catches and records strict image assembly failures', async (t) => {
-  const dataDir = await mkdtemp(path.join(tmpdir(), 'dingcard-index-failure-'))
+  const dataDir = await mkdtemp(path.join(tmpdir(), 'facet-index-failure-'))
   t.after(() => rm(dataDir, { recursive: true, force: true }))
   const indexPath = fileURLToPath(new URL('../index.js', import.meta.url))
   const result = spawnSync(process.execPath, [indexPath], {
@@ -272,7 +272,7 @@ test('server entry catches and records strict image assembly failures', async (t
     env: {
       ...process.env,
       DATA_DIR: dataDir,
-      DINGCARD_IMAGE: '1',
+      FACET_IMAGE: '1',
       JWT_SECRET: 'strict-startup-test-secret',
       NODE_ENV: 'production',
       WEB_ROOT: '',
@@ -316,7 +316,7 @@ test('server app rejects image runtime startup when the web root is empty', asyn
 test('server app serves the SPA without shadowing APIs and caches uploads for 30 days', async (t) => {
   const { dataDir, dbPath, trackApp, webRoot, uploadsDir } = await createStaticRoots(t)
   await Promise.all([
-    writeFile(path.join(webRoot, 'index.html'), '<!doctype html><title>DingCard app</title>'),
+    writeFile(path.join(webRoot, 'index.html'), '<!doctype html><title>Facet app</title>'),
     writeFile(path.join(uploadsDir, 'image.png'), 'uploaded-image'),
   ])
   const app = trackApp(await buildServerApp({
@@ -333,7 +333,7 @@ test('server app serves the SPA without shadowing APIs and caches uploads for 30
     headers: { accept: 'text/html' },
   })
   assert.equal(pageResponse.statusCode, 200)
-  assert.match(pageResponse.body, /<title>DingCard app<\/title>/)
+  assert.match(pageResponse.body, /<title>Facet app<\/title>/)
 
   const uploadResponse = await app.inject({ method: 'GET', url: '/uploads/image.png' })
   assert.equal(uploadResponse.statusCode, 200)
@@ -347,7 +347,7 @@ test('server app serves the SPA without shadowing APIs and caches uploads for 30
       headers: { accept: 'text/html' },
     })
     assert.equal(missingResponse.statusCode, 404, url)
-    assert.doesNotMatch(missingResponse.body, /<title>DingCard app<\/title>/, url)
+    assert.doesNotMatch(missingResponse.body, /<title>Facet app<\/title>/, url)
   }
 })
 

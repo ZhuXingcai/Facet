@@ -1,4 +1,4 @@
-// Single source of truth for DingCard's 22-point layout audit, shared by
+// Single source of truth for Facet's 22-point layout audit, shared by
 // MCP `check_document` and the in-browser one-click layout audit panel.
 
 import { walkScene } from '../sceneTree'

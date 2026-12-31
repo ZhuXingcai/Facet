@@ -23,7 +23,7 @@ import {
  */
 
 // A throwaway data dir per run so the SQLite db + uploads never touch real data.
-const dataDir = mkdtempSync(path.join(tmpdir(), 'dinka-it-'))
+const dataDir = mkdtempSync(path.join(tmpdir(), 'facet-it-'))
 
 export default defineConfig({
   testDir: './e2e-integration',

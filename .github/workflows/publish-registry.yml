@@ -6,10 +6,10 @@ on:
 permissions:
   contents: read
 
-# Run by hand once the staged dingcard-mcp release is approved on npm
+# Run by hand once the staged facet-mcp release is approved on npm
 # (`gh workflow run publish-registry.yml`): the registry reads mcpName from the
 # package npm serves and refuses a version that is not public yet. It logs in
-# with GitHub OIDC, which proves the io.github.lottshin namespace; no token is
+# with GitHub OIDC, which proves the io.github.zhuxingcai namespace; no token is
 # stored anywhere.
 jobs:
   publish:
@@ -36,9 +36,9 @@ jobs:
             echo "mcp/server.json $VERSION does not match mcp/package.json" >&2
             exit 1
           fi
-          PUBLISHED="$(npm view "dingcard-mcp@$VERSION" mcpName 2>/dev/null || true)"
+          PUBLISHED="$(npm view "facet-mcp@$VERSION" mcpName 2>/dev/null || true)"
           if [[ "$PUBLISHED" != "$NAME" ]]; then
-            echo "npm does not serve dingcard-mcp@$VERSION with mcpName $NAME (got '$PUBLISHED'); approve the staged release first" >&2
+            echo "npm does not serve facet-mcp@$VERSION with mcpName $NAME (got '$PUBLISHED'); approve the staged release first" >&2
             exit 1
           fi
       - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2

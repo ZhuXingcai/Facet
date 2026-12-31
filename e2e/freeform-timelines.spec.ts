@@ -41,7 +41,7 @@ test('inserts a timeline that renders its spine, dots, and entries and saves', a
 
   // The stored draft carries documentVersion 36 (v36 adds the timeline).
   const stored = await page.evaluate(() => {
-    const key = Object.keys(localStorage).find((value) => value.startsWith('slicer.drafts.'))
+    const key = Object.keys(localStorage).find((value) => value.startsWith('facet.drafts.'))
     const drafts = key ? JSON.parse(localStorage.getItem(key) ?? '[]') : []
     const draft = drafts.find((entry: { mode?: string }) => entry.mode === 'freeform-slide')
     return draft ?? null

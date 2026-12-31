@@ -42,18 +42,18 @@ function makeFakeLauncher() {
 }
 
 describe('browser pool settings', () => {
-  test('reads DINGCARD_BROWSER_IDLE_MS and falls back on missing or invalid values', () => {
+  test('reads FACET_BROWSER_IDLE_MS and falls back on missing or invalid values', () => {
     expect(browserIdleMs({})).toBe(DEFAULT_BROWSER_IDLE_MS)
-    expect(browserIdleMs({ DINGCARD_BROWSER_IDLE_MS: '0' })).toBe(0)
-    expect(browserIdleMs({ DINGCARD_BROWSER_IDLE_MS: '15000' })).toBe(15_000)
-    expect(browserIdleMs({ DINGCARD_BROWSER_IDLE_MS: '-5' })).toBe(DEFAULT_BROWSER_IDLE_MS)
-    expect(browserIdleMs({ DINGCARD_BROWSER_IDLE_MS: 'abc' })).toBe(DEFAULT_BROWSER_IDLE_MS)
+    expect(browserIdleMs({ FACET_BROWSER_IDLE_MS: '0' })).toBe(0)
+    expect(browserIdleMs({ FACET_BROWSER_IDLE_MS: '15000' })).toBe(15_000)
+    expect(browserIdleMs({ FACET_BROWSER_IDLE_MS: '-5' })).toBe(DEFAULT_BROWSER_IDLE_MS)
+    expect(browserIdleMs({ FACET_BROWSER_IDLE_MS: 'abc' })).toBe(DEFAULT_BROWSER_IDLE_MS)
   })
 
   test('tracks chrome path and container mode in the config key', () => {
-    expect(browserConfigKey({})).not.toBe(browserConfigKey({ DINGCARD_CHROME_PATH: '/usr/bin/chromium' }))
-    expect(browserConfigKey({})).not.toBe(browserConfigKey({ DINGCARD_IMAGE: '1' }))
-    expect(browserConfigKey({ DINGCARD_CHROME_PATH: '  ' })).toBe(browserConfigKey({}))
+    expect(browserConfigKey({})).not.toBe(browserConfigKey({ FACET_CHROME_PATH: '/usr/bin/chromium' }))
+    expect(browserConfigKey({})).not.toBe(browserConfigKey({ FACET_IMAGE: '1' }))
+    expect(browserConfigKey({ FACET_CHROME_PATH: '  ' })).toBe(browserConfigKey({}))
   })
 })
 

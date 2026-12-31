@@ -38,7 +38,7 @@ const CSS = `/* chinese */
 const freeform = (fontFamily: string) => ({ document: { slides: [{ nodes: [{ type: 'text', fontFamily }] }] } })
 
 function cacheDir(): string {
-  return mkdtempSync(path.join(tmpdir(), 'dingcard-fonts-'))
+  return mkdtempSync(path.join(tmpdir(), 'facet-fonts-'))
 }
 
 function ok(body: string, contentType: string): FetchedFont {
@@ -61,19 +61,19 @@ function routeFor(url: string) {
 }
 
 describe('web font settings', () => {
-  test('keeps fonts in DINGCARD_FONT_CACHE_DIR, else the XDG cache, else ~/.cache', () => {
-    expect(fontCacheDir({ DINGCARD_FONT_CACHE_DIR: '/srv/fonts' })).toBe(path.resolve('/srv/fonts'))
-    expect(fontCacheDir({ XDG_CACHE_HOME: '/var/cache' })).toBe(path.join('/var/cache', 'dingcard', 'fonts'))
-    expect(fontCacheDir({})).toBe(path.join(os.homedir(), '.cache', 'dingcard', 'fonts'))
+  test('keeps fonts in FACET_FONT_CACHE_DIR, else the XDG cache, else ~/.cache', () => {
+    expect(fontCacheDir({ FACET_FONT_CACHE_DIR: '/srv/fonts' })).toBe(path.resolve('/srv/fonts'))
+    expect(fontCacheDir({ XDG_CACHE_HOME: '/var/cache' })).toBe(path.join('/var/cache', 'facet', 'fonts'))
+    expect(fontCacheDir({})).toBe(path.join(os.homedir(), '.cache', 'facet', 'fonts'))
   })
 
-  test('moves the stylesheet onto DINGCARD_FONTS_URL with its path and query', () => {
+  test('moves the stylesheet onto FACET_FONTS_URL with its path and query', () => {
     expect(fontsSource({})).toBeNull()
-    expect(fontsSource({ DINGCARD_FONTS_URL: 'https://fonts.googleapis.cn/' })).toBe('https://fonts.googleapis.cn')
+    expect(fontsSource({ FACET_FONTS_URL: 'https://fonts.googleapis.cn/' })).toBe('https://fonts.googleapis.cn')
     expect(fromSource(STYLESHEET, 'https://fonts.googleapis.cn')).toBe(STYLESHEET.replace('fonts.googleapis.com', 'fonts.googleapis.cn'))
     expect(fromSource(STYLESHEET, 'https://example.com/google-fonts')).toBe(STYLESHEET.replace('https://fonts.googleapis.com', 'https://example.com/google-fonts'))
     expect(fromSource(STYLESHEET, null)).toBe(STYLESHEET)
-    expect(() => fontsSource({ DINGCARD_FONTS_URL: 'fonts.googleapis.cn' })).toThrow(/DINGCARD_FONTS_URL/)
+    expect(() => fontsSource({ FACET_FONTS_URL: 'fonts.googleapis.cn' })).toThrow(/FACET_FONTS_URL/)
   })
 
   test('reads the families a stylesheet asks for and the files it names', () => {
@@ -147,7 +147,7 @@ describe('WebFontRoutes', () => {
 
     const fallback = routes.fallback(payloadFontStacks(freeform(`'Noto Serif SC', serif`)))
     expect(fallback?.families).toEqual(['Noto Serif SC'])
-    expect(fallback?.note).toMatch(/DINGCARD_FONTS_URL/)
+    expect(fallback?.note).toMatch(/FACET_FONTS_URL/)
     // Words set in a system face first lost nothing, though the stack names a web font after it.
     expect(routes.fallback(payloadFontStacks(freeform(`'PingFang SC', 'Noto Serif SC', sans-serif`)))).toBeNull()
     // HTML can't tell its faces: the note speaks of the web fonts it used.
@@ -189,7 +189,7 @@ describe('WebFontRoutes', () => {
     expect(routes.fallback([`'Noto Serif SC', serif`])).toBeNull()
   })
 
-  test('takes the stylesheet from DINGCARD_FONTS_URL and the files it names as fonts', async () => {
+  test('takes the stylesheet from FACET_FONTS_URL and the files it names as fonts', async () => {
     const source = 'https://fonts.googleapis.cn'
     const mirrored = CSS.replaceAll('fonts.gstatic.com', 'fonts.gstatic.cn')
     const fetchFont = vi.fn(async (url: string) => (url.startsWith(source) ? ok(mirrored, 'text/css') : ok('cn font', 'font/woff2')))

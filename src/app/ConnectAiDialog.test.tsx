@@ -15,10 +15,10 @@ describe('ConnectAiDialog', () => {
     }
     expect(markup).toMatch(/aria-selected="true"[^>]*>Claude Code</)
     expect(markup).toContain('在终端里运行')
-    expect(markup).toContain('claude mcp add dingcard -- npx -y dingcard-mcp')
+    expect(markup).toContain('claude mcp add facet -- npx -y facet-mcp')
     expect(markup).toContain('复制')
     expect(markup).toContain('需要 Node.js 22 以上和本机的 Google Chrome。')
-    expect(markup).toContain('href="https://github.com/lottshin/DingCard/blob/master/docs/mcp.md"')
+    expect(markup).toContain('href="https://github.com/ZhuXingcai/Facet/blob/master/docs/mcp.md"')
   })
 
   it('opens on the client picked last time, migrating legacy cursor to Grok Build', () => {

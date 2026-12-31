@@ -158,7 +158,7 @@ export async function buildApp({
 
     // The public share page and the operator dashboard are real routes (not
     // SPA content), registered before the static site's not-found fallback
-    // serves index.html. The dashboard only exists when DINGCARD_ADMIN_TOKEN
+    // serves index.html. The dashboard only exists when FACET_ADMIN_TOKEN
     // is set.
     registerSharePage(app, { stmts: appStmts })
     registerAdmin(app, { adminToken: appConfig.adminToken, stmts: appStmts })

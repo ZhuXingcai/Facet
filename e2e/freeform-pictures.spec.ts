@@ -94,7 +94,7 @@ test('a page of photos bigger than localStorage still saves, and comes back afte
   await page.evaluate(() => new Promise<void>((resolve) => {
     localStorage.clear()
     sessionStorage.clear()
-    const request = indexedDB.deleteDatabase('dingcard.pictures')
+    const request = indexedDB.deleteDatabase('facet.pictures')
     request.onsuccess = request.onerror = request.onblocked = () => resolve()
   }))
   await page.reload()
@@ -106,7 +106,7 @@ test('a page of photos bigger than localStorage still saves, and comes back afte
   }
   await expect(page.getByTestId('editor-save-state')).toHaveText('已保存到本机', { timeout: 20_000 })
 
-  const stored = await page.evaluate(() => localStorage.getItem('slicer.drafts.local-guest') ?? '')
+  const stored = await page.evaluate(() => localStorage.getItem('facet.drafts.local-guest') ?? '')
   expect(stored.length).toBeLessThan(50_000)
   expect(stored.match(/"picture:[0-9a-z]+"/g)).toHaveLength(4)
 

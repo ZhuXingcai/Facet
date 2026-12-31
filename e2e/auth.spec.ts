@@ -437,7 +437,7 @@ test('busy and failed local login keep only enabled controls in the dialog focus
   await page.evaluate(() => {
     localStorage.clear()
     localStorage.setItem(
-      'slicer.users.v1',
+      'facet.users.v1',
       JSON.stringify([
         {
           id: 'auth-e2e-existing-user',

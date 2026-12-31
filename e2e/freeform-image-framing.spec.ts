@@ -147,7 +147,7 @@ test('persists shape framing and image crops through node copy, page copy, save,
   await expect(page.getByTestId('editor-save-state')).toHaveText('已保存')
 
   const storedDocument = await page.evaluate(() => {
-    const key = Object.keys(localStorage).find((value) => value.startsWith('slicer.drafts.'))
+    const key = Object.keys(localStorage).find((value) => value.startsWith('facet.drafts.'))
     if (!key) throw new Error('draft storage key missing')
     const drafts = JSON.parse(localStorage.getItem(key) ?? '[]') as Array<{
       document: unknown
@@ -195,7 +195,7 @@ test('persists shape framing and image crops through node copy, page copy, save,
     expect(imageShapes[0].fill?.framing).toEqual(shapeFrame)
   }
 
-  await page.evaluate(() => sessionStorage.removeItem('slicer.images.v1'))
+  await page.evaluate(() => sessionStorage.removeItem('facet.images.v1'))
   await page.reload()
   await expect(page.getByTestId('editor-save-state')).toHaveText('已保存')
   await expectFreeformImagesDecoded(page)
@@ -308,7 +308,7 @@ test('image framing keyboard, buttons, drag cancel, and narrow controls stay det
 test('image framing stays covered and unobstructed across viewport widths and themes', async ({ page }) => {
   test.setTimeout(60_000)
   await page.goto('/#/edit')
-  await page.evaluate(() => localStorage.setItem('slicer.mode.v1', 'light'))
+  await page.evaluate(() => localStorage.setItem('facet.mode.v1', 'light'))
   await page.reload()
   await page.goto('/#/edit/canvas')
   await insertImageElementAndShapeFill(page)
@@ -563,7 +563,7 @@ test('crop transition commits images while shape framing cancels across project 
     source.updatedAt += 1
     localStorage.setItem(key, JSON.stringify([...drafts, source]))
     return sourceId
-  }, `slicer.drafts.${userId}`)
+  }, `facet.drafts.${userId}`)
 
   const selectLayer = async (name: '图片' | '形状') => {
     await page.getByRole('tab', { name: '图层', exact: true }).click()
@@ -687,7 +687,7 @@ test('persists image element and shape fill through ImageStore', async ({ page }
   await expectFreeformImagesDecoded(page)
 
   const sessionImageKeys = await page.evaluate(() => {
-    const raw = sessionStorage.getItem('slicer.images.v1')
+    const raw = sessionStorage.getItem('facet.images.v1')
     return Object.keys(raw ? JSON.parse(raw) as Record<string, string> : {})
   })
   expect(sessionImageKeys).toHaveLength(2)
@@ -696,13 +696,13 @@ test('persists image element and shape fill through ImageStore', async ({ page }
   await expect(page.getByTestId('editor-save-state')).toHaveText('已保存')
 
   const persistedDrafts = await page.evaluate(() => {
-    const key = Object.keys(localStorage).find((value) => value.startsWith('slicer.drafts.'))
+    const key = Object.keys(localStorage).find((value) => value.startsWith('facet.drafts.'))
     return key ? localStorage.getItem(key) ?? '' : ''
   })
   expect(persistedDrafts).toContain('data:image/png;base64,')
   expect(persistedDrafts).not.toContain('img:')
 
-  await page.evaluate(() => sessionStorage.removeItem('slicer.images.v1'))
+  await page.evaluate(() => sessionStorage.removeItem('facet.images.v1'))
   await page.reload()
   await expect(page.getByTestId('editor-save-state')).toHaveText('已保存')
 

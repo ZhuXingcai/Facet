@@ -663,7 +663,7 @@ export const EVAL_PROMPTS: EvalPrompt[] = [
     id: 'poster-event-banner',
     kind: 'poster',
     templateId: 'event-banner-freeform',
-    content: { title: '秋日旧物市集', subtitle: '带上家里用不着的好东西，换一个下午', tag: '第 3 期 · 2026', details: ['时间：11 月 15 日 13:00 — 18:00', '地点：老厂房创意园 B 栋'], brand: '叮卡市集 主办' },
+    content: { title: '秋日旧物市集', subtitle: '带上家里用不着的好东西，换一个下午', tag: '第 3 期 · 2026', details: ['时间：11 月 15 日 13:00 — 18:00', '地点：老厂房创意园 B 栋'], brand: '琢面市集 主办' },
   },
   {
     id: 'poster-mood-square',
@@ -729,7 +729,7 @@ export const EVAL_PROMPTS: EvalPrompt[] = [
       ending: {
         title: 'Join The Open Beta',
         body: 'Start in ten seconds with zero vendor lock-in.',
-        points: ['Run npx -y dingcard-mcp', 'Inspect the MIT repo on GitHub', 'Schedule a team demo'],
+        points: ['Run npx -y facet-mcp', 'Inspect the MIT repo on GitHub', 'Schedule a team demo'],
       },
     },
   },
@@ -771,10 +771,10 @@ export const EVAL_PROMPTS: EvalPrompt[] = [
     kind: 'poster',
     templateId: 'og-card-freeform',
     content: {
-      title: 'DingCard MCP:\nCards For AI Agents',
+      title: 'Facet MCP:\nCards For AI Agents',
       subtitle: 'Generate posters, carousels, and slide decks from any MCP client, then polish visually.',
       tag: 'OPEN SOURCE · v0.63',
-      details: ['Apache-2.0 / MIT', 'npm i dingcard-mcp'],
+      details: ['Apache-2.0 / MIT', 'npm i facet-mcp'],
       brand: 'acme-studio.dev/agents',
     },
   },
@@ -783,12 +783,12 @@ export const EVAL_PROMPTS: EvalPrompt[] = [
     kind: 'poster',
     templateId: 'product-launch-freeform',
     content: {
-      title: 'DingCard CLI\n& English MCP',
+      title: 'Facet CLI\n& English MCP',
       subtitle: 'Automate posters and carousels right from CI or your favorite coding agent.',
       tag: 'NEW RELEASE',
       details: ['Warm browser reuse cuts render times', 'Four built-in MCP workflow prompts', 'New OG and 4:5 carousel templates'],
       cta: 'Explore Docs →',
-      brand: 'DOCS.DINGCARD.IO',
+      brand: 'DOCS.FACET.IO',
     },
   },
   {
@@ -800,7 +800,7 @@ export const EVAL_PROMPTS: EvalPrompt[] = [
       subtitle: 'Real teams need crisp fonts, exact charts, and layers they can still edit five minutes before a talk.',
       tag: 'THREAD · 1/6',
       details: ['Structured templates keep hierarchy consistent', 'Automated layout checks prevent clipped words', 'One-click handoff to a browser canvas'],
-      brand: '@dingcard_dev',
+      brand: '@facet_dev',
     },
   },
   {
@@ -813,7 +813,7 @@ export const EVAL_PROMPTS: EvalPrompt[] = [
       body: 'Most social cards fail not from weak ideas, but from cramped margins and low contrast.',
       tag: 'DESIGN NOTES',
       details: ['Keep one focal headline per slide', 'Stay above 4.5:1 text contrast', 'Leave breathing room around edges'],
-      brand: 'DINGCARD FIELD NOTES',
+      brand: 'FACET FIELD NOTES',
     },
   },
   {

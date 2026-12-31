@@ -1,12 +1,12 @@
 // Templates people saved for themselves (0.17–0.20, "存为模板").
 //
 // Templates are curated in the repository now; to reuse your own work you
-// duplicate a project. What was saved under `slicer.user-templates.<uid>`
+// duplicate a project. What was saved under `facet.user-templates.<uid>`
 // becomes ordinary projects the first time its owner opens the workbench.
 
 import { normalizeDraftForRead, type SaveDraftInput } from '../drafts'
 
-const KEY_PREFIX = 'slicer.user-templates.'
+const KEY_PREFIX = 'facet.user-templates.'
 
 function keyFor(userId: string): string {
   return KEY_PREFIX + userId

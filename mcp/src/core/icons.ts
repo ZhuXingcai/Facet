@@ -112,7 +112,7 @@ export function listIcons(options: { query?: string; ids?: string[] } = {}): Ico
   }
 }
 
-/** Every icon with its drawing, for the dingcard://icons resource. */
+/** Every icon with its drawing, for the facet://icons resource. */
 export function iconCatalogue() {
   return { style: ICON_STYLE, icons: ICONS.map(withPath) }
 }

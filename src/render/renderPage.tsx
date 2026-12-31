@@ -1,15 +1,15 @@
 // Headless render entry — the automation counterpart of the editor's export.
 //
-// A driver (Playwright, via the dingcard-mcp package) injects a payload
+// A driver (Playwright, via the facet-mcp package) injects a payload
 // BEFORE this module runs:
 //
-//   window.__DINGCARD_RENDER__ = { document: <FreeformDocument JSON> }
+//   window.__FACET_RENDER__ = { document: <FreeformDocument JSON> }
 //     → renders every slide through the same artboard markup and export
 //       pipeline the freeform editor uses (presentation-only scene nodes,
 //       framed-image readiness wait, character-subset font embedding,
 //       html-to-image to a canvas at pixelRatio 1, encoded as PNG).
 //
-//   window.__DINGCARD_RENDER__ = { markdown: <MarkdownCardDocument JSON> }
+//   window.__FACET_RENDER__ = { markdown: <MarkdownCardDocument JSON> }
 //     → renders the markdown workspace's card pipeline: register embedded
 //       images, parseBlocks, DOM-measured pagination, per-page Card with the
 //       platform chrome, html-to-image toPng at pixelRatio 3 — identical to
@@ -18,17 +18,17 @@
 // Both paths write PNG data URLs back, each with a small JPEG preview a
 // client can show to the model that made the document:
 //
-//   window.__DINGCARD_RENDER_RESULT__ =
+//   window.__FACET_RENDER_RESULT__ =
 //     | { ok: true; slides: Array<{ slideId; name; width; height; dataUrl; previewDataUrl }> }
 //     | { ok: false; error: string }
 //
-//   window.__DINGCARD_RENDER__ = { document, output: { format, scale, quality, long, grid } }
+//   window.__FACET_RENDER__ = { document, output: { format, scale, quality, long, grid } }
 //     → the same, as PNG or JPEG (on white) at `scale` times the page size;
 //       with `long`, every page also goes into one tall picture, written
 //       back as `long: { dataUrl, width, height, scale }` (the scale drops
 //       when the pages wouldn't fit one canvas).
 //
-//   window.__DINGCARD_RENDER__ = { document, inspect: true }
+//   window.__FACET_RENDER__ = { document, inspect: true }
 //     → mounts every slide the same way but exports nothing: it measures the
 //       laid-out page instead (each node's box, each text's lines, whether
 //       the words overflow their box and the size at which they would fit,
@@ -36,7 +36,7 @@
 //       background the colour behind each text) and writes
 //       { ok: true; inspected: InspectedSlide[] }.
 //
-//   window.__DINGCARD_RENDER__ = { html: { source, width?, height? } }
+//   window.__FACET_RENDER__ = { html: { source, width?, height? } }
 //     → lays the HTML out in a sandboxed frame and reads it back as an
 //       editable freeform document (htmlImportRun.ts), written as
 //       { ok: true; imported: { document, notes } }.
@@ -124,13 +124,13 @@ const EXPORT_IMAGE_WAIT_MS = 3_500
 
 declare global {
   interface Window {
-    __DINGCARD_RENDER__?: RenderPayload
-    __DINGCARD_RENDER_RESULT__?: RenderResult
+    __FACET_RENDER__?: RenderPayload
+    __FACET_RENDER_RESULT__?: RenderResult
   }
 }
 
 function writeResult(result: RenderResult): void {
-  window.__DINGCARD_RENDER_RESULT__ = result
+  window.__FACET_RENDER_RESULT__ = result
 }
 
 const PREVIEW_WIDTH = 432
@@ -289,7 +289,7 @@ function RenderApp({ document: doc, inspect, output }: { document: FreeformDocum
 
   return (
     <div
-      className="dingcard-render-stage"
+      className="facet-render-stage"
       style={{ position: 'relative', margin: 0, padding: 0 }}
     >
       <div
@@ -423,7 +423,7 @@ function MarkdownRenderApp({ markdown }: { markdown: MarkdownCardDocument }) {
 
   return (
     <div
-      className="dingcard-render-stage"
+      className="facet-render-stage"
       style={{ position: 'relative', margin: 0, padding: 0, ...cssVars }}
     >
       {page && (
@@ -443,10 +443,10 @@ function MarkdownRenderApp({ markdown }: { markdown: MarkdownCardDocument }) {
   )
 }
 
-const payload = window.__DINGCARD_RENDER__
+const payload = window.__FACET_RENDER__
 
 if (!payload || typeof payload !== 'object') {
-  writeResult({ ok: false, error: '缺少渲染数据（window.__DINGCARD_RENDER__）' })
+  writeResult({ ok: false, error: '缺少渲染数据（window.__FACET_RENDER__）' })
 } else if (payload.html !== undefined) {
   runHtmlImport(payload.html).then(
     (outcome) => writeResult(outcome.ok ? { ok: true, imported: { document: outcome.document, notes: outcome.notes } } : outcome),

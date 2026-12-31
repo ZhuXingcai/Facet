@@ -2,7 +2,7 @@
 // in localStorage per browser, so a shortlist follows the device across
 // sessions and drafts; the gallery's 收藏 filter shows just these.
 
-const KEY = 'slicer.template.favorites.v1'
+const KEY = 'facet.template.favorites.v1'
 
 export function normalizeFavoriteTemplateIds(value: unknown): string[] {
   if (!Array.isArray(value)) return []

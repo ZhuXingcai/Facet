@@ -26,7 +26,7 @@ jobs:
       - name: Validate release tag
         id: version
         env:
-          IMAGE_NAME: ghcr.io/lottshin/dingcard
+          IMAGE_NAME: ghcr.io/zhuxingcai/facet
           TAG: ${{ github.ref_name }}
         shell: bash
         run: |
@@ -69,7 +69,7 @@ jobs:
         id: metadata
         uses: docker/metadata-action@v6
         with:
-          images: ghcr.io/lottshin/dingcard
+          images: ghcr.io/zhuxingcai/facet
           flavor: latest=false
           tags: |
             type=semver,pattern={{version}}
@@ -120,10 +120,10 @@ jobs:
           set -euo pipefail
           docker logout ghcr.io >/dev/null 2>&1 || true
 
-          MANIFEST_URL="https://ghcr.io/v2/lottshin/dingcard/manifests/$VERSION"
+          MANIFEST_URL="https://ghcr.io/v2/zhuxingcai/facet/manifests/$VERSION"
           ACCEPT_HEADER='application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.list.v2+json'
           PUBLIC_HINT='Set the GHCR package visibility to public, then rerun the publish and smoke gates.'
-          TOKEN_URL='https://ghcr.io/token?service=ghcr.io&scope=repository%3Alottshin%2Fdingcard%3Apull'
+          TOKEN_URL='https://ghcr.io/token?service=ghcr.io&scope=repository%3Azhuxingcai%2Ffacet%3Apull'
 
           if ! TOKEN_RESPONSE="$(curl --fail --silent --show-error --location "$TOKEN_URL")"; then
             echo "$PUBLIC_HINT" >&2
@@ -165,8 +165,8 @@ jobs:
       IMAGE: ${{ needs.publish.outputs.image }}
       VERSION: ${{ needs.publish.outputs.version }}
       PLATFORM: ${{ matrix.platform }}
-      CONTAINER_NAME: dingcard-smoke-${{ matrix.arch }}-${{ github.run_id }}-${{ github.run_attempt }}
-      VOLUME_NAME: dingcard-smoke-${{ matrix.arch }}-${{ github.run_id }}-${{ github.run_attempt }}
+      CONTAINER_NAME: facet-smoke-${{ matrix.arch }}-${{ github.run_id }}-${{ github.run_attempt }}
+      VOLUME_NAME: facet-smoke-${{ matrix.arch }}-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - uses: docker/setup-qemu-action@v4
         with:

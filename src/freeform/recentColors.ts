@@ -4,7 +4,7 @@
 
 export const RECENT_COLORS_MAX = 10
 
-const KEY = 'slicer.recent-colors.v1'
+const KEY = 'facet.recent-colors.v1'
 
 function isHex(value: unknown): value is string {
   return typeof value === 'string' && /^#[0-9a-fA-F]{6}$/.test(value)

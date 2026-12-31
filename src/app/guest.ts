@@ -1,9 +1,9 @@
 // "不注册，直接开始": the choice is remembered on this device, so a returning
 // visitor goes straight to the workbench. Signing in clears it; signing out
 // then lands on the login page again.
-const KEY = 'dingcard.guest.v1'
+const KEY = 'facet.guest.v1'
 // When an account last said "keep them on this device" to moving guest work in.
-const DECLINED_KEY = 'dingcard.guest-move-declined.v1'
+const DECLINED_KEY = 'facet.guest-move-declined.v1'
 
 export function readGuest(): boolean {
   try {

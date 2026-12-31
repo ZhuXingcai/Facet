@@ -307,8 +307,8 @@ export function createFounderPitchDocument(): FreeformDocument {
       shapeNode('ellipse', -180, 620, 760, 760, solid(PITCH.accent), { name: '左下光晕', opacity: 0.22, filter: { blur: 90 } }),
       textNode("Let's Build\nWhat's Next", 120, 220, 860, 340, { name: '主标题', fontSize: 120, fontFamily: ARCHIVO, textFill: solid(PITCH.ink), lineHeight: 1.14, letterSpacing: -2 }),
       textNode('Raising $4M seed to expand the open design engine and enterprise cloud.', 120, 610, 820, 160, { name: '收束句', fontSize: 36, fontFamily: SANS, textFill: solid(PITCH.muted), lineHeight: 1.55 }),
-      ...action(0, 'Try the live editor at dingcard.vercel.app'),
-      ...action(1, 'Run npx -y dingcard-mcp in 10 seconds'),
+      ...action(0, 'Try the live editor at facet.pages.dev'),
+      ...action(1, 'Run npx -y facet-mcp in 10 seconds'),
       ...action(2, 'Book a technical walkthrough with the founders'),
       ...pitchFoot('03 / 03'),
     ], LANDSCAPE),
@@ -359,7 +359,7 @@ export const FOUNDER_PITCH_LAYOUTS: Record<DeckLayoutId, () => FreeformSlide> = 
   closing: () => slide('Closing', stopsPaint([[0, '#0c101b'], [1, '#1e1b4b']], 145), [
     pathNode('M 0 280 A 280 280 0 0 1 560 280 Z', 1260, 710, 560, 280, { name: '落日', fill: solid(PITCH.accent), strokeWidth: 0, opacity: 0.7 }),
     textNode('Thank You.\nQuestions?', 120, 210, 1280, 330, { name: '主标题', fontSize: 124, fontFamily: ARCHIVO, textFill: solid(PITCH.ink), lineHeight: 1.15, letterSpacing: -2 }),
-    textNode('founders@acme.dev · github.com/lottshin/DingCard', 120, 590, 1100, 110, { name: '收束句', fontSize: 38, fontFamily: SANS, textFill: solid(PITCH.accentSoft), lineHeight: 1.5 }),
+    textNode('founders@acme.dev · github.com/ZhuXingcai/Facet', 120, 590, 1100, 110, { name: '收束句', fontSize: 38, fontFamily: SANS, textFill: solid(PITCH.accentSoft), lineHeight: 1.5 }),
     ...pitchFoot('06 / 06'),
   ], LANDSCAPE),
 }
@@ -419,7 +419,7 @@ export function createLinkedinCarouselDocument(): FreeformDocument {
       lineNode(84, 900, 912, CAROUSEL.rule, 2, { name: '封面线' }),
       shapeNode('rect', 84, 980, 420, 86, solid(CAROUSEL.blue), { name: '滑动底', cornerRadius: 43 }),
       textNode('SWIPE TO READ  →', 84, 1000, 420, 48, { name: '滑动提示', fontSize: 28, fontFamily: SANS, textFill: solid('#ffffff'), fontWeight: 'bold', align: 'center', letterSpacing: 3 }),
-      textNode('@dingcard_studio', 84, 1160, 520, 44, { name: '署名', fontSize: 28, fontFamily: SANS, textFill: solid(CAROUSEL.ink), fontWeight: 'bold', letterSpacing: 1 }),
+      textNode('@facet_studio', 84, 1160, 520, 44, { name: '署名', fontSize: 28, fontFamily: SANS, textFill: solid(CAROUSEL.ink), fontWeight: 'bold', letterSpacing: 1 }),
     ], PORTRAIT_4X5),
     slide('Slide', solid(CAROUSEL.paper), [
       shapeNode('rect', -BLEED, -BLEED, 1080 + BLEED * 2, 18 + BLEED, solid(CAROUSEL.blue), { name: '顶条' }),
@@ -492,7 +492,7 @@ export const LINKEDIN_CAROUSEL_LAYOUTS: Record<DeckLayoutId, () => FreeformSlide
   closing: () => slide('Closing', stopsPaint([[0, '#1e3a8a'], [1, '#1d4ed8']], 150), [
     pathNode(circlePath(260, 260, 260), 660, 640, 520, 520, { name: '装饰圆', stroke: '#ffffff', strokeWidth: 2, opacity: 0.2 }),
     textNode('Thanks For\nReading.', 84, 230, 912, 290, { name: '主标题', fontSize: 108, fontFamily: PLAYFAIR, textFill: solid('#ffffff'), fontWeight: 'bold', lineHeight: 1.15 }),
-    textNode('Follow @dingcard_studio for weekly design systems & AI workflows.', 84, 570, 912, 150, { name: '收束句', fontSize: 38, fontFamily: SANS, textFill: solid('#ffffff'), lineHeight: 1.55 }),
+    textNode('Follow @facet_studio for weekly design systems & AI workflows.', 84, 570, 912, 150, { name: '收束句', fontSize: 38, fontFamily: SANS, textFill: solid('#ffffff'), lineHeight: 1.55 }),
     ...carouselFoot('#ffffff', '#60a5fa', '06 / 06'),
   ], PORTRAIT_4X5),
 }
@@ -514,12 +514,12 @@ export function createOgCardDocument(): FreeformDocument {
       pathNode(circlePath(130, 130, 130), 890, 180, 260, 260, { name: '内环', stroke: '#ffffff', strokeWidth: 1.5, opacity: 0.22 }),
       shapeNode('rect', 72, 62, 368, 46, solid('#16233d'), { name: '角标底', stroke: accent, strokeWidth: 1.5, cornerRadius: 23 }),
       textNode('OPEN SOURCE · MCP', 72, 69, 368, 34, { name: '角标', fontSize: 19, fontFamily: SANS, textFill: solid(accent), fontWeight: 'bold', align: 'center', letterSpacing: 2.5 }),
-      textNode('DingCard:\nDesign Engine\nFor AI Agents', 72, 134, 860, 258, { name: '标题', fontSize: 70, fontFamily: ARCHIVO, textFill: solid(ink), lineHeight: 1.14, letterSpacing: -1 }),
+      textNode('Facet:\nDesign Engine\nFor AI Agents', 72, 134, 860, 258, { name: '标题', fontSize: 70, fontFamily: ARCHIVO, textFill: solid(ink), lineHeight: 1.14, letterSpacing: -1 }),
       textNode('Generate cards, posters, and slide decks through MCP — then polish every layer in the browser.', 72, 408, 860, 96, { name: '副标题', fontSize: 28, fontFamily: SANS, textFill: solid(muted), lineHeight: 1.48 }),
       lineNode(72, 534, 1056, border, 2, { name: '底线' }),
-      textNode('github.com/lottshin/DingCard', 72, 554, 450, 40, { name: '品牌', fontSize: 24, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', letterSpacing: 1 }),
+      textNode('github.com/ZhuXingcai/Facet', 72, 554, 450, 40, { name: '品牌', fontSize: 24, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', letterSpacing: 1 }),
       textNode('MIT License', 540, 554, 248, 40, { name: '信息一', fontSize: 22, fontFamily: SANS, textFill: solid(muted), align: 'right' }),
-      textNode('npx dingcard-mcp', 808, 554, 320, 40, { name: '信息二', fontSize: 22, fontFamily: SANS, textFill: solid(accent), fontWeight: 'bold', align: 'right' }),
+      textNode('npx facet-mcp', 808, 554, 320, 40, { name: '信息二', fontSize: 22, fontFamily: SANS, textFill: solid(accent), fontWeight: 'bold', align: 'right' }),
     ], OG),
   ])
 }
@@ -547,11 +547,11 @@ export function createProductLaunchDocument(): FreeformDocument {
       shapeNode('rect', 760, -BLEED, 440 + BLEED, 630 + BLEED * 2, stopsPaint([[0, '#f3e5d0'], [1, '#e9d5bc']], 160), { name: '右色场' }),
       shapeNode('rect', 64, 56, 264, 46, solid(coral), { name: '角标底', cornerRadius: 23 }),
       textNode('RELEASE v1.0', 64, 64, 264, 32, { name: '角标', fontSize: 20, fontFamily: SANS, textFill: solid('#ffffff'), fontWeight: 'bold', align: 'center', letterSpacing: 3 }),
-      textNode('Meet DingCard\nFor Global Teams', 64, 130, 590, 194, { name: '标题', fontSize: 66, fontFamily: PLAYFAIR, textFill: solid(ink), fontWeight: 'bold', lineHeight: 1.16 }),
+      textNode('Meet Facet\nFor Global Teams', 64, 130, 590, 194, { name: '标题', fontSize: 66, fontFamily: PLAYFAIR, textFill: solid(ink), fontWeight: 'bold', lineHeight: 1.16 }),
       textNode('English MCP tools, CLI automation, and international card templates — open source under MIT.', 64, 334, 590, 122, { name: '副标题', fontSize: 24, fontFamily: SANS, textFill: solid(muted), lineHeight: 1.48 }),
       shapeNode('rect', 64, 480, 260, 66, solid(ink), { name: '按钮底板', cornerRadius: 33 }),
       textNode('Try Live Demo →', 64, 496, 260, 38, { name: '按钮文字', fontSize: 24, fontFamily: SANS, textFill: solid('#ffffff'), fontWeight: 'bold', align: 'center' }),
-      textNode('DINGCARD.PAGES.DEV', 350, 498, 304, 34, { name: '品牌', fontSize: 20, fontFamily: SANS, textFill: solid(muted), fontWeight: 'bold', letterSpacing: 3 }),
+      textNode('FACET.PAGES.DEV', 350, 498, 304, 34, { name: '品牌', fontSize: 20, fontFamily: SANS, textFill: solid(muted), fontWeight: 'bold', letterSpacing: 3 }),
       shapeNode('rect', 694, 64, 442, 502, solid('#ffffff'), { name: '亮点卡', stroke: '#e7e2d9', strokeWidth: 2, cornerRadius: 24, shadow: { color: '#785a3a', blur: 28, offsetX: 0, offsetY: 12 } }),
       textNode("WHAT'S NEW", 728, 90, 384, 32, { name: '卡标题', fontSize: 20, fontFamily: SANS, textFill: solid(coral), fontWeight: 'bold', letterSpacing: 4 }),
       ...row(0, 'Faster headless renders with warm browser reuse'),
@@ -592,7 +592,7 @@ export function createXThreadDocument(): FreeformDocument {
       ...row(1, 'Catch clipped text and low contrast automatically'),
       ...row(2, 'Hand off to humans for the final 10% of craft'),
       lineNode(92, 916, 896, ink, 3, { name: '底线' }),
-      textNode('@dingcard_dev · Bookmark for later', 92, 944, 896, 44, { name: '品牌', fontSize: 26, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', letterSpacing: 1 }),
+      textNode('@facet_dev · Bookmark for later', 92, 944, 896, 44, { name: '品牌', fontSize: 26, fontFamily: SANS, textFill: solid(ink), fontWeight: 'bold', letterSpacing: 1 }),
     ], SQUARE),
   ])
 }
@@ -630,7 +630,7 @@ export function createCreatorCardDocument(): FreeformDocument {
       ...row(1, 'Contrast ratio above 4.5:1 for all body copy'),
       ...row(2, 'Generous breathing room around every edge'),
       lineNode(124, 1148, 832, '#dcd5c6', 2, { name: '底线' }),
-      textNode('CURATED BY DINGCARD', 124, 1180, 832, 42, { name: '品牌', fontSize: 24, fontFamily: SANS, textFill: solid(forest), fontWeight: 'bold', letterSpacing: 5 }),
+      textNode('CURATED BY FACET', 124, 1180, 832, 42, { name: '品牌', fontSize: 24, fontFamily: SANS, textFill: solid(forest), fontWeight: 'bold', letterSpacing: 5 }),
     ], PORTRAIT_4X5),
   ])
 }

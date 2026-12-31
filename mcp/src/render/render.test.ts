@@ -237,7 +237,7 @@ describe('renderDocument', () => {
     async () => {
       const instantiation = instantiateTemplate('editorial-freeform')
       if (instantiation.workspace !== 'freeform') throw new Error('expected a freeform document')
-      const outputDir = mkdtempSync(path.join(tmpdir(), 'dingcard-render-'))
+      const outputDir = mkdtempSync(path.join(tmpdir(), 'facet-render-'))
 
       const result = await renderDocument(instantiation.document, {
         outputDir,
@@ -269,22 +269,22 @@ describe('renderDocument', () => {
     async () => {
       const instantiation = instantiateTemplate('editorial-freeform')
       if (instantiation.workspace !== 'freeform') throw new Error('expected a freeform document')
-      const saved = { source: process.env.DINGCARD_FONTS_URL, cache: process.env.DINGCARD_FONT_CACHE_DIR }
+      const saved = { source: process.env.FACET_FONTS_URL, cache: process.env.FACET_FONT_CACHE_DIR }
       // A documentation address (TEST-NET-1) never answers, and an empty cache holds nothing to fall back on.
-      process.env.DINGCARD_FONTS_URL = 'http://192.0.2.1'
-      process.env.DINGCARD_FONT_CACHE_DIR = mkdtempSync(path.join(tmpdir(), 'dingcard-fonts-'))
+      process.env.FACET_FONTS_URL = 'http://192.0.2.1'
+      process.env.FACET_FONT_CACHE_DIR = mkdtempSync(path.join(tmpdir(), 'facet-fonts-'))
       try {
         const started = Date.now()
-        const result = await renderDocument(instantiation.document, { outputDir: mkdtempSync(path.join(tmpdir(), 'dingcard-render-')) })
+        const result = await renderDocument(instantiation.document, { outputDir: mkdtempSync(path.join(tmpdir(), 'facet-render-')) })
         expect(result.ok).toBe(true)
         if (!result.ok) throw new Error(result.error)
         expect(result.files).toHaveLength(3)
         expect(result.fonts?.families).toContain('Noto Serif SC')
-        expect(result.fonts?.note).toMatch(/DINGCARD_FONTS_URL/)
+        expect(result.fonts?.note).toMatch(/FACET_FONTS_URL/)
         // One time limit (10 s), not a stalled request per font.
         expect(Date.now() - started).toBeLessThan(45_000)
       } finally {
-        for (const [name, value] of [['DINGCARD_FONTS_URL', saved.source], ['DINGCARD_FONT_CACHE_DIR', saved.cache]] as const) {
+        for (const [name, value] of [['FACET_FONTS_URL', saved.source], ['FACET_FONT_CACHE_DIR', saved.cache]] as const) {
           if (value === undefined) delete process.env[name]
           else process.env[name] = value
         }
@@ -321,7 +321,7 @@ describe('renderDocument', () => {
       })
       expect(withSpans).not.toBe(base)
 
-      const outputDir = mkdtempSync(path.join(tmpdir(), 'dingcard-render-'))
+      const outputDir = mkdtempSync(path.join(tmpdir(), 'facet-render-'))
       const plain = await renderDocument(base, {
         outputDir,
         baseName: 'plain',
@@ -365,7 +365,7 @@ describe('renderDocument', () => {
       })
       expect(filtered).not.toBe(base)
 
-      const outputDir = mkdtempSync(path.join(tmpdir(), 'dingcard-render-'))
+      const outputDir = mkdtempSync(path.join(tmpdir(), 'facet-render-'))
       const plain = await renderDocument(base, { outputDir, baseName: 'plain', slideIds: [slide.id] })
       const styled = await renderDocument(filtered, { outputDir, baseName: 'mono', slideIds: [slide.id] })
       expect(plain.ok).toBe(true)
@@ -412,7 +412,7 @@ describe('renderDocument', () => {
           }],
         }],
       } as const
-      const outputDir = mkdtempSync(path.join(tmpdir(), 'dingcard-render-'))
+      const outputDir = mkdtempSync(path.join(tmpdir(), 'facet-render-'))
       const result = await renderDocument(document, { outputDir, baseName: 'heart' })
       expect(result.ok).toBe(true)
       if (!result.ok) throw new Error(result.error)
@@ -458,7 +458,7 @@ describe('renderDocument', () => {
       )
       if (!generated.ok) throw new Error(generated.error)
 
-      const outputDir = mkdtempSync(path.join(tmpdir(), 'dingcard-outline-'))
+      const outputDir = mkdtempSync(path.join(tmpdir(), 'facet-outline-'))
       const result = await renderDocument(generated.document, {
         outputDir,
         baseName: 'outline',
@@ -491,7 +491,7 @@ describe('renderDocument', () => {
       const instantiation = instantiateTemplate('editorial-freeform')
       if (instantiation.workspace !== 'freeform') throw new Error('expected a freeform document')
       const document = instantiation.document
-      const outputDir = mkdtempSync(path.join(tmpdir(), 'dingcard-export-'))
+      const outputDir = mkdtempSync(path.join(tmpdir(), 'facet-export-'))
       const jpegSize = (bytes: Buffer) => {
         // Walk the JPEG segments to the start-of-frame marker, which holds the size.
         for (let at = 2; at < bytes.length;) {
@@ -539,7 +539,7 @@ describe('renderDocument', () => {
       if (instantiation.workspace !== 'freeform') throw new Error('expected a freeform document')
       const document = instantiation.document
       const clear: FreeformDocument = { ...document, slides: document.slides.map((slide) => ({ ...slide, background: { type: 'transparent' as const } })) }
-      const outputDir = mkdtempSync(path.join(tmpdir(), 'dingcard-opaque-'))
+      const outputDir = mkdtempSync(path.join(tmpdir(), 'facet-opaque-'))
       const jpeg = await renderDocument(document, { outputDir, baseName: 'wine', format: 'jpeg' })
       const pdf = await renderDocument(document, { outputDir, baseName: 'wine', format: 'pdf' })
       const long = await renderDocument(document, { outputDir, baseName: 'wine', format: 'jpeg', long: true })
@@ -564,7 +564,7 @@ describe('renderDocument', () => {
     async () => {
       const grid = instantiateTemplate('moments-grid-freeform')
       if (grid.workspace !== 'freeform') throw new Error('expected a freeform document')
-      const outputDir = mkdtempSync(path.join(tmpdir(), 'dingcard-grid-'))
+      const outputDir = mkdtempSync(path.join(tmpdir(), 'facet-grid-'))
       const result = await renderDocument(grid.document, { outputDir, baseName: 'moments', grid: true })
       if (!result.ok) throw new Error(result.error)
       expect(result.files.map((file) => path.basename(file.path))).toEqual(
@@ -601,7 +601,7 @@ describe('renderDocument', () => {
         v20Text('plain', plain, { text: '口', fontSize: 120 }),
         v20Text('sized', sized, { text: '口口', fontSize: 40, spans: [{ start: 1, end: 2, fontSize: 120 }] }),
       ])
-      const outputDir = mkdtempSync(path.join(tmpdir(), 'dingcard-v20-'))
+      const outputDir = mkdtempSync(path.join(tmpdir(), 'facet-v20-'))
       const result = await renderDocument(document, { outputDir, baseName: 'v20' })
       if (!result.ok) throw new Error(result.error)
       const pixels = decodePngRgba(readFileSync(result.files[0].path))
@@ -693,7 +693,7 @@ describe('renderDocument', () => {
       })
       expect(styled).not.toBe(base)
 
-      const outputDir = mkdtempSync(path.join(tmpdir(), 'dingcard-render-'))
+      const outputDir = mkdtempSync(path.join(tmpdir(), 'facet-render-'))
       const plain = await renderDocument(base, {
         outputDir,
         baseName: 'plain',
@@ -720,7 +720,7 @@ describe('renderMarkdownDocument', () => {
     async () => {
       const instantiation = instantiateTemplate('column-markdown')
       if (instantiation.workspace !== 'markdown') throw new Error('expected a markdown envelope')
-      const outputDir = mkdtempSync(path.join(tmpdir(), 'dingcard-md-render-'))
+      const outputDir = mkdtempSync(path.join(tmpdir(), 'facet-md-render-'))
 
       const result = await renderMarkdownDocument(instantiation.document, {
         outputDir,
@@ -845,7 +845,7 @@ describe('checkDocument', () => {
       })
       expect(drawn).not.toBe(generated.document)
 
-      const outputDir = mkdtempSync(path.join(tmpdir(), 'dingcard-icons-'))
+      const outputDir = mkdtempSync(path.join(tmpdir(), 'facet-icons-'))
       const plain = await renderDocument(generated.document, { outputDir, baseName: 'plain', slideIds: [slide.id] })
       const withIcons = await renderDocument(drawn, { outputDir, baseName: 'icons', slideIds: [slide.id] })
       if (!plain.ok || !withIcons.ok) throw new Error('expected both renders to succeed')
@@ -881,7 +881,7 @@ describe('checkDocument', () => {
       })
       expect(marked.slides[0].background.type).toBe('image')
 
-      const outputDir = mkdtempSync(path.join(tmpdir(), 'dingcard-background-'))
+      const outputDir = mkdtempSync(path.join(tmpdir(), 'facet-background-'))
       const plain = await renderDocument(generated.document, { outputDir, baseName: 'plain', slideIds: [slide.id] })
       const pictured = await renderDocument(marked, { outputDir, baseName: 'pictured', slideIds: [slide.id] })
       if (!plain.ok || !pictured.ok) throw new Error('expected both renders to succeed')
@@ -1203,7 +1203,7 @@ describe('importHtml', () => {
     async () => {
       const result = await importHtml(POSTER_HTML)
       if (!result.ok) throw new Error(result.error)
-      const outputDir = mkdtempSync(path.join(tmpdir(), 'dingcard-html-'))
+      const outputDir = mkdtempSync(path.join(tmpdir(), 'facet-html-'))
       const rendered = await renderDocument(result.document, { outputDir, baseName: 'converted' })
       if (!rendered.ok) throw new Error(rendered.error)
 
@@ -1247,7 +1247,7 @@ describe('importHtml', () => {
       // One note for both, counted.
       expect(result.notes.filter((note) => note.message.includes('<table>')).map((note) => note.message)).toEqual([expect.stringContaining('（2 处）')])
 
-      const outputDir = mkdtempSync(path.join(tmpdir(), 'dingcard-html-table-'))
+      const outputDir = mkdtempSync(path.join(tmpdir(), 'facet-html-table-'))
       const rendered = await renderDocument(result.document, { outputDir, baseName: 'converted' })
       if (!rendered.ok) throw new Error(rendered.error)
       const [difference] = await browserDifference(html, rendered.files.map((file) => file.path), rendered.distDir, { width: 1080, height: 1080 })
@@ -1294,7 +1294,7 @@ describe('importHtml', () => {
       for (const word of ['周一', '周二', '跑步', '游泳']) expect(words).toContain(word)
       expect(result.notes.filter((note) => note.message.includes('<table>'))).toHaveLength(1)
 
-      const outputDir = mkdtempSync(path.join(tmpdir(), 'dingcard-html-grids-'))
+      const outputDir = mkdtempSync(path.join(tmpdir(), 'facet-html-grids-'))
       const rendered = await renderDocument(result.document, { outputDir, baseName: 'converted' })
       if (!rendered.ok) throw new Error(rendered.error)
       const [difference] = await browserDifference(html, rendered.files.map((file) => file.path), rendered.distDir, { width: 1080, height: 1080 })
@@ -1329,7 +1329,7 @@ describe('importHtml', () => {
       ])
       expect(result.notes).toEqual([])
 
-      const outputDir = mkdtempSync(path.join(tmpdir(), 'dingcard-html-v20-'))
+      const outputDir = mkdtempSync(path.join(tmpdir(), 'facet-html-v20-'))
       const rendered = await renderDocument(result.document, { outputDir, baseName: 'converted' })
       if (!rendered.ok) throw new Error(rendered.error)
       const [difference] = await browserDifference(V20_HTML, rendered.files.map((file) => file.path), rendered.distDir, { width: 1080, height: 1440 })
@@ -1353,9 +1353,9 @@ describe('share_document against a real server', () => {
       const { fileURLToPath } = await import('node:url')
       const { Client } = await import('@modelcontextprotocol/sdk/client/index.js')
       const { InMemoryTransport } = await import('@modelcontextprotocol/sdk/inMemory.js')
-      const { createDingcardServer } = await import('../index')
+      const { createFacetServer } = await import('../index')
 
-      const dataDir = mkdtempSync(path.join(tmpdir(), 'dingcard-share-e2e-'))
+      const dataDir = mkdtempSync(path.join(tmpdir(), 'facet-share-e2e-'))
       const port = 3997
       const base = `http://127.0.0.1:${port}`
       const serverDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../server')
@@ -1385,16 +1385,16 @@ describe('share_document against a real server', () => {
       expect(healthy, serverStderr.join('')).toBe(true)
 
       const saved = {
-        url: process.env.DINGCARD_SERVER_URL,
-        username: process.env.DINGCARD_SERVER_USERNAME,
-        password: process.env.DINGCARD_SERVER_PASSWORD,
+        url: process.env.FACET_SERVER_URL,
+        username: process.env.FACET_SERVER_USERNAME,
+        password: process.env.FACET_SERVER_PASSWORD,
       }
-      process.env.DINGCARD_SERVER_URL = base
-      process.env.DINGCARD_SERVER_USERNAME = 'mcp-share'
-      process.env.DINGCARD_SERVER_PASSWORD = 'mcp-share-1234'
+      process.env.FACET_SERVER_URL = base
+      process.env.FACET_SERVER_USERNAME = 'mcp-share'
+      process.env.FACET_SERVER_PASSWORD = 'mcp-share-1234'
 
-      const mcp = createDingcardServer()
-      const client = new Client({ name: 'dingcard-mcp-render-test', version: '0.0.0' })
+      const mcp = createFacetServer()
+      const client = new Client({ name: 'facet-mcp-render-test', version: '0.0.0' })
       const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair()
       await Promise.all([mcp.connect(serverTransport), client.connect(clientTransport)])
 
@@ -1482,7 +1482,7 @@ describe('server deck route', () => {
       const document = instantiation.document
 
       const serverDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../server')
-      const dataDir = mkdtempSync(path.join(tmpdir(), 'dingcard-decks-e2e-'))
+      const dataDir = mkdtempSync(path.join(tmpdir(), 'facet-decks-e2e-'))
       const port = 3998
       const base = `http://127.0.0.1:${port}`
       const server = spawn(process.execPath, ['src/index.js'], {

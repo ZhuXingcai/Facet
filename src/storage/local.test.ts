@@ -204,7 +204,7 @@ describe('LocalStore freeform image persistence', () => {
   })
 
   it('does not overwrite an existing local draft when nested materialization fails', async () => {
-    const key = 'slicer.drafts.user-1'
+    const key = 'facet.drafts.user-1'
     const existing = JSON.stringify([validStoredDraft('draft-1')])
     values.set(key, existing)
     const { createLocalStore } = await import('./local')
@@ -280,7 +280,7 @@ describe('LocalStore freeform image persistence', () => {
     const originals = invalidInputs.map((input, index) => {
       const userId = `invalid-user-${index}`
       const raw = JSON.stringify([validStoredDraft(input.id ?? `draft-${index}`)])
-      values.set(`slicer.drafts.${userId}`, raw)
+      values.set(`facet.drafts.${userId}`, raw)
       return { userId, raw }
     })
     const { createLocalStore } = await import('./local')
@@ -294,7 +294,7 @@ describe('LocalStore freeform image persistence', () => {
 
     expect(setItem).not.toHaveBeenCalled()
     for (const { userId, raw } of originals) {
-      expect(values.get(`slicer.drafts.${userId}`)).toBe(raw)
+      expect(values.get(`facet.drafts.${userId}`)).toBe(raw)
     }
   })
 
@@ -317,7 +317,7 @@ describe('LocalStore freeform image persistence', () => {
     })
 
     expect(setItem).toHaveBeenCalledTimes(1)
-    const persisted = values.get('slicer.drafts.user-1') ?? ''
+    const persisted = values.get('facet.drafts.user-1') ?? ''
     expect(persisted).toContain(imageDataUrl)
     expect(persisted).toContain(shapeDataUrl)
     expect(persisted).not.toContain(imageRef)

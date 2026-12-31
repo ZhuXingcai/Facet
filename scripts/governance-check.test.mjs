@@ -7,7 +7,7 @@ import { test } from 'node:test'
 import { evaluateAgainstBaseline, scanWorkspace } from './governance-check.mjs'
 
 function makeFixture(files) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dingcard-govern-'))
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'facet-govern-'))
   for (const [rel, content] of Object.entries(files)) {
     const full = path.join(dir, rel)
     fs.mkdirSync(path.dirname(full), { recursive: true })

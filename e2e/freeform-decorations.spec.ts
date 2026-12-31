@@ -104,7 +104,7 @@ test('a label lands as a group whose words can be rewritten inside it', async ({
 })
 
 test('in English the library, its sample words and the layers speak English', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('dingcard.lang.v1', 'en'))
+  await page.addInitScript(() => localStorage.setItem('facet.lang.v1', 'en'))
   const drawer = await openElements(page)
   await expect(drawer.locator('.freeform-drawer-section')).toHaveText(['Shape', 'Line', 'Utilities', 'Collage', 'Hand-drawn', 'Stickers', 'Labels', 'Icons'])
   await drawer.getByRole('button', { name: 'Burst badge', exact: true }).click()

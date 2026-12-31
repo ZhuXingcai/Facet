@@ -294,7 +294,7 @@ test('DELETE answers 404 for another user\'s share and survives GC failure', asy
 })
 
 test('SQLite shares keep a revocable reference to their pages', async (t) => {
-  const root = await mkdtemp(path.join(tmpdir(), 'dingcard-shares-'))
+  const root = await mkdtemp(path.join(tmpdir(), 'facet-shares-'))
   const { db, stmts } = createDatabase({
     dbPath: path.join(root, 'data', 'data.db'),
     uploadsDir: path.join(root, 'uploads'),

@@ -99,7 +99,7 @@ test(
         <div class="pages">${row.thumbs.map((thumb, index) => `<img src="${thumb}" alt="${row.id} 第 ${index + 1} 页">`).join('')}</div>
         <figcaption><b>${row.id}</b><span>${row.pages} 页 · ${row.issueCount} 个问题${row.issueCount > 0 ? `（${Object.entries(row.byKind).map(([kind, count]) => `${kind} ${count}`).join('、')}）` : ''}${row.dropped.length > 0 ? ` · 丢了 ${row.dropped.length} 处（${row.dropped.join('、')}）` : ''}</span></figcaption>
       </figure>`).join('')
-    writeFileSync(path.join(outDir, 'sheet.html'), `<!doctype html><html><head><meta charset="utf-8"><title>叮卡评测总表</title><style>
+    writeFileSync(path.join(outDir, 'sheet.html'), `<!doctype html><html><head><meta charset="utf-8"><title>琢面评测总表</title><style>
       body { font-family: -apple-system, "PingFang SC", sans-serif; margin: 24px; background: #f6f6f7; }
       h1 { font-size: 20px; } .meta { color: #52525b; margin-bottom: 20px; }
       .grid { display: grid; gap: 16px; }
@@ -109,7 +109,7 @@ test(
       .tile figcaption { padding: 6px 4px 2px; display: flex; justify-content: space-between; font-size: 12px; color: #3f3f46; }
       .tile span { color: #71717a; }
     </style></head><body>
-      <h1>叮卡评测总表</h1>
+      <h1>琢面评测总表</h1>
       <p class="meta">${rows.length} 个题目 · 共 ${totalIssues} 个问题（check_document）· 丢了 ${totalDropped} 处内容</p>
       <div class="grid">${tiles}</div>
     </body></html>\n`)

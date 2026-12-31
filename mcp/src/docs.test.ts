@@ -9,21 +9,21 @@ import { describe, expect, test } from 'vitest'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js'
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
-import { createDingcardServer, FREEFORM_NODE_TYPES } from './index'
+import { createFacetServer, FREEFORM_NODE_TYPES } from './index'
 import { LAYOUT_ISSUE_KINDS } from './core/layoutIssues'
 import { FREEFORM_DOCUMENT_VERSION } from '../../src/freeform/types'
 
 type Content = { content: Array<{ type: string; text?: string }> }
 
 async function connect(): Promise<Client> {
-  const server: McpServer = createDingcardServer()
-  const client = new Client({ name: 'dingcard-mcp-docs-test', version: '0.0.0' })
+  const server: McpServer = createFacetServer()
+  const client = new Client({ name: 'facet-mcp-docs-test', version: '0.0.0' })
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair()
   await Promise.all([server.connect(serverTransport), client.connect(clientTransport)])
   return client
 }
 
-describe('dingcard-mcp tool descriptions stay current', () => {
+describe('facet-mcp tool descriptions stay current', () => {
   test('every freeform version claim names the current documentVersion', async () => {
     const client = await connect()
     const listing = await client.listTools()
@@ -73,7 +73,7 @@ describe('dingcard-mcp tool descriptions stay current', () => {
     const client = await connect()
     // The one full copy of the document model lives in this resource; the
     // tool descriptions point here.
-    const resource = await client.readResource({ uri: 'dingcard://schema/freeform' })
+    const resource = await client.readResource({ uri: 'facet://schema/freeform' })
     expect(resource.contents).toHaveLength(1)
     // The SDK's declared type says `text`; older runtimes deliver `blob`.
     const content = resource.contents[0] as unknown as { text?: string; blob?: string }

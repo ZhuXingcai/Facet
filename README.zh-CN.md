@@ -1,47 +1,47 @@
 <div align="center">
-  <h1><img src="public/favicon.svg" width="40" height="40" alt="叮卡图标" align="absmiddle"> 叮卡 DingCard</h1>
+  <h1><img src="public/favicon.svg" width="40" height="40" alt="琢面图标" align="absmiddle"> 琢面 Facet</h1>
   <p><a href="README.md"><strong>English</strong></a> · <strong>简体中文</strong></p>
   <p><strong>可编辑的卡片、海报与演示文稿——在浏览器里手排，或交给 AI 通过 MCP 直接出图。</strong></p>
   <p>AI 生成的作品与浏览器编辑器共用同一套图层模型、Chrome 排版体检和导出管线。字排错一行或想换个配色，直接在画布上改，不用重抽静态图。</p>
   <p>
-    <a href="https://dingcard.vercel.app"><strong>在线 Demo</strong></a> ·
-    <a href="https://dingcard.pages.dev">产品介绍</a> ·
+    <a href="https://facet.pages.dev"><strong>在线 Demo</strong></a> ·
+    <a href="https://facet.pages.dev">产品介绍</a> ·
     <a href="docs/mcp.md">MCP 文档</a> ·
     <a href="docs/deployment.md">部署指南</a> ·
     <a href="CHANGELOG.md">更新日志</a>
   </p>
   <p>
-    <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.64.0-e2570f" alt="叮卡版本 0.64.0"></a>
-    <a href="https://github.com/lottshin/DingCard/actions/workflows/ci.yml"><img src="https://github.com/lottshin/DingCard/actions/workflows/ci.yml/badge.svg" alt="GitHub CI"></a>
-    <a href="https://dingcard.vercel.app"><img src="https://img.shields.io/badge/demo-online-2f855a" alt="在线 Demo"></a>
-    <a href="https://github.com/lottshin/DingCard/pkgs/container/dingcard"><img src="https://img.shields.io/badge/GHCR-0.63.0-2496ED?logo=docker&amp;logoColor=white" alt="GHCR 镜像 0.63.0"></a>
-    <a href="https://glama.ai/mcp/servers/lottshin/DingCard"><img src="https://glama.ai/mcp/servers/lottshin/DingCard/badges/score.svg" alt="Glama 上的叮卡 MCP 服务器评分"></a>
+    <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.65.0-e2570f" alt="琢面版本 0.65.0"></a>
+    <a href="https://github.com/ZhuXingcai/Facet/actions/workflows/ci.yml"><img src="https://github.com/ZhuXingcai/Facet/actions/workflows/ci.yml/badge.svg" alt="GitHub CI"></a>
+    <a href="https://facet.pages.dev"><img src="https://img.shields.io/badge/demo-online-2f855a" alt="在线 Demo"></a>
+    <a href="https://github.com/ZhuXingcai/Facet/pkgs/container/facet"><img src="https://img.shields.io/badge/GHCR-0.63.0-2496ED?logo=docker&amp;logoColor=white" alt="GHCR 镜像 0.63.0"></a>
+    <a href="https://glama.ai/mcp/servers/ZhuXingcai/Facet"><img src="https://glama.ai/mcp/servers/ZhuXingcai/Facet/badges/score.svg" alt="Glama 上的琢面 MCP 服务器评分"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-555555" alt="MIT 许可"></a>
   </p>
 </div>
 
-![叮卡自由画布：音乐节海报的标题被选中，上方工具栏是字体、字号、对齐、不透明度、位置和层级](docs/assets/freeform-canvas.webp)
+![琢面自由画布：音乐节海报的标题被选中，上方工具栏是字体、字号、对齐、不透明度、位置和层级](docs/assets/freeform-canvas.webp)
 
 <p align="center"><strong>106</strong> 套模板 · <strong>22</strong> 个 MCP 工具 · <strong>10</strong> 种预设尺寸 · <strong>MIT</strong> 开源</p>
 
 ## 30 秒上手
 
-- **浏览器直接使用**：打开 [在线 Demo](https://dingcard.vercel.app)，免注册、自动存本地浏览器，右上角可切换中英文界面。
+- **浏览器直接使用**：打开 [在线 Demo](https://facet.pages.dev)，免注册、自动存本地浏览器，右上角可切换中英文界面。
 - **Claude Code / Codex 一行接入 MCP**：
   ```bash
-  claude mcp add dingcard -- npx -y dingcard-mcp
+  claude mcp add facet -- npx -y facet-mcp
   ```
 - **Grok Build（原 Cursor）/ Claude Desktop / Trae / Cherry Studio / Qoder / CodeBuddy**（及任意 stdio MCP 客户端）：
   ```json
   {
     "mcpServers": {
-      "dingcard": { "command": "npx", "args": ["-y", "dingcard-mcp"] }
+      "facet": { "command": "npx", "args": ["-y", "facet-mcp"] }
     }
   }
   ```
-- **命令行 / CI（内置 `dingcard` CLI）**：
+- **命令行 / CI（内置 `facet` CLI）**：
   ```bash
-  npx -y --package=dingcard-mcp dingcard poster \
+  npx -y --package=facet-mcp facet poster \
     --template og-card-freeform \
     --title "Editable Cards For AI Agents" \
     --out ./out
@@ -60,14 +60,14 @@
 ### 一行命令套模板出图
 
 <p align="center">
-  <img src="docs/assets/showcase-ink-salon-zh.webp" width="31%" alt="使用 DingCard 与 ink-salon-freeform 模板生成的宋韵水墨秋山茶事海报">
-  <img src="docs/assets/showcase-sonic-art-zh.webp" width="31%" alt="使用 DingCard 与 sonic-art-freeform 模板生成的声景共振节视听海报">
-  <img src="docs/assets/showcase-kinetic-type-zh.webp" width="31%" alt="使用 DingCard 与 kinetic-type-freeform 模板生成的动态字体与平面设计展海报">
+  <img src="docs/assets/showcase-ink-salon-zh.webp" width="31%" alt="使用 Facet 与 ink-salon-freeform 模板生成的宋韵水墨秋山茶事海报">
+  <img src="docs/assets/showcase-sonic-art-zh.webp" width="31%" alt="使用 Facet 与 sonic-art-freeform 模板生成的声景共振节视听海报">
+  <img src="docs/assets/showcase-kinetic-type-zh.webp" width="31%" alt="使用 Facet 与 kinetic-type-freeform 模板生成的动态字体与平面设计展海报">
 </p>
 
 <p align="center">
-  <img src="docs/assets/showcase-vinyl-zh.webp" width="32.5%" alt="使用 dingcard CLI 与 vinyl-cover-freeform 模板生成的黑胶歌单封面">
-  <img src="docs/assets/showcase-ticket-zh.webp" width="58%" alt="使用 dingcard CLI 与 event-banner-freeform 模板生成的打孔票根横幅">
+  <img src="docs/assets/showcase-vinyl-zh.webp" width="32.5%" alt="使用 facet CLI 与 vinyl-cover-freeform 模板生成的黑胶歌单封面">
+  <img src="docs/assets/showcase-ticket-zh.webp" width="58%" alt="使用 facet CLI 与 event-banner-freeform 模板生成的打孔票根横幅">
 </p>
 
 纯矢量宋韵水墨山水（`ink-salon-freeform`）、暗黑声景电子艺术节（`sonic-art-freeform`）、欧普动态字体展（`kinetic-type-freeform`）、黑胶歌单（`vinyl-cover-freeform`）与打孔票根（`event-banner-freeform`）——零位图依赖，每一条曲线与文字都在画布里保持可编辑。
@@ -75,11 +75,11 @@
 ### 一次调用生成多页套图与可编辑图表
 
 <p align="center">
-  <img src="docs/assets/showcase-deck-spotlight-zh.webp" width="96%" alt="使用 DingCard MCP 与 spotlight-freeform 生成的 16:9 第三季度业务回顾三页演示套图：封面、观点页与可编辑矢量柱状图">
+  <img src="docs/assets/showcase-deck-spotlight-zh.webp" width="96%" alt="使用 Facet MCP 与 spotlight-freeform 生成的 16:9 第三季度业务回顾三页演示套图：封面、观点页与可编辑矢量柱状图">
 </p>
 
 <p align="center">
-  <img src="docs/assets/showcase-deck-blueprint-zh.webp" width="96%" alt="使用 DingCard MCP 与 blueprint-freeform 生成的 3:4 装修预算四页蓝图套图：封面、可编辑矢量环形图、三条铁律清单与 APPROVED 印章收尾">
+  <img src="docs/assets/showcase-deck-blueprint-zh.webp" width="96%" alt="使用 Facet MCP 与 blueprint-freeform 生成的 3:4 装修预算四页蓝图套图：封面、可编辑矢量环形图、三条铁律清单与 APPROVED 印章收尾">
 </p>
 
 调用 `create_document_from_content` 配合 `check_document(fix: true)` 一次生成：16:9 演示套图（`spotlight-freeform`，含实时可编辑柱状图）与 3:4 工程蓝图套图（`blueprint-freeform`，含实时可编辑环形图与自动版式切换：封面、观点、图表、清单、收尾）。整份文档在 [docs/assets/blueprint-deck-zh.json](docs/assets/blueprint-deck-zh.json)，拖进「我的项目」即可直接改数据、配色和任意文字图层。
@@ -105,7 +105,7 @@
 - 图片始终完整显示不裁切，超高图按比例缩小，粘贴后可在预览里直接拖拽调宽。
 - 内置九套长文版式（专栏、备忘录、信笺、夜读、极光、文档、宣纸、瑞士、手账），正文一个字不动即可切换。
 
-![叮卡 Markdown 工作台：左边是源文，版式面板列出九套长文版式，右边是夜读版式的分页预览](docs/assets/markdown-looks.webp)
+![琢面 Markdown 工作台：左边是源文，版式面板列出九套长文版式，右边是夜读版式的分页预览](docs/assets/markdown-looks.webp)
 
 ## 模板
 
@@ -117,11 +117,11 @@
 
 模板中心按当前界面语言自然排序（英文界面优先国际模板，且招牌海报与套图自动切换为英文示例文案），全部支持按名称、用途、尺寸、风格、颜色和收藏检索。欢迎按 [贡献模板](docs/templates.md) 提交 PR。
 
-![叮卡模板中心展示全部 106 套模板（Markdown 卡片 9 套、自由编辑 97 套）：搜索、按用途分类、按尺寸风格颜色筛选，画廊级活动海报与卡片按自己的比例排开](docs/assets/template-center-zh.webp)
+![琢面模板中心展示全部 106 套模板（Markdown 卡片 9 套、自由编辑 97 套）：搜索、按用途分类、按尺寸风格颜色筛选，画廊级活动海报与卡片按自己的比例排开](docs/assets/template-center-zh.webp)
 
 ## MCP 自动化
 
-`dingcard-mcp` 发布在 npm 上，提供 22 个工具、4 个内置 Prompts（`make_card_deck`、`make_poster`、`markdown_to_cards`、`html_to_editable_design`）、7 个只读 schema/素材资源和 `dingcard` 轻量 CLI；已登记到 MCP 官方注册表 `io.github.lottshin/dingcard`，仓库提供标准 Agent Skill：[skills/dingcard/SKILL.md](skills/dingcard/SKILL.md)。
+`facet-mcp` 发布在 npm 上，提供 22 个工具、4 个内置 Prompts（`make_card_deck`、`make_poster`、`markdown_to_cards`、`html_to_editable_design`）、7 个只读 schema/素材资源和 `facet` 轻量 CLI；已登记到 MCP 官方注册表 `io.github.zhuxingcai/facet`，仓库提供标准 Agent Skill：[skills/facet/SKILL.md](skills/facet/SKILL.md)。
 
 | 核心工具 | 做什么 |
 | --- | --- |
@@ -131,7 +131,7 @@
 | `create_document_from_html` | 将自定义 HTML/CSS 在无头浏览器中排版并转为可编辑图层 |
 | `check_document` | 按导出效果实测裁字、重叠、对比度和大片留白（`fix: true` 自动缩字号） |
 | `render_document` | 导出逐页 PNG / JPG、单个 PDF、长图或九宫格，并附缩略图供模型审阅 |
-| `open_in_editor` | 在浏览器里的叮卡编辑器打开，交给人接着改 |
+| `open_in_editor` | 在浏览器里的琢面编辑器打开，交给人接着改 |
 
 同一会话内连续调用复用常驻无头浏览器（按次隔离 `BrowserContext`）并本地缓存网页字体。完整工具清单、环境变量与安全边界见 [MCP 自动化接口](docs/mcp.md)。
 
@@ -139,23 +139,23 @@
 
 ### 在线使用
 
-打开 [在线 Demo](https://dingcard.vercel.app) 免登录即用，作品存在当前浏览器；也可以一键部署属于自己的纯前端静态版到 Vercel（无需环境变量）：
+打开 [在线 Demo](https://facet.pages.dev) 免登录即用，作品存在当前浏览器；也可以一键部署属于自己的纯前端静态版到 Vercel（无需环境变量）：
 
-<a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Flottshin%2FDingCard"><img src="https://vercel.com/button" alt="Deploy with Vercel"></a>
+<a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FZhuXingcai%2FFacet"><img src="https://vercel.com/button" alt="Deploy with Vercel"></a>
 
 ### Docker 部署
 
 需要真实账号、跨设备同步、服务端图片与手机扫码分享链接时，用单容器部署完整前后端（`linux/amd64` + `linux/arm64`）：
 
 ```bash
-docker pull ghcr.io/lottshin/dingcard:0.63.0
+docker pull ghcr.io/zhuxingcai/facet:0.63.0
 ```
 
-`.env.example` 中的 `DINGCARD_VERSION=0.63.0` 固定使用已发布镜像：
+`.env.example` 中的 `FACET_VERSION=0.63.0` 固定使用已发布镜像：
 
 ```bash
-git clone https://github.com/lottshin/DingCard.git
-cd DingCard
+git clone https://github.com/ZhuXingcai/Facet.git
+cd Facet
 
 cp .env.example .env
 JWT_SECRET="$(openssl rand -hex 32)"
@@ -178,8 +178,8 @@ curl -f http://127.0.0.1:8080/api/health
 需要 Git、Node.js 22+ 和 npm，无需启动后端：
 
 ```bash
-git clone https://github.com/lottshin/DingCard.git
-cd DingCard
+git clone https://github.com/ZhuXingcai/Facet.git
+cd Facet
 npm ci
 npm run dev
 ```
@@ -189,6 +189,6 @@ npm run dev
 ## 文档
 
 - **中文文档**：[MCP 自动化接口](docs/mcp.md) · [Docker 部署与维护](docs/deployment.md) · [开发指南](docs/development.md) · [贡献模板](docs/templates.md) · [自由画布数据模型](docs/freeform-editor.md) · [后端接入方案](docs/backend-plan.md) · [更新日志](CHANGELOG.md)
-- **English**: [MCP Guide](docs/mcp.en.md) · [Docker Deployment](docs/deployment.en.md) · [Agent Skill](skills/dingcard/SKILL.md) · [Product Page](https://dingcard.pages.dev/en/)
+- **English**: [MCP Guide](docs/mcp.en.md) · [Docker Deployment](docs/deployment.en.md) · [Agent Skill](skills/facet/SKILL.md) · [Product Page](https://facet.pages.dev/en/)
 
-基于 React、TypeScript、Vite、Fastify 与 SQLite 构建，以 [MIT](LICENSE) 许可开源。
+基于 React、TypeScript、Vite、Fastify 与 SQLite 构建，以 [MIT](LICENSE) 许可开源（详见 [第三方开源致谢](THIRD_PARTY_NOTICES.md)）。

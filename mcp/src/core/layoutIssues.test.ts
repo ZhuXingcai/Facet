@@ -380,7 +380,7 @@ describe('data element checks', () => {
     height: 280,
     rotation: 0,
     scale: 1,
-    payload: 'https://dingcard.app',
+    payload: 'https://facet.app',
     dark: '#18181b',
     light: '#ffffff',
     ...overrides,

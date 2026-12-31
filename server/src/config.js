@@ -21,7 +21,7 @@ export function positiveInteger(value, fallback) {
   return Number.isInteger(parsed) && parsed > 0 ? parsed : fallback
 }
 
-// Where SQLite db + uploaded images live. In prod: /var/dinka.
+// Where SQLite db + uploaded images live. In prod: /var/facet.
 // Always resolved to an absolute path — @fastify/static (and sane file writes)
 // require it, and we don't want to depend on the caller passing an absolute one.
 const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(process.cwd(), 'data'))
@@ -38,7 +38,7 @@ export const config = {
 
   // Optional co-located SPA. The image runtime makes it mandatory at startup.
   webRoot: WEB_ROOT && WEB_ROOT.trim() ? path.resolve(WEB_ROOT) : '',
-  imageRuntime: process.env.DINGCARD_IMAGE === '1',
+  imageRuntime: process.env.FACET_IMAGE === '1',
 
   // JWT signing secret. MUST be set in production. In dev we fall back to a
   // random per-boot secret (tokens don't survive a restart, which is fine locally).
@@ -80,7 +80,7 @@ export const config = {
 
   // The operator dashboard token. Unset = the /admin page and /api/admin/stats
   // are not registered at all, so a deployment that never opted in exposes nothing.
-  adminToken: (process.env.DINGCARD_ADMIN_TOKEN || '').trim(),
+  adminToken: (process.env.FACET_ADMIN_TOKEN || '').trim(),
 }
 
 if (!config.dev && !config.jwtSecret) {

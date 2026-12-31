@@ -1,5 +1,5 @@
 // Where content goes in each freeform template. Templates are drawn with
-// sample copy; filling one from an outline (dingcard-mcp) replaces every
+// sample copy; filling one from an outline (facet-mcp) replaces every
 // sample with the reader's own words or removes it, so no sample sentence
 // survives into a finished deck. Nodes are named in the template factories
 // (registry.ts); anything not listed here is decoration and stays as drawn.

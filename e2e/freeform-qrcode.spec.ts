@@ -77,7 +77,7 @@ test('encodes a new payload through the inspector field', async ({ page }) => {
 
   const field = page.getByLabel('二维码内容', { exact: true })
   await expect(field).toHaveValue(/https?:\/\//)
-  await field.fill('https://dingcard.app/docs?qrcode')
+  await field.fill('https://facet.app/docs?qrcode')
   await field.press('Enter')
 
   // A longer payload grows the code to the next version.
@@ -284,7 +284,7 @@ test('round-trips a saved v22 QR code and rejects it at v21', async ({ page }) =
       height: 240,
       rotation: 0,
       scale: 1,
-      payload: 'https://dingcard.app',
+      payload: 'https://facet.app',
       dark: '#1d4ed8',
       light: '#fef9c3',
       ecl: 'H',
@@ -304,7 +304,7 @@ test('round-trips a saved v22 QR code and rejects it at v21', async ({ page }) =
   await expect(code.locator('rect')).toHaveAttribute('fill', '#fef9c3')
   await expect(code.locator('path')).toHaveAttribute('fill', '#1d4ed8')
   await clickQrCode(page)
-  await expect(page.getByLabel('二维码内容', { exact: true })).toHaveValue('https://dingcard.app')
+  await expect(page.getByLabel('二维码内容', { exact: true })).toHaveValue('https://facet.app')
   await expect(page.getByTestId('qr-ecl-H')).toHaveClass(/on/)
 
   // The same node at v21 never loads: the draft is rejected whole.

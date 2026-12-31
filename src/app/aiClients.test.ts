@@ -11,7 +11,7 @@ describe('aiClients', () => {
 
   it('gives config clients an mcpServers block that starts the package with npx', () => {
     expect(JSON.parse(MCP_SERVERS_JSON)).toEqual({
-      mcpServers: { dingcard: { command: 'npx', args: ['-y', 'dingcard-mcp'] } },
+      mcpServers: { facet: { command: 'npx', args: ['-y', 'facet-mcp'] } },
     })
     for (const client of AI_CLIENTS.filter((item) => item.kind === 'config')) {
       expect(client.snippet).toBe(MCP_SERVERS_JSON)
@@ -19,8 +19,8 @@ describe('aiClients', () => {
   })
 
   it('gives terminal clients one command that passes -y to npx, not to the client', () => {
-    expect(AI_CLIENTS.find((client) => client.id === 'claude-code')?.snippet).toBe('claude mcp add dingcard -- npx -y dingcard-mcp')
-    expect(AI_CLIENTS.find((client) => client.id === 'codex')?.snippet).toBe('codex mcp add dingcard -- npx -y dingcard-mcp')
+    expect(AI_CLIENTS.find((client) => client.id === 'claude-code')?.snippet).toBe('claude mcp add facet -- npx -y facet-mcp')
+    expect(AI_CLIENTS.find((client) => client.id === 'codex')?.snippet).toBe('codex mcp add facet -- npx -y facet-mcp')
   })
 
   it('knows its own client ids and migrates legacy cursor to grok-build', () => {

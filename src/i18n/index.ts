@@ -16,7 +16,7 @@ export const LANGUAGES: readonly { id: Lang; label: string }[] = [
   { id: 'en', label: 'English' },
 ]
 
-const STORAGE_KEY = 'dingcard.lang.v1'
+const STORAGE_KEY = 'facet.lang.v1'
 const dictionaries: Record<Exclude<Lang, 'zh'>, Readonly<Record<string, Translation>>> = { en }
 const listeners = new Set<() => void>()
 

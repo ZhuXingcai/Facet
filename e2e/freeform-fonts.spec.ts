@@ -13,10 +13,10 @@ test.beforeEach(async ({ context, page }) => {
   await startWithSettingsPanelOpen(page)
 })
 
-const FONT_FILE = { name: 'DingCardTest.ttf', mimeType: 'font/ttf', buffer: makeTestFont() }
+const FONT_FILE = { name: 'FacetTest.ttf', mimeType: 'font/ttf', buffer: makeTestFont() }
 
 /** Whether the page has the test font registered (document.fonts.check is true for unknown families too). */
-const fontRegistered = (page: Page) => page.evaluate(() => [...document.fonts].some((face) => face.family.replace(/["']/g, '') === '叮卡测试体' && face.status === 'loaded'))
+const fontRegistered = (page: Page) => page.evaluate(() => [...document.fonts].some((face) => face.family.replace(/["']/g, '') === '琢面测试体' && face.status === 'loaded'))
 
 async function addHeading(page: Page) {
   await openToolPanel(page, 'text')
@@ -35,8 +35,8 @@ test('a font imported from the font menu sets the text, joins every font menu, s
   await page.getByTestId('freeform-font-select').click()
   await page.getByRole('option', { name: '导入字体…' }).click()
   await (await chooser).setFiles(FONT_FILE)
-  await expect(page.getByTestId('freeform-textbox')).toHaveCSS('font-family', /叮卡测试体/)
-  await expect(page.getByTestId('freeform-font-select')).toHaveText('叮卡测试体')
+  await expect(page.getByTestId('freeform-textbox')).toHaveCSS('font-family', /琢面测试体/)
+  await expect(page.getByTestId('freeform-font-select')).toHaveText('琢面测试体')
   await expect.poll(() => fontRegistered(page)).toBe(true)
 
   // The 风格 panel keeps to whole-deck looks: no import there.
@@ -44,7 +44,7 @@ test('a font imported from the font menu sets the text, joins every font menu, s
   await expect(page.getByTestId('freeform-styles-drawer').getByText('导入字体')).toHaveCount(0)
 
   await page.reload()
-  await expect(page.getByTestId('freeform-textbox')).toHaveCSS('font-family', /叮卡测试体/)
+  await expect(page.getByTestId('freeform-textbox')).toHaveCSS('font-family', /琢面测试体/)
   await expect.poll(() => fontRegistered(page)).toBe(true)
 
   // 素材库 · 字体 lists it in its own face and removes it.
@@ -52,9 +52,9 @@ test('a font imported from the font menu sets the text, joins every font menu, s
   await page.getByTestId('asset-kind-fonts').click()
   const card = page.getByTestId('font-card')
   await expect(card).toHaveCount(1)
-  await expect(card).toContainText('叮卡测试体')
+  await expect(card).toContainText('琢面测试体')
   await expect(card).toContainText('TTF')
-  await card.getByRole('button', { name: '删除字体 叮卡测试体' }).click()
+  await card.getByRole('button', { name: '删除字体 琢面测试体' }).click()
   await page.getByRole('alertdialog').getByRole('button', { name: '删除', exact: true }).click()
   await expect(card).toHaveCount(0)
   await expect.poll(() => fontRegistered(page)).toBe(false)
@@ -85,8 +85,8 @@ test('importing from a text font menu sets the selected text in the font; a file
   await page.getByTestId('ctx-font-select').click()
   await page.getByRole('option', { name: '导入字体…' }).click()
   await (await chooser).setFiles(FONT_FILE)
-  await expect(page.getByTestId('freeform-textbox')).toHaveCSS('font-family', /叮卡测试体/)
-  await expect(page.getByTestId('ctx-font-select')).toHaveText('叮卡测试体')
+  await expect(page.getByTestId('freeform-textbox')).toHaveCSS('font-family', /琢面测试体/)
+  await expect(page.getByTestId('ctx-font-select')).toHaveText('琢面测试体')
 
   await page.getByTestId('freeform-font-input').setInputFiles({ name: 'logo.ttf', mimeType: 'font/ttf', buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"/>') })
   await expect(page.getByText('不是可用的字体文件，请选 TTF、OTF、WOFF 或 WOFF2')).toBeVisible()

@@ -41,7 +41,7 @@ test('inserts a table that renders its header and cells and saves', async ({ pag
 
   // The stored draft carries documentVersion 34 (v34 adds the table).
   const stored = await page.evaluate(() => {
-    const key = Object.keys(localStorage).find((value) => value.startsWith('slicer.drafts.'))
+    const key = Object.keys(localStorage).find((value) => value.startsWith('facet.drafts.'))
     const drafts = key ? JSON.parse(localStorage.getItem(key) ?? '[]') : []
     const draft = drafts.find((entry: { mode?: string }) => entry.mode === 'freeform-slide')
     return draft ?? null

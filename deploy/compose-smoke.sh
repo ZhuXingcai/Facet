@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# End-to-end smoke for the single DingCard app container, including migration
+# End-to-end smoke for the single Facet app container, including migration
 # from the legacy server/web topology. Every run uses isolated resources.
 set -u
 
-PROJECT="${COMPOSE_SMOKE_PROJECT:-dingcard-smoke-$$}"
+PROJECT="${COMPOSE_SMOKE_PROJECT:-facet-smoke-$$}"
 SMOKE_VERSION="smoke-${PROJECT}"
-SMOKE_IMAGE="ghcr.io/lottshin/dingcard:$SMOKE_VERSION"
+SMOKE_IMAGE="ghcr.io/zhuxingcai/facet:$SMOKE_VERSION"
 free_port() {
   node -e "const net=require('net');const s=net.createServer();s.listen(0,'127.0.0.1',()=>{console.log(s.address().port);s.close()})"
 }
@@ -53,7 +53,7 @@ EOF
 cleanup() {
   status=$?
   echo "=== 清理 ==="
-  if DINGCARD_VERSION="$SMOKE_VERSION" WEB_PORT="$WEB_PORT" docker compose -p "$PROJECT" --env-file "$ENV_FILE" down -v --remove-orphans >/dev/null 2>&1; then
+  if FACET_VERSION="$SMOKE_VERSION" WEB_PORT="$WEB_PORT" docker compose -p "$PROJECT" --env-file "$ENV_FILE" down -v --remove-orphans >/dev/null 2>&1; then
     echo "已清理 Compose 资源"
   else
     echo "  x Compose 资源清理失败" >&2
@@ -82,7 +82,7 @@ pass() { echo "  PASS $1"; }
 fail() { echo "  FAIL $1 <-- $2"; FAIL=1; }
 
 echo "=== build app image ==="
-if build_output=$(DINGCARD_VERSION="$SMOKE_VERSION" WEB_PORT="$WEB_PORT" docker compose -p "$PROJECT" --env-file "$ENV_FILE" build app 2>&1); then
+if build_output=$(FACET_VERSION="$SMOKE_VERSION" WEB_PORT="$WEB_PORT" docker compose -p "$PROJECT" --env-file "$ENV_FILE" build app 2>&1); then
   printf '%s\n' "$build_output" | tail -4
 else
   printf '%s\n' "$build_output" | tail -4
@@ -147,7 +147,7 @@ else
 fi
 
 echo "=== start single app with migrated volumes ==="
-if up_output=$(DINGCARD_VERSION="$SMOKE_VERSION" WEB_PORT="$WEB_PORT" docker compose -p "$PROJECT" --env-file "$ENV_FILE" up -d --no-build 2>&1); then
+if up_output=$(FACET_VERSION="$SMOKE_VERSION" WEB_PORT="$WEB_PORT" docker compose -p "$PROJECT" --env-file "$ENV_FILE" up -d --no-build 2>&1); then
   printf '%s\n' "$up_output" | tail -4
 else
   printf '%s\n' "$up_output" | tail -4
@@ -155,7 +155,7 @@ else
   exit "$FAIL"
 fi
 
-APP_ID=$(DINGCARD_VERSION="$SMOKE_VERSION" WEB_PORT="$WEB_PORT" docker compose -p "$PROJECT" --env-file "$ENV_FILE" ps -q app)
+APP_ID=$(FACET_VERSION="$SMOKE_VERSION" WEB_PORT="$WEB_PORT" docker compose -p "$PROJECT" --env-file "$ENV_FILE" ps -q app)
 if [ -z "$APP_ID" ]; then
   fail "container lookup" "app container was not created"
   exit "$FAIL"

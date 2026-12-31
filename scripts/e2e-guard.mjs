@@ -7,7 +7,7 @@
 // Usage: npm run test:e2e -- <playwright args…>
 //   npm run test:e2e -- freeform-shape-tools.spec.ts -g "dashes a rect"
 //
-// Full-suite runs are refused locally unless DINGCARD_FULL_E2E=1 is set —
+// Full-suite runs are refused locally unless FACET_FULL_E2E=1 is set —
 // an explicit, logged decision, not something that can happen by accident.
 
 import { spawnSync } from 'node:child_process'
@@ -27,7 +27,7 @@ const WORKER_LIMIT = 2
 const args = process.argv.slice(2)
 const hasFilter = args.some((arg) => arg === '-g' || arg.startsWith('--grep='))
 const fullRun = !hasFilter
-const forced = process.env.DINGCARD_FULL_E2E === '1'
+const forced = process.env.FACET_FULL_E2E === '1'
 
 function snapshotCpuTotals() {
   let idle = 0
@@ -76,11 +76,11 @@ function audit(metricText, verdict, note) {
 const loadState = await checkMachineLoad()
 
 if (fullRun && !forced) {
-  audit(loadState.metricText, 'REFUSED', 'full suite without DINGCARD_FULL_E2E=1 — full e2e belongs to CI')
+  audit(loadState.metricText, 'REFUSED', 'full suite without FACET_FULL_E2E=1 — full e2e belongs to CI')
   console.error(
     '已拒绝：本地不跑全量 e2e（全量归 CI 的 browser job）。\n'
     + '只跑和改动相关的单条用例：npm run test:e2e -- <spec 文件> -g "用例名"\n'
-    + '确需本地全量（不该有）：DINGCARD_FULL_E2E=1 npm run test:e2e -- …（会记入审计日志）',
+    + '确需本地全量（不该有）：FACET_FULL_E2E=1 npm run test:e2e -- …（会记入审计日志）',
   )
   process.exit(1)
 }
@@ -96,7 +96,7 @@ if (loadState.overloaded) {
 const forwarded = args.some((arg) => arg.startsWith('--workers'))
   ? args
   : [...args, `--workers=${WORKER_LIMIT}`]
-audit(loadState.metricText, forced ? 'ALLOWED-FULL' : 'ALLOWED', forced ? 'explicit DINGCARD_FULL_E2E=1' : 'targeted run')
+audit(loadState.metricText, forced ? 'ALLOWED-FULL' : 'ALLOWED', forced ? 'explicit FACET_FULL_E2E=1' : 'targeted run')
 
 const isWin = process.platform === 'win32'
 const run = isWin

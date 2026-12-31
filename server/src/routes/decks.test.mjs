@@ -8,7 +8,7 @@ import deckRoutes from './decks.js'
 
 const CONFIG = {
   uploadsPublicPath: '/uploads',
-  uploadsDir: '/tmp/dingcard-deck-test-uploads',
+  uploadsDir: '/tmp/facet-deck-test-uploads',
   userQuotaBytes: 0,
   imageLeaseMs: 60_000,
 }
@@ -148,7 +148,7 @@ test('POST defaults the title and expiry and truncates a long title', async (t) 
     payload: { document: documentWithPages(1), title: '   ' },
   })
   assert.equal(blank.statusCode, 200)
-  assert.equal(blank.json().share.title, '叮卡分享')
+  assert.equal(blank.json().share.title, '琢面分享')
 })
 
 test('POST renders a Markdown card envelope down the Markdown pipeline', async (t) => {
@@ -173,7 +173,7 @@ test('POST renders a Markdown card envelope down the Markdown pipeline', async (
     themeId: 'light',
     fontFamily: 'sans-serif',
     radius: 18,
-    profile: { nickname: '叮卡', handle: '@dingcard', location: '', avatarColor: '#333', avatarImage: null, verified: false, headerFirstPageOnly: false },
+    profile: { nickname: '琢面', handle: '@facet', location: '', avatarColor: '#333', avatarImage: null, verified: false, headerFirstPageOnly: false },
   }
   const response = await app.inject({
     method: 'POST',

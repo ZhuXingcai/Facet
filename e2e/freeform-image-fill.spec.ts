@@ -30,7 +30,7 @@ test('delayed shape image fill cannot write into another draft with the same sce
   await openNestedV3Draft(page, `shape-fill-draft-race-${Date.now()}`)
 
   await page.evaluate(() => {
-    const key = Object.keys(localStorage).find((value) => value.startsWith('slicer.drafts.'))
+    const key = Object.keys(localStorage).find((value) => value.startsWith('facet.drafts.'))
     if (!key) throw new Error('draft storage key missing')
     const drafts = JSON.parse(localStorage.getItem(key) ?? '[]')
     const source = structuredClone(drafts[0])
@@ -59,7 +59,7 @@ test('delayed shape image fill cannot write into another draft with the same sce
   await expect(page.getByTestId('editor-title')).toHaveText('Shape fill race target')
   await releaseShapeFillFileReaderGate(page)
   await expect.poll(() => page.evaluate(() => {
-    const images = JSON.parse(sessionStorage.getItem('slicer.images.v1') ?? '{}')
+    const images = JSON.parse(sessionStorage.getItem('facet.images.v1') ?? '{}')
     return Object.keys(images).length
   })).toBeGreaterThan(0)
 
@@ -112,9 +112,9 @@ test('delayed shape image fill cannot write across account identity changes', as
   await expect(page.getByTestId('freeform-toolbar')).toBeVisible()
   await expect(page.getByTestId('editor-save-state')).toHaveText('已保存')
   const bFillBefore = await page.evaluate(() => {
-    const userId = localStorage.getItem('slicer.session.v1')
+    const userId = localStorage.getItem('facet.session.v1')
     if (!userId) throw new Error('session user missing after registration')
-    const drafts = JSON.parse(localStorage.getItem(`slicer.drafts.${userId}`) ?? '[]') as Array<{
+    const drafts = JSON.parse(localStorage.getItem(`facet.drafts.${userId}`) ?? '[]') as Array<{
       document?: { slides?: Array<{ nodes?: Array<{ id: string; fill?: unknown }> }> }
     }>
     const node = drafts.at(-1)?.document?.slides?.[0]?.nodes?.find((candidate) => (
@@ -126,7 +126,7 @@ test('delayed shape image fill cannot write across account identity changes', as
 
   await releaseShapeFillFileReaderGate(page)
   await expect.poll(() => page.evaluate(() => {
-    const images = JSON.parse(sessionStorage.getItem('slicer.images.v1') ?? '{}')
+    const images = JSON.parse(sessionStorage.getItem('facet.images.v1') ?? '{}')
     return Object.keys(images).length
   })).toBeGreaterThan(0)
 
@@ -143,9 +143,9 @@ test('delayed shape image fill cannot write across account identity changes', as
   // in-memory state; the persisted B draft must still contain the original fill.
   await expect(page.getByTestId('editor-save-state')).toHaveText('已保存')
   const bFillAfter = await page.evaluate(() => {
-    const userId = localStorage.getItem('slicer.session.v1')
+    const userId = localStorage.getItem('facet.session.v1')
     if (!userId) throw new Error('session user missing after release')
-    const drafts = JSON.parse(localStorage.getItem(`slicer.drafts.${userId}`) ?? '[]') as Array<{
+    const drafts = JSON.parse(localStorage.getItem(`facet.drafts.${userId}`) ?? '[]') as Array<{
       document?: { slides?: Array<{ nodes?: Array<{ id: string; fill?: unknown }> }> }
     }>
     const node = drafts.at(-1)?.document?.slides?.[0]?.nodes?.find((candidate) => (
@@ -348,7 +348,7 @@ test('delayed shape image fill follows the original nested path after same-docum
 
   await releaseShapeFillFileReaderGate(page)
   await expect.poll(() => page.evaluate(() => {
-    const images = JSON.parse(sessionStorage.getItem('slicer.images.v1') ?? '{}')
+    const images = JSON.parse(sessionStorage.getItem('facet.images.v1') ?? '{}')
     return Object.keys(images).length
   })).toBeGreaterThan(0)
 

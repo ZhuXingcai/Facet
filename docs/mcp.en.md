@@ -2,7 +2,7 @@
 
 **English** · [简体中文](mcp.md)
 
-DingCard ships an MCP (Model Context Protocol) server — `dingcard-mcp` — so AI clients (Claude Code, Codex, Grok Build (formerly Cursor), Claude Desktop, Trae, Cherry Studio, Qoder, CodeBuddy, or any stdio MCP host) can generate decks, posters, OG cards, and Markdown card sets without touching the browser UI, verify them in real headless Chrome, export finished files, and hand the exact editable layers to a human in the browser editor.
+Facet ships an MCP (Model Context Protocol) server — `facet-mcp` — so AI clients (Claude Code, Codex, Grok Build (formerly Cursor), Claude Desktop, Trae, Cherry Studio, Qoder, CodeBuddy, or any stdio MCP host) can generate decks, posters, OG cards, and Markdown card sets without touching the browser UI, verify them in real headless Chrome, export finished files, and hand the exact editable layers to a human in the browser editor.
 
 ```text
 list_templates → create_document_from_content / create_poster_from_content / create_document_from_html
@@ -18,16 +18,16 @@ The server keeps active documents in memory and passes lightweight `documentId` 
 
 ## Quick Setup
 
-`dingcard-mcp` is published on npm with the built frontend bundled inside (`dist/app`) and listed in the official MCP Registry as `io.github.lottshin/dingcard`.
+`facet-mcp` is published on npm with the built frontend bundled inside (`dist/app`) and listed in the official MCP Registry as `io.github.zhuxingcai/facet`.
 
-**Requirements**: **Node.js 22+** and a local **Google Chrome** installation (or set `DINGCARD_CHROME_PATH` to Chromium).
+**Requirements**: **Node.js 22+** and a local **Google Chrome** installation (or set `FACET_CHROME_PATH` to Chromium).
 
 ### Claude Code / Codex (one command)
 
 ```bash
-claude mcp add dingcard -- npx -y dingcard-mcp
+claude mcp add facet -- npx -y facet-mcp
 # or for Codex:
-codex mcp add dingcard -- npx -y dingcard-mcp
+codex mcp add facet -- npx -y facet-mcp
 ```
 
 ### Grok Build (formerly Cursor) / Claude Desktop / Trae / Cherry Studio / Qoder / CodeBuddy
@@ -37,7 +37,7 @@ Paste this standard stdio block into any MCP client:
 ```json
 {
   "mcpServers": {
-    "dingcard": { "command": "npx", "args": ["-y", "dingcard-mcp"] }
+    "facet": { "command": "npx", "args": ["-y", "facet-mcp"] }
   }
 }
 ```
@@ -50,27 +50,27 @@ Paste this standard stdio block into any MCP client:
 | **Cherry Studio** | **Settings → MCP Servers → Edit JSON** (works with DeepSeek, Qwen, Doubao, Claude, GPT, etc.) |
 | **Qoder / CodeBuddy** | **Settings → MCP → Manual JSON**, `~/.qoder/settings.json`, or project `.mcp.json` |
 
-Tip: in Mainland China networks where `fonts.googleapis.com` is slow or unreachable, add `"env": { "DINGCARD_FONTS_URL": "https://fonts.googleapis.cn" }` inside the `"dingcard"` entry.
+Tip: in Mainland China networks where `fonts.googleapis.com` is slow or unreachable, add `"env": { "FACET_FONTS_URL": "https://fonts.googleapis.cn" }` inside the `"facet"` entry.
 
-### Lightweight CLI (`dingcard`)
+### Lightweight CLI (`facet`)
 
-The same npm package includes a `dingcard` CLI for shell scripts, CI pipelines, and terminal agents:
+The same npm package includes a `facet` CLI for shell scripts, CI pipelines, and terminal agents:
 
 ```bash
-npx -y --package=dingcard-mcp dingcard templates --kind poster
-npx -y --package=dingcard-mcp dingcard poster --template og-card-freeform \
+npx -y --package=facet-mcp facet templates --kind poster
+npx -y --package=facet-mcp facet poster --template og-card-freeform \
   --title "Ship Faster" --subtitle "Editable cards for AI agents" --out ./out
-npx -y --package=dingcard-mcp dingcard outline ./notes.md \
+npx -y --package=facet-mcp facet outline ./notes.md \
   --template founder-pitch-freeform --out ./out --format pdf
-npx -y --package=dingcard-mcp dingcard html ./card.html --out ./out
-npx -y --package=dingcard-mcp dingcard check ./deck.json --fix
-npx -y --package=dingcard-mcp dingcard render ./deck.json --out ./out --format png --scale 2
+npx -y --package=facet-mcp facet html ./card.html --out ./out
+npx -y --package=facet-mcp facet check ./deck.json --fix
+npx -y --package=facet-mcp facet render ./deck.json --out ./out --format png --scale 2
 ```
 
 ### Built-in Prompts & Agent Skill
 
 - **4 MCP Prompts** (available directly in MCP clients that support prompts): `make_card_deck`, `make_poster`, `markdown_to_cards`, `html_to_editable_design`.
-- **Agent Skill**: this repository ships a standard skill file at [skills/dingcard/SKILL.md](../skills/dingcard/SKILL.md).
+- **Agent Skill**: this repository ships a standard skill file at [skills/facet/SKILL.md](../skills/facet/SKILL.md).
 
 ---
 
@@ -100,20 +100,20 @@ Tool descriptions stay intentionally compact to keep context usage low; full sch
 | | `render_document` | Export freeform pages as per-page PNG/JPG, a multi-page PDF, one tall stitched image (`long: true`), or a 3×3 WeChat Moments grid (`grid: true`), plus JPEG previews for visual inspection. |
 | | `render_markdown` | Paginate and export a Markdown card envelope (`rednote`, `weibo`, `twitter` sizes; 9 built-in looks; `pixelRatio: 3`). |
 | **Handoff & cloud** | `open_in_editor` | Serve the document on loopback and open it in the browser editor as a new editable project. |
-| | `share_document` | Render, upload to a deployed DingCard server, and return a public link + scannable QR code (`action`: share / `list` / `revoke`). |
-| | `server_projects` | List, open, or save projects stored on a deployed DingCard server (`action`: `list` / `open` / `save`). |
+| | `share_document` | Render, upload to a deployed Facet server, and return a public link + scannable QR code (`action`: share / `list` / `revoke`). |
+| | `server_projects` | List, open, or save projects stored on a deployed Facet server (`action`: `list` / `open` / `save`). |
 
 ---
 
 ## MCP Resources (7 Read-Only URIs)
 
-- `dingcard://schema/freeform` — complete v44 document schema and validation rules
-- `dingcard://schema/actions` — `FreeformAction` union reference for `apply_actions`
-- `dingcard://templates` — full catalog of all 106 templates
-- `dingcard://examples/freeform` — complete v44 freeform document example
-- `dingcard://examples/markdown` — complete Markdown card envelope example
-- `dingcard://icons` — all 97 built-in line icons with 24×24 SVG paths
-- `dingcard://decorations` — all 48 built-in hand-drawn decorations and badges
+- `facet://schema/freeform` — complete v44 document schema and validation rules
+- `facet://schema/actions` — `FreeformAction` union reference for `apply_actions`
+- `facet://templates` — full catalog of all 106 templates
+- `facet://examples/freeform` — complete v44 freeform document example
+- `facet://examples/markdown` — complete Markdown card envelope example
+- `facet://icons` — all 97 built-in line icons with 24×24 SVG paths
+- `facet://decorations` — all 48 built-in hand-drawn decorations and badges
 
 ---
 
@@ -140,15 +140,15 @@ Pass `fix: true` to automatically apply `fitFontSize` for `text-overflow` and sn
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `DINGCARD_CHROME_PATH` | *(auto)* | Path to Chrome/Chromium (e.g. `/usr/bin/chromium` on Linux). Falls back to system Google Chrome. |
-| `DINGCARD_BROWSER_IDLE_MS` | `60000` | Warm browser reuse idle timeout (ms). Repeated `check_document` / `render_document` / `create_document_from_html` calls reuse one Chromium process with an isolated `BrowserContext` per call. Set `0` to close after every call. |
-| `DINGCARD_FONTS_URL` | *(Google Fonts)* | Alternate CSS host replacing `https://fonts.googleapis.com` (e.g. `https://fonts.googleapis.cn` when Google Fonts is unreachable). |
-| `DINGCARD_FONT_CACHE_DIR` | `~/.cache/dingcard/fonts` | Persistent local web-font cache (`$XDG_CACHE_HOME/dingcard/fonts` when XDG is set). Cached fonts work offline. |
-| `DINGCARD_APP_URL` | *(bundled editor)* | Target DingCard editor URL for `open_in_editor` (defaults to the local bundled editor on loopback). |
-| `DINGCARD_APP_PORT` | `5390` | Loopback port for the bundled editor served by `open_in_editor`. |
-| `DINGCARD_DIST_DIR` | `<repo>/dist` or bundled `dist/app` | Custom frontend build directory for headless rendering. |
-| `DINGCARD_SERVER_URL` | *(unset)* | Self-hosted DingCard server URL for `share_document` and `server_projects`. |
-| `DINGCARD_SERVER_TOKEN` | *(unset)* | Scoped API token (`images`, `shares`, `drafts`) for `DINGCARD_SERVER_URL` (alternative: `DINGCARD_SERVER_USERNAME` + `DINGCARD_SERVER_PASSWORD`). |
+| `FACET_CHROME_PATH` | *(auto)* | Path to Chrome/Chromium (e.g. `/usr/bin/chromium` on Linux). Falls back to system Google Chrome. |
+| `FACET_BROWSER_IDLE_MS` | `60000` | Warm browser reuse idle timeout (ms). Repeated `check_document` / `render_document` / `create_document_from_html` calls reuse one Chromium process with an isolated `BrowserContext` per call. Set `0` to close after every call. |
+| `FACET_FONTS_URL` | *(Google Fonts)* | Alternate CSS host replacing `https://fonts.googleapis.com` (e.g. `https://fonts.googleapis.cn` when Google Fonts is unreachable). |
+| `FACET_FONT_CACHE_DIR` | `~/.cache/facet/fonts` | Persistent local web-font cache (`$XDG_CACHE_HOME/facet/fonts` when XDG is set). Cached fonts work offline. |
+| `FACET_APP_URL` | *(bundled editor)* | Target Facet editor URL for `open_in_editor` (defaults to the local bundled editor on loopback). |
+| `FACET_APP_PORT` | `5390` | Loopback port for the bundled editor served by `open_in_editor`. |
+| `FACET_DIST_DIR` | `<repo>/dist` or bundled `dist/app` | Custom frontend build directory for headless rendering. |
+| `FACET_SERVER_URL` | *(unset)* | Self-hosted Facet server URL for `share_document` and `server_projects`. |
+| `FACET_SERVER_TOKEN` | *(unset)* | Scoped API token (`images`, `shares`, `drafts`) for `FACET_SERVER_URL` (alternative: `FACET_SERVER_USERNAME` + `FACET_SERVER_PASSWORD`). |
 
 ---
 
@@ -166,4 +166,4 @@ npm --prefix mcp test  # fast unit suite
 - Local static and `open_in_editor` servers bind exclusively to `127.0.0.1` with path-traversal guards and random per-document IDs.
 - `create_document_from_html` renders HTML inside a script-disabled sandboxed frame (scripts and event handlers are stripped; only explicitly referenced local images/stylesheets are read).
 - `stdout` is strictly reserved for JSON-RPC messages; all logs and diagnostics go to `stderr`.
-- Without `DINGCARD_SERVER_URL`, the server never talks to any DingCard backend (only optional web-font fetches cached locally, with a 10s fallback to system fonts).
+- Without `FACET_SERVER_URL`, the server never talks to any Facet backend (only optional web-font fetches cached locally, with a 10s fallback to system fonts).

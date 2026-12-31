@@ -34,12 +34,12 @@ RUN npm ci && npm run build
 FROM node:22-slim AS final
 
 ENV NODE_ENV=production \
-    DINGCARD_IMAGE=1 \
+    FACET_IMAGE=1 \
     HOST=0.0.0.0 \
     PORT=3000 \
     DATA_DIR=/data \
     WEB_ROOT=/app/dist \
-    DINGCARD_DIST_DIR=/app/dist \
+    FACET_DIST_DIR=/app/dist \
     PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright
 
 WORKDIR /app

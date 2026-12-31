@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url'
 import Database from 'better-sqlite3'
 
 const serverDir = path.dirname(fileURLToPath(import.meta.url))
-const dataDir = mkdtempSync(path.join(tmpdir(), 'dinka-smoke-'))
+const dataDir = mkdtempSync(path.join(tmpdir(), 'facet-smoke-'))
 const PORT = 3999
 const base = `http://127.0.0.1:${PORT}`
 

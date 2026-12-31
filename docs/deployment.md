@@ -2,7 +2,7 @@
 
 [English](deployment.en.md) · **简体中文**
 
-这份文档用于部署叮卡的完整前后端。只需要前端时，使用 README「在线使用」一节的 Vercel 按钮即可，不必准备服务器。
+这份文档用于部署琢面的完整前后端。只需要前端时，使用 README「在线使用」一节的 Vercel 按钮即可，不必准备服务器。
 
 Docker Compose 会启动一个 `app` 容器。容器内的 Fastify 直接提供前端页面、`/uploads` 图片和 `/api` 接口。`db` 卷保存 SQLite 数据库，`uploads` 卷保存上传图片。
 
@@ -22,8 +22,8 @@ Windows 和 macOS 可以通过 Docker Desktop 试跑，但下面的公网部署�
 克隆仓库并创建配置：
 
 ```bash
-git clone https://github.com/lottshin/DingCard.git
-cd DingCard
+git clone https://github.com/ZhuXingcai/Facet.git
+cd Facet
 
 cp .env.example .env
 JWT_SECRET="$(openssl rand -hex 32)"
@@ -32,7 +32,7 @@ unset JWT_SECRET
 chmod 600 .env
 ```
 
-模板已经固定 `DINGCARD_VERSION=0.63.0`。先检查配置，再拉取预构建镜像并启动 `app`：
+模板已经固定 `FACET_VERSION=0.63.0`。先检查配置，再拉取预构建镜像并启动 `app`：
 
 ```bash
 docker compose config --quiet
@@ -50,7 +50,7 @@ curl -f http://127.0.0.1:8080/api/health
 {"ok":true}
 ```
 
-首次检查时可以通过 `http://服务器地址:8080` 打开叮卡。此时还是明文 HTTP，不要在公网注册正式账号或录入重要内容。
+首次检查时可以通过 `http://服务器地址:8080` 打开琢面。此时还是明文 HTTP，不要在公网注册正式账号或录入重要内容。
 
 如果启动失败，先查看 `app` 日志：
 
@@ -86,7 +86,7 @@ docker compose up -d --force-recreate app
 Caddy 会自动申请和续期证书。按[官方说明](https://caddyserver.com/docs/install)安装 Caddy 后，在 `/etc/caddy/Caddyfile` 中加入：
 
 ```caddyfile
-dingcard.example.com {
+facet.example.com {
     reverse_proxy 127.0.0.1:8080
 }
 ```
@@ -122,7 +122,7 @@ sudo systemctl reload nginx
 最后从外网访问域名，并再次检查：
 
 ```bash
-curl -f https://dingcard.example.com/api/health
+curl -f https://facet.example.com/api/health
 ```
 
 ## 常用环境变量
@@ -131,13 +131,13 @@ curl -f https://dingcard.example.com/api/health
 
 | 变量 | 用途 |
 |---|---|
-| `DINGCARD_VERSION` | GHCR 镜像版本，当前固定为 `0.63.0`。生产环境不要默认使用 `latest`。 |
+| `FACET_VERSION` | GHCR 镜像版本，当前固定为 `0.63.0`。生产环境不要默认使用 `latest`。 |
 | `JWT_SECRET` | JWT 签名密钥。必须随机生成，不要提交到 Git。 |
 | `WEB_PORT` | Compose 对外端口。接入 HTTPS 后使用 `127.0.0.1:8080`。 |
 | `JWT_EXPIRY` | 登录有效期，默认 `7d`。 |
 | `USER_QUOTA_BYTES` | 每个用户可使用的图片空间。 |
 | `MAX_UPLOAD_BYTES` | Fastify 接收的单张图片上限；修改后需要重建 `app`。 |
-| `DINGCARD_ADMIN_TOKEN` | 可选的管理员看板令牌。设置后打开 `/admin` 输入令牌即可查看实例总览（用户、作品、图片占用、分享链接、API 令牌的数量）；不设置则看板完全不注册。 |
+| `FACET_ADMIN_TOKEN` | 可选的管理员看板令牌。设置后打开 `/admin` 输入令牌即可查看实例总览（用户、作品、图片占用、分享链接、API 令牌的数量）；不设置则看板完全不注册。 |
 
 镜像自带无头 Chromium 与 CJK 字体：`POST /api/decks` 可以在服务端把一份自由画布文档 JSON 一步渲染成分享链接（接口契约见 `docs/backend-plan.md`），宿主机不需要装浏览器。渲染在容器内逐个排队，一台小机器同时只渲一份；内存余量建议 1 GB 以上。
 
@@ -231,7 +231,7 @@ curl -f http://127.0.0.1:8080/api/health
 ```bash
 docker compose down --remove-orphans
 git pull --ff-only
-sed -i 's/^DINGCARD_VERSION=.*/DINGCARD_VERSION=0.63.0/' .env
+sed -i 's/^FACET_VERSION=.*/FACET_VERSION=0.63.0/' .env
 docker compose config --quiet
 docker compose pull
 docker compose up -d --no-build
@@ -303,4 +303,4 @@ docker compose down -v
 
 本节只供仓库维护者使用，普通部署用户不需要执行。
 
-首次推送版本标签后，GitHub Packages 中的新包可能默认是 private。维护者需要把 `ghcr.io/lottshin/dingcard` 设为 public，然后重新运行发布工作流。只有匿名 manifest 检查以及 amd64、arm64 两个镜像 smoke job 都通过，才创建 GitHub Release。
+首次推送版本标签后，GitHub Packages 中的新包可能默认是 private。维护者需要把 `ghcr.io/zhuxingcai/facet` 设为 public，然后重新运行发布工作流。只有匿名 manifest 检查以及 amd64、arm64 两个镜像 smoke job 都通过，才创建 GitHub Release。

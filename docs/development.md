@@ -7,8 +7,8 @@
 需要 Git、Node.js 22+ 和 npm：
 
 ```bash
-git clone https://github.com/lottshin/DingCard.git
-cd DingCard
+git clone https://github.com/ZhuXingcai/Facet.git
+cd Facet
 npm ci
 npm run dev
 ```
@@ -26,7 +26,7 @@ npm run preview
 
 ### 本地模式
 
-本地模式是默认配置。账号和草稿保存在 `localStorage`，草稿里的大图存在 IndexedDB（`dingcard.pictures`），草稿只记引用；编辑中刚插入的图片也暂存在 `sessionStorage`。
+本地模式是默认配置。账号和草稿保存在 `localStorage`，草稿里的大图存在 IndexedDB（`facet.pictures`），草稿只记引用；编辑中刚插入的图片也暂存在 `sessionStorage`。
 
 - 不需要服务器，克隆后即可运行。
 - 数据只存在当前浏览器，清理浏览器数据会删除本地内容。
@@ -113,14 +113,14 @@ npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 | `node server/smoke-test.mjs` | 启动临时真实后端并验证 HTTP 契约。 |
 | `npm run test:mcp` | 运行 MCP 包单元测试（模板、文档校验、动作归约、静态服务器、协议层）。 |
 | `npm run test:mcp:render` | 运行 MCP 真实浏览器渲染管线测试（模板文档 → PNG）。 |
-| `npm run mcp` | 以 stdio 启动 dingcard-mcp 服务器，供 MCP 客户端接入。 |
+| `npm run mcp` | 以 stdio 启动 facet-mcp 服务器，供 MCP 客户端接入。 |
 | `npm run test:e2e` | 经 `scripts/e2e-guard.mjs` 闸门运行 LocalStore E2E 与编辑器验收（本地须带 `-g`）。 |
 | `npm run test:e2e:headed` | 在可见浏览器中运行 E2E。 |
 | `npm run test:acceptance` | 仅运行编辑器关键验收旅程。 |
 | `npm run test:integration` | 运行真实 Fastify + RemoteStore 集成套件。 |
 | `node --test scripts/release-readiness.test.mjs` | 检查发布文档、CI 和验证记录契约。 |
 
-本地的 E2E 一次只跑指定的用例：`npm run test:e2e -- e2e/<spec 文件> -g "用例名"`。`scripts/e2e-guard.mjs` 会拒绝不带 `-g` 的完整套件，机器负载高时也会先拒绝；完整套件在 CI 上跑（那里设置了 `DINGCARD_FULL_E2E=1`）。
+本地的 E2E 一次只跑指定的用例：`npm run test:e2e -- e2e/<spec 文件> -g "用例名"`。`scripts/e2e-guard.mjs` 会拒绝不带 `-g` 的完整套件，机器负载高时也会先拒绝；完整套件在 CI 上跑（那里设置了 `FACET_FULL_E2E=1`）。
 
 > **Git Worktree 提示**：使用并行 Worktree 开发时，`.gitignore` 已兼容将主仓库的 `node_modules` 软链/目录联接（Windows 可用 `mklink /J`）复用到子 Worktree，避免重复安装或触发 `npx` 联网拉取错误版本。
 

@@ -63,11 +63,12 @@ test('release entry documentation matches current versions and commands', () => 
   const readmeZh = read('README.zh-CN.md')
   const changelog = read('CHANGELOG.md')
   const backendPlan = read('docs/backend-plan.md')
-  const releaseNotes = markdownSection(changelog, '[0.64.0] - 2026-12-03')
+  const releaseNotes = markdownSection(changelog, '[0.65.0] - 2026-12-31')
   const license = read('LICENSE')
-  assert.equal(frontend.version, '0.64.0')
-  assert.equal(frontendLock.version, '0.64.0')
-  assert.equal(frontendLock.packages[''].version, '0.64.0')
+  assert.equal(exists('THIRD_PARTY_NOTICES.md'), true, 'THIRD_PARTY_NOTICES.md must exist')
+  assert.equal(frontend.version, '0.65.0')
+  assert.equal(frontendLock.version, '0.65.0')
+  assert.equal(frontendLock.packages[''].version, '0.65.0')
   assert.equal(server.version, '0.3.0')
   assert.equal(serverLock.version, '0.3.0')
   assert.equal(serverLock.packages[''].version, '0.3.0')
@@ -76,20 +77,20 @@ test('release entry documentation matches current versions and commands', () => 
   assert.match(readme, /README\.zh-CN\.md/)
   assert.match(readme, /actions\/workflows\/ci\.yml\/badge\.svg/)
   assert.match(readme, /Node\.js 22\+/)
-  assert.match(readme, /https:\/\/dingcard\.pages\.dev/)
+  assert.match(readme, /https:\/\/facet\.pages\.dev/)
   assert.match(readme, /LocalStore[\s\S]*RemoteStore[\s\S]*does not move/)
   assert.match(readme, /docs\/development\.md/)
 
   assert.match(readmeZh, /public\/favicon\.svg/)
   assert.match(readmeZh, /href="README\.md"/)
-  assert.match(readmeZh, /version-0\.64\.0/)
+  assert.match(readmeZh, /version-0\.65\.0/)
   assert.match(readmeZh, /专栏[\s\S]*备忘录[\s\S]*信笺[\s\S]*手账/)
   assert.match(readmeZh, /自由画布[\s\S]*十套/)
   assert.match(readmeZh, /独立图片[\s\S]*裁剪[\s\S]*八个黑柄/)
-  assert.match(backendPlan, /当前源码版本：前端 `0\.64\.0`，后端 `0\.3\.0`/)
+  assert.match(backendPlan, /当前源码版本：前端 `0\.65\.0`，后端 `0\.3\.0`/)
   assert.match(readmeZh, /actions\/workflows\/ci\.yml\/badge\.svg/)
   assert.match(readmeZh, /Node\.js 22\+/)
-  assert.match(readmeZh, /https:\/\/dingcard\.pages\.dev/)
+  assert.match(readmeZh, /https:\/\/facet\.pages\.dev/)
   assert.match(readmeZh, /LocalStore[\s\S]*RemoteStore[\s\S]*不(?:会|自动)迁移/)
   // Commands, server-mode setup and data modes live in the development guide, which both READMEs link.
   assert.equal(exists('docs/development.md'), true, 'development guide must exist')
@@ -116,12 +117,11 @@ test('release entry documentation matches current versions and commands', () => 
   assert.match(releaseNotes, /localizedCopy/)
   assert.match(releaseNotes, /Grok Build/)
   assert.match(releaseNotes, /docs\/mcp\.en\.md/)
-  assert.match(releaseNotes, /镜像随 `v0\.64\.0` 标签发布/)
-  assert.match(releaseNotes, /GHCR[^\n]*`0\.63\.0`/)
+  assert.match(releaseNotes, /镜像随 `v0\.65\.0` 标签发布/)
   assert.match(releaseNotes, /LocalStore[^\n]*RemoteStore[^\n]*不自动迁移/)
-  assert.match(changelog, /混合尺寸[^\n]*确认/)
+  assert.match(changelog, /多页混合尺寸/)
   assert.match(license, /MIT License/)
-  assert.match(license, /Copyright \(c\) 2026 lottshin/)
+  assert.match(license, /Copyright \(c\) 2026 ZhuXingcai/)
   assert.match(license, /Permission is hereby granted, free of charge/)
 })
 
@@ -133,15 +133,15 @@ test('MCP automation package stays documented, versioned, and tested', () => {
   assert.equal(exists('docs/mcp.en.md'), true, 'English MCP guide must exist')
 
   const mcp = JSON.parse(read('mcp/package.json'))
-  assert.equal(mcp.name, 'dingcard-mcp')
-  assert.equal(mcp.version, '0.64.0')
-  assert.equal(mcp.private, undefined, 'mcp package is published to npm (npx -y dingcard-mcp)')
-  assert.equal(mcp.bin['dingcard-mcp'], 'dist/index.mjs', 'npx runs the bundled server')
-  assert.equal(mcp.bin.dingcard, 'dist/cli.mjs', 'package exposes the dingcard CLI')
+  assert.equal(mcp.name, 'facet-mcp')
+  assert.equal(mcp.version, '0.65.0')
+  assert.equal(mcp.private, undefined, 'mcp package is published to npm (npx -y facet-mcp)')
+  assert.equal(mcp.bin['facet-mcp'], 'dist/index.mjs', 'npx runs the bundled server')
+  assert.equal(mcp.bin.facet, 'dist/cli.mjs', 'package exposes the facet CLI')
   assert.equal(mcp.files.includes('dist/cli.mjs'), true, 'dist/cli.mjs ships in the package')
   assert.equal(mcp.files.includes('dist/app'), true, 'the package carries the built frontend')
-  assert.equal(exists('skills/dingcard/SKILL.md'), true, 'official Agent Skill must exist')
-  assert.match(read('skills/dingcard/SKILL.md'), /^---\r?\nname: dingcard\r?\ndescription:/, 'SKILL.md must carry valid frontmatter')
+  assert.equal(exists('skills/facet/SKILL.md'), true, 'official Agent Skill must exist')
+  assert.match(read('skills/facet/SKILL.md'), /^---\r?\nname: facet\r?\ndescription:/, 'SKILL.md must carry valid frontmatter')
   assert.match(
     mcp.scripts.prepack,
     /npm --prefix \.\. run build && npm run build:app && npm run build/,
@@ -185,31 +185,31 @@ test('MCP automation package stays documented, versioned, and tested', () => {
     'share_document',
     'server_projects',
     'get_guide',
-    'DINGCARD_SERVER_URL',
-    'DINGCARD_SERVER_TOKEN',
-    'dingcard://schema/freeform',
-    'DINGCARD_DIST_DIR',
-    'DINGCARD_FONTS_URL',
-    'DINGCARD_FONT_CACHE_DIR',
+    'FACET_SERVER_URL',
+    'FACET_SERVER_TOKEN',
+    'facet://schema/freeform',
+    'FACET_DIST_DIR',
+    'FACET_FONTS_URL',
+    'FACET_FONT_CACHE_DIR',
     '127.0.0.1',
   ]) {
     assert.match(mcpReadme, new RegExp(escapeRegExp(entry)), `docs/mcp.md must document ${entry}`)
   }
   const readme = read('README.md')
   assert.match(readme, /MCP automation/, 'English README must introduce the MCP surface')
-  assert.match(readme, /"command": "npx", "args": \["-y", "dingcard-mcp"\]/, 'English README connects clients through the npm package')
+  assert.match(readme, /"command": "npx", "args": \["-y", "facet-mcp"\]/, 'English README connects clients through the npm package')
   assert.match(readme, /docs\/mcp\.en\.md/)
   const mcpEn = read('docs/mcp.en.md')
-  for (const entry of ['dingcard-mcp', 'io.github.lottshin/dingcard', 'DINGCARD_CHROME_PATH', 'DINGCARD_BROWSER_IDLE_MS', 'DINGCARD_FONTS_URL']) {
+  for (const entry of ['facet-mcp', 'io.github.zhuxingcai/facet', 'FACET_CHROME_PATH', 'FACET_BROWSER_IDLE_MS', 'FACET_FONTS_URL']) {
     assert.match(mcpEn, new RegExp(escapeRegExp(entry)), `docs/mcp.en.md must document ${entry}`)
   }
   const readmeZh = read('README.zh-CN.md')
   assert.match(readmeZh, /MCP 自动化/, 'Chinese README must introduce the MCP surface')
-  assert.match(readmeZh, /"command": "npx", "args": \["-y", "dingcard-mcp"\]/, 'Chinese README connects clients through the npm package')
+  assert.match(readmeZh, /"command": "npx", "args": \["-y", "facet-mcp"\]/, 'Chinese README connects clients through the npm package')
   assert.match(readmeZh, /docs\/mcp\.md/)
   const mcpPkgReadme = read('mcp/README.md')
-  assert.match(mcpPkgReadme, /The MCP server for \[DingCard\]/)
-  assert.match(mcpPkgReadme, /"command": "npx", "args": \["-y", "dingcard-mcp"\]/)
+  assert.match(mcpPkgReadme, /The MCP server for \[Facet\]/)
+  assert.match(mcpPkgReadme, /"command": "npx", "args": \["-y", "facet-mcp"\]/)
   assert.match(mcpPkgReadme, /## 简体中文/)
   assert.match(read('docs/development.md'), /渲染管线测试/)
 })
@@ -249,7 +249,7 @@ test('the MCP package locks only what the server runs on', () => {
   }
   for (const [location, entry] of Object.entries(packages)) {
     for (const name of Object.keys(entry.dependencies ?? {})) {
-      assert.notEqual(resolve(location, name), null, `${location || 'dingcard-mcp'} needs ${name}`)
+      assert.notEqual(resolve(location, name), null, `${location || 'facet-mcp'} needs ${name}`)
     }
   }
 })
@@ -325,7 +325,7 @@ test('tag releases publish and anonymously verify the multi-architecture GHCR im
   assert.match(publish, /Invalid release tag[\s\S]*exit 1/)
   assert.match(publish, /image:\s*\$\{\{ steps\.version\.outputs\.image \}\}/)
   assert.match(publish, /version:\s*\$\{\{ steps\.version\.outputs\.version \}\}/)
-  assert.match(publish, /ghcr\.io\/lottshin\/dingcard/)
+  assert.match(publish, /ghcr\.io\/zhuxingcai\/facet/)
   for (const action of [
     'actions/checkout@v7',
     'docker/setup-qemu-action@v4',
@@ -358,7 +358,7 @@ test('tag releases publish and anonymously verify the multi-architecture GHCR im
   assert.match(publish, /platform\.architecture == "amd64"/)
   assert.match(publish, /platform\.architecture == "arm64"/)
   assert.match(publish, /docker logout ghcr\.io/)
-  assert.match(publish, /https:\/\/ghcr\.io\/v2\/lottshin\/dingcard\/manifests\/\$VERSION/)
+  assert.match(publish, /https:\/\/ghcr\.io\/v2\/zhuxingcai\/facet\/manifests\/\$VERSION/)
   assert.match(publish, /application\/vnd\.oci\.image\.index\.v1\+json/)
   assert.match(publish, /application\/vnd\.docker\.distribution\.manifest\.list\.v2\+json/)
   assert.match(publish, /curl[\s\S]*--request GET[\s\S]*HTTP_STATUS/)
@@ -401,7 +401,7 @@ test('tag releases stage the MCP package on npm through trusted publishing', () 
   assert.match(stage, /id-token:\s*write/, 'trusted publishing needs the OIDC token')
   assert.match(stage, /registry-url:\s*https:\/\/registry\.npmjs\.org/)
   assert.match(stage, /npm install --global npm@11\.21\.1/, 'staged publishing needs npm 11.15.0 or later')
-  assert.match(stage, /Tag \$TAG does not match dingcard-mcp/)
+  assert.match(stage, /Tag \$TAG does not match facet-mcp/)
   assert.match(stage, /npm --prefix mcp test/)
   assert.match(stage, /working-directory:\s*mcp/)
   assert.match(stage, /npm stage publish/)
@@ -413,7 +413,7 @@ test('the MCP Registry lists the npm package, published by hand after npm serves
   assert.equal(exists('mcp/server.json'), true, 'registry metadata must exist')
   const mcp = JSON.parse(read('mcp/package.json'))
   const registry = JSON.parse(read('mcp/server.json'))
-  assert.equal(mcp.mcpName, 'io.github.lottshin/dingcard', 'the registry finds its name in the published package')
+  assert.equal(mcp.mcpName, 'io.github.zhuxingcai/facet', 'the registry finds its name in the published package')
   assert.equal(registry.name, mcp.mcpName)
   assert.equal(registry.version, mcp.version, 'mcp/server.json moves with every release')
   assert.equal(registry.description.length <= 100, true, 'the registry rejects longer descriptions')
@@ -432,10 +432,10 @@ test('the MCP Registry lists the npm package, published by hand after npm serves
   assert.doesNotMatch(workflowPreamble, /id-token:\s*write/)
 
   const publish = workflowJob(workflow, 'publish')
-  assert.match(publish, /id-token:\s*write/, 'GitHub OIDC proves the io.github.lottshin namespace')
+  assert.match(publish, /id-token:\s*write/, 'GitHub OIDC proves the io.github.zhuxingcai namespace')
   assert.match(publish, /MCP_PUBLISHER_VERSION:\s*v\d+\.\d+\.\d+\s*$/m, 'a pinned mcp-publisher release')
   assert.match(publish, /cosign verify-blob/, 'the downloaded publisher is verified')
-  assert.match(publish, /npm view "dingcard-mcp@\$VERSION" mcpName/)
+  assert.match(publish, /npm view "facet-mcp@\$VERSION" mcpName/)
   assert.match(publish, /mcp-publisher login github-oidc/)
   assert.match(publish, /mcp-publisher publish/)
   assert.doesNotMatch(workflow, /secrets\./, 'no stored token')
@@ -449,7 +449,7 @@ test('deployment documentation keeps the shortest safe Docker path', () => {
   for (const entry of [
     'live demo',
     'Vercel',
-    'git clone https://github.com/lottshin/DingCard.git',
+    'git clone https://github.com/ZhuXingcai/Facet.git',
     'cp .env.example .env',
     'openssl rand -hex 32',
     'docker compose pull',
@@ -462,7 +462,7 @@ test('deployment documentation keeps the shortest safe Docker path', () => {
   const readmeDeploy = markdownSection(readme, 'Use and deploy')
   assert.doesNotMatch(readmeDeploy, /docker compose (?:config|ps)|docker compose up[^\n]*--build/)
   const deploymentEn = read('docs/deployment.en.md')
-  for (const entry of ['JWT_SECRET', 'DINGCARD_VERSION=0.63.0', 'WEB_PORT=127.0.0.1:8080', 'docker compose pull', 'docker compose up -d --no-build', 'docker compose down --remove-orphans']) {
+  for (const entry of ['JWT_SECRET', 'FACET_VERSION=0.63.0', 'WEB_PORT=127.0.0.1:8080', 'docker compose pull', 'docker compose up -d --no-build', 'docker compose down --remove-orphans']) {
     assert.match(deploymentEn, new RegExp(escapeRegExp(entry)), `docs/deployment.en.md must keep ${entry}`)
   }
 
@@ -470,10 +470,10 @@ test('deployment documentation keeps the shortest safe Docker path', () => {
   for (const entry of [
     '在线 Demo',
     'Vercel',
-    'git clone https://github.com/lottshin/DingCard.git',
+    'git clone https://github.com/ZhuXingcai/Facet.git',
     'cp .env.example .env',
     'openssl rand -hex 32',
-    'DINGCARD_VERSION=0.63.0',
+    'FACET_VERSION=0.63.0',
     'docker compose pull',
     'docker compose up -d --no-build',
     'curl -f http://127.0.0.1:8080/api/health',
@@ -487,7 +487,7 @@ test('deployment documentation keeps the shortest safe Docker path', () => {
   const deployment = read('docs/deployment.md')
   for (const entry of [
     'JWT_SECRET',
-    'DINGCARD_VERSION=0.63.0',
+    'FACET_VERSION=0.63.0',
     'WEB_PORT=127.0.0.1:8080',
     'docker compose config --quiet',
     'docker compose pull',
@@ -568,12 +568,12 @@ test('deployment documentation keeps the shortest safe Docker path', () => {
   assert.match(httpsSection, /两条检查都输出匹配结果后再执行/)
 
   const envExample = read('.env.example')
-  assert.match(envExample, /^DINGCARD_VERSION=0\.63\.0$/m)
+  assert.match(envExample, /^FACET_VERSION=0\.63\.0$/m)
   assert.match(envExample, /127\.0\.0\.1:8080/)
   assert.match(envExample, /app:3000/)
   assert.match(envExample, /Fastify[^\n]*统一限制[^\n]*\r?\nMAX_UPLOAD_BYTES=/)
-  assert.match(envExample, /^# DINGCARD_ADMIN_TOKEN=$/m)
-  assert.match(read('docs/deployment.md'), /DINGCARD_ADMIN_TOKEN[^\n]*\/admin/)
+  assert.match(envExample, /^# FACET_ADMIN_TOKEN=$/m)
+  assert.match(read('docs/deployment.md'), /FACET_ADMIN_TOKEN[^\n]*\/admin/)
   assert.doesNotMatch(envExample, /deploy\/nginx\.conf|server\/Dockerfile|容器内 Nginx|web 容器|server 容器/)
 
   const backendPlan = read('docs/backend-plan.md')
@@ -684,11 +684,11 @@ test('compose packages the release as one pinned app service', () => {
   const compose = read('docker-compose.yml')
 
   assert.deepEqual(composeServiceNames(compose), ['app'])
-  assert.match(compose, /image:\s*ghcr\.io\/lottshin\/dingcard:\$\{DINGCARD_VERSION:-0\.63\.0\}/)
+  assert.match(compose, /image:\s*ghcr\.io\/zhuxingcai\/facet:\$\{FACET_VERSION:-0\.63\.0\}/)
   assert.match(compose, /build:\s*\n\s+context:\s*\.\s*\n\s+args:\s*\n\s+VITE_API_BASE:\s*\/\s*$/m)
   assert.match(compose, /JWT_SECRET:\s*\$\{JWT_SECRET:\?[^}]+\}/)
   assert.match(compose, /NODE_ENV:\s*production/)
-  assert.match(compose, /DINGCARD_IMAGE:\s*["']?1["']?/)
+  assert.match(compose, /FACET_IMAGE:\s*["']?1["']?/)
   assert.match(compose, /HOST:\s*0\.0\.0\.0/)
   assert.match(compose, /PORT:\s*["']?3000["']?/)
   assert.match(compose, /DATA_DIR:\s*\/data/)
@@ -758,12 +758,12 @@ test('root Dockerfile builds the frontend and server into a non-root Node image'
 
   for (const setting of [
     'NODE_ENV=production',
-    'DINGCARD_IMAGE=1',
+    'FACET_IMAGE=1',
     'HOST=0.0.0.0',
     'PORT=3000',
     'DATA_DIR=/data',
     'WEB_ROOT=/app/dist',
-    'DINGCARD_DIST_DIR=/app/dist',
+    'FACET_DIST_DIR=/app/dist',
     'PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright',
   ]) {
     assert.match(dockerfile, new RegExp(escapeRegExp(setting)), `Dockerfile must set ${setting}`)
@@ -828,14 +828,14 @@ test('compose smoke validates the app container without generated-name assumptio
     .filter((line) => /\bdocker compose -p\b/.test(line))
   assert.equal(composeCommands.length, 4, 'smoke must have only build/up/down/ps app Compose calls')
   for (const command of composeCommands) {
-    assert.match(command, /DINGCARD_VERSION="\$SMOKE_VERSION"/)
+    assert.match(command, /FACET_VERSION="\$SMOKE_VERSION"/)
   }
-  assert.match(smoke, /SMOKE_IMAGE="ghcr\.io\/lottshin\/dingcard:\$SMOKE_VERSION"/)
+  assert.match(smoke, /SMOKE_IMAGE="ghcr\.io\/zhuxingcai\/facet:\$SMOKE_VERSION"/)
   assert.match(smoke, /if docker image inspect "\$SMOKE_IMAGE"/)
   assert.match(smoke, /if ! docker image rm "\$SMOKE_IMAGE"/)
   assert.match(smoke, /Smoke image cleanup failed/)
   assert.doesNotMatch(smoke, /docker image rm[^\n]*\|\| true/)
-  assert.doesNotMatch(smoke, /DINGCARD_VERSION=["']?0\.11\.0/)
+  assert.doesNotMatch(smoke, /FACET_VERSION=["']?0\.11\.0/)
   assert.match(smoke, /docker compose[^\n]*build app/)
   assert.match(smoke, /docker compose[^\n]*up -d --no-build/)
   assert.match(smoke, /docker compose[^\n]*ps -q app/)

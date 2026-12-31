@@ -18,7 +18,7 @@ import { API_BASE } from './ports'
  *
  * The decisive assertions aren't just "the UI shows the draft" — they prove the
  * data lives on the SERVER, not in the browser:
- *   - localStorage never gains a `slicer.drafts.*` key (that's the local backend)
+ *   - localStorage never gains a `facet.drafts.*` key (that's the local backend)
  *   - after a full reload the draft is still there (came back from the server)
  *   - a second browser context (fresh storage) sees the same account's drafts
  */
@@ -78,7 +78,7 @@ async function expectSaved(page: import('@playwright/test').Page) {
 }
 
 async function serverDrafts(page: import('@playwright/test').Page) {
-  const token = await page.evaluate(() => localStorage.getItem('slicer.token.v1'))
+  const token = await page.evaluate(() => localStorage.getItem('facet.token.v1'))
   const response = await page.request.get(`${API_BASE}/api/drafts`, {
     headers: { authorization: `Bearer ${token}` },
   })
@@ -110,7 +110,7 @@ async function openExportMenu(page: import('@playwright/test').Page) {
 
 function draftKeys(page: import('@playwright/test').Page) {
   return page.evaluate(() =>
-    Object.keys(localStorage).filter((k) => k.startsWith('slicer.drafts.')),
+    Object.keys(localStorage).filter((k) => k.startsWith('facet.drafts.')),
   )
 }
 
@@ -484,7 +484,7 @@ test.describe('remote backend integration', () => {
 
     await expectSaved(page)
 
-    const token = await page.evaluate(() => localStorage.getItem('slicer.token.v1'))
+    const token = await page.evaluate(() => localStorage.getItem('facet.token.v1'))
     expect(token).toBeTruthy()
     const response = await page.request.get(`${API_BASE}/api/drafts`, {
       headers: { authorization: `Bearer ${token}` },
@@ -547,7 +547,7 @@ test.describe('remote backend integration', () => {
     expect(html).toMatch(/<img src="[^"]*\/uploads\//)
 
     // The share shows up in the owner's list with the chosen lifetime, and revoking closes the page.
-    const token = await page.evaluate(() => localStorage.getItem('slicer.token.v1'))
+    const token = await page.evaluate(() => localStorage.getItem('facet.token.v1'))
     const list = await page.request.get(`${API_BASE}/api/shares`, {
       headers: { authorization: `Bearer ${token}` },
     })
@@ -572,7 +572,7 @@ test.describe('remote backend integration', () => {
     await page.reload()
     const username = uniqueName()
     await register(page, username)
-    const token = await page.evaluate(() => localStorage.getItem('slicer.token.v1'))
+    const token = await page.evaluate(() => localStorage.getItem('facet.token.v1'))
     expect(token).toBeTruthy()
 
     const image = await uploadManagedImage(page, token!, 'nested-image.png')
@@ -637,7 +637,7 @@ test.describe('remote backend integration', () => {
     await page.evaluate(() => localStorage.clear())
     await page.reload()
     await register(page, uniqueName())
-    const token = await page.evaluate(() => localStorage.getItem('slicer.token.v1'))
+    const token = await page.evaluate(() => localStorage.getItem('facet.token.v1'))
     expect(token).toBeTruthy()
 
     const image = await uploadManagedImage(page, token!, 'framing-migration-image.png')
@@ -804,7 +804,7 @@ test.describe('remote backend integration', () => {
     await page.evaluate(() => localStorage.clear())
     await page.reload()
     await register(page, uniqueName())
-    const token = await page.evaluate(() => localStorage.getItem('slicer.token.v1'))
+    const token = await page.evaluate(() => localStorage.getItem('facet.token.v1'))
     expect(token).toBeTruthy()
 
     const draftA = await createRemoteFreeformDraft(
@@ -858,7 +858,7 @@ test.describe('remote backend integration', () => {
     await page.evaluate(() => localStorage.clear())
     await page.reload()
     await register(page, uniqueName())
-    const token = await page.evaluate(() => localStorage.getItem('slicer.token.v1'))
+    const token = await page.evaluate(() => localStorage.getItem('facet.token.v1'))
     expect(token).toBeTruthy()
     const draft = await createRemoteFreeformDraft(
       page,
@@ -1004,7 +1004,7 @@ test.describe('remote backend integration', () => {
     await page.reload()
     await register(page, uniqueName())
 
-    const token = await page.evaluate(() => localStorage.getItem('slicer.token.v1'))
+    const token = await page.evaluate(() => localStorage.getItem('facet.token.v1'))
     expect(token).toBeTruthy()
     const draftB = await createRemoteMarkdownDraft(page, token!, '# 草稿 B')
 
@@ -1064,7 +1064,7 @@ test.describe('remote backend integration', () => {
     await page.reload()
     await register(page, uniqueName())
 
-    const token = await page.evaluate(() => localStorage.getItem('slicer.token.v1'))
+    const token = await page.evaluate(() => localStorage.getItem('facet.token.v1'))
     expect(token).toBeTruthy()
     const draftA = await createRemoteMarkdownDraft(page, token!, '# 删除中的草稿 A')
     const draftB = await createRemoteMarkdownDraft(page, token!, '# 保留的草稿 B')
@@ -1120,7 +1120,7 @@ test.describe('remote backend integration', () => {
     await page.evaluate(() => localStorage.clear())
     await page.reload()
     await register(page, uniqueName())
-    const token = await page.evaluate(() => localStorage.getItem('slicer.token.v1'))
+    const token = await page.evaluate(() => localStorage.getItem('facet.token.v1'))
     expect(token).toBeTruthy()
     await createRemoteMarkdownDraft(page, token!, '# 串行保存草稿')
 
@@ -1191,7 +1191,7 @@ test.describe('remote backend integration', () => {
     await insertFreeformText(page)
     await expectSaved(page)
 
-    const token = await page.evaluate(() => localStorage.getItem('slicer.token.v1'))
+    const token = await page.evaluate(() => localStorage.getItem('facet.token.v1'))
     expect(token).toBeTruthy()
     const listResponse = await page.request.get(`${API_BASE}/api/drafts`, {
       headers: { authorization: `Bearer ${token}` },
@@ -1500,7 +1500,7 @@ test.describe('remote backend integration', () => {
     await page.evaluate(() => localStorage.clear())
     await page.reload()
     const registeredUser = await register(page, uniqueName())
-    const token = await page.evaluate(() => localStorage.getItem('slicer.token.v1'))
+    const token = await page.evaluate(() => localStorage.getItem('facet.token.v1'))
     expect(token).toBeTruthy()
 
     let failMeRequests = true
@@ -1517,7 +1517,7 @@ test.describe('remote backend integration', () => {
     })
     await page.reload()
 
-    expect(await page.evaluate(() => localStorage.getItem('slicer.token.v1'))).toBe(token)
+    expect(await page.evaluate(() => localStorage.getItem('facet.token.v1'))).toBe(token)
     await expect(page.getByRole('alert')).toContainText('登录状态尚未确认')
     failMeRequests = false
     await page.getByRole('button', { name: /重试/ }).click()
@@ -1545,7 +1545,7 @@ test.describe('remote backend integration', () => {
     await expect(page.getByTestId('editor-save-state')).toHaveText('登录后继续保存')
     await expect(page.getByRole('alert')).toHaveCount(1)
     await expect(page.getByRole('alert')).toContainText('登录已过期')
-    expect(await page.evaluate(() => localStorage.getItem('slicer.token.v1'))).toBeNull()
+    expect(await page.evaluate(() => localStorage.getItem('facet.token.v1'))).toBeNull()
 
     // Signing back in saves the kept text into the same project, not a copy.
     await page.unroute(`${API_BASE}/api/drafts`)
@@ -1639,10 +1639,10 @@ test.describe('remote backend integration', () => {
     await expect.poll(() => page.evaluate(() => window.__cmView?.state.doc.toString() ?? '')).toContain('/uploads/')
 
     // And the library came along; nothing is left on the device.
-    const token = await page.evaluate(() => localStorage.getItem('slicer.token.v1'))
+    const token = await page.evaluate(() => localStorage.getItem('facet.token.v1'))
     const assets = await page.request.get(`${API_BASE}/api/assets`, { headers: { authorization: `Bearer ${token}` } })
     expect(await assets.json()).toHaveLength(1)
-    expect(await page.evaluate(() => localStorage.getItem('slicer.drafts.local-guest'))).toBeNull()
+    expect(await page.evaluate(() => localStorage.getItem('facet.drafts.local-guest'))).toBeNull()
     expect(pageErrors).toEqual([])
   })
 })

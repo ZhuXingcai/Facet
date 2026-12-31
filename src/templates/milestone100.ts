@@ -324,7 +324,7 @@ export function createBentoGridDocument(): FreeformDocument {
       textFill: solid('#ffffff'),
     }),
     lineNode(120, 924, 824, '#ffffff', 1, { name: '底线一', opacity: 0.2 }),
-    textNode('DINGCARD · OPEN SOURCE MIT', 120, 944, 620, 38, {
+    textNode('FACET · OPEN SOURCE MIT', 120, 944, 620, 38, {
       name: '品牌',
       fontSize: 20,
       fontWeight: 'bold',
@@ -412,7 +412,7 @@ export function createReleaseNotesDocument(): FreeformDocument {
       textFill: solid('#4b5563'),
     }),
     lineNode(72, 496, 480, '#e5e0d7', 2, { name: '底线' }),
-    textNode('github.com/lottshin/DingCard', 72, 520, 480, 38, {
+    textNode('github.com/ZhuXingcai/Facet', 72, 520, 480, 38, {
       name: '品牌',
       fontSize: 20,
       fontWeight: 'bold',
@@ -596,7 +596,7 @@ export function createYoutubeThumbDocument(): FreeformDocument {
     }),
 
     // Bottom-left channel stamp
-    textNode('EP. 14 · DINGCARD LAB', 92, 908, 720, 46, {
+    textNode('EP. 14 · FACET LAB', 92, 908, 720, 46, {
       name: '品牌',
       fontSize: 30,
       fontWeight: 'bold',
@@ -996,7 +996,7 @@ export function createAppShowcaseDocument(): FreeformDocument {
         verticalAlign: 'middle',
         textFill: solid('#ffffff'),
       }),
-      textNode('DINGCARD.VERCEL.APP · MIT LICENSED', 120, 1252, 840, 36, {
+      textNode('FACET.PAGES.DEV · MIT LICENSED', 120, 1252, 840, 36, {
         name: '品牌',
         fontSize: 18,
         fontWeight: 'bold',

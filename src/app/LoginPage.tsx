@@ -68,8 +68,8 @@ export function LoginPage({ onAuthed, onGuest }: LoginPageProps) {
 
   return (
     <div className="login" data-testid="login-page">
-      <section className="login-show" aria-label={t('叮卡能做什么')}>
-        <div className="login-brand"><img src={logoUrl} alt="" width="28" height="28" />{t('叮卡')}</div>
+      <section className="login-show" aria-label={t('琢面能做什么')}>
+        <div className="login-brand"><img src={logoUrl} alt="" width="28" height="28" />{t('琢面')}</div>
         <div className="login-fan" aria-hidden="true">
           {showcase.map((item) => (
             <div className="login-fan-card" key={item.id}>
@@ -92,7 +92,7 @@ export function LoginPage({ onAuthed, onGuest }: LoginPageProps) {
         <LanguageMenu className="login-lang" />
         <form className="login-form" onSubmit={submit} aria-labelledby={titleId}>
           <div>
-            <h1 id={titleId}>{registering ? t('创建叮卡账号') : t('欢迎回来')}</h1>
+            <h1 id={titleId}>{registering ? t('创建琢面账号') : t('欢迎回来')}</h1>
             <p className="login-sub">{registering ? t('只需要用户名和密码。') : t('登录后继续编辑你的项目。')}</p>
           </div>
           <div className="login-seg" role="group" aria-label={t('登录或注册')}>

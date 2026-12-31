@@ -24,15 +24,15 @@ describe('freeform view prefs', () => {
 
   it('returns the defaults for a fresh or unreadable store', () => {
     expect(loadViewPrefs()).toEqual(DEFAULT_VIEW_PREFS)
-    localStorage.setItem('slicer.freeform.prefs.v1', 'not json')
+    localStorage.setItem('facet.freeform.prefs.v1', 'not json')
     expect(loadViewPrefs()).toEqual(DEFAULT_VIEW_PREFS)
-    localStorage.setItem('slicer.freeform.prefs.v1', '{"guidesVisible":true}')
+    localStorage.setItem('facet.freeform.prefs.v1', '{"guidesVisible":true}')
     expect(loadViewPrefs()).toEqual(DEFAULT_VIEW_PREFS)
   })
 
   it('fills the export-option defaults into pre-export stored payloads', () => {
     localStorage.setItem(
-      'slicer.freeform.prefs.v1',
+      'facet.freeform.prefs.v1',
       '{"guidesVisible":false,"snappingEnabled":true}',
     )
     expect(loadViewPrefs()).toEqual({ ...DEFAULT_VIEW_PREFS, guidesVisible: false })
@@ -57,7 +57,7 @@ describe('freeform view prefs', () => {
     expect(DEFAULT_VIEW_PREFS.panelOpen).toBe(false)
     saveViewPrefs({ ...DEFAULT_VIEW_PREFS, panelOpen: true })
     expect(loadViewPrefs().panelOpen).toBe(true)
-    localStorage.setItem('slicer.freeform.prefs.v1', '{"panelOpen":"yes"}')
+    localStorage.setItem('facet.freeform.prefs.v1', '{"panelOpen":"yes"}')
     expect(loadViewPrefs().panelOpen).toBe(false)
   })
 
@@ -65,7 +65,7 @@ describe('freeform view prefs', () => {
     expect(DEFAULT_VIEW_PREFS.pagesVisible).toBe(true)
     saveViewPrefs({ ...DEFAULT_VIEW_PREFS, pagesVisible: false })
     expect(loadViewPrefs().pagesVisible).toBe(false)
-    localStorage.setItem('slicer.freeform.prefs.v1', '{"pagesVisible":0}')
+    localStorage.setItem('facet.freeform.prefs.v1', '{"pagesVisible":0}')
     expect(loadViewPrefs().pagesVisible).toBe(true)
   })
 
@@ -82,7 +82,7 @@ describe('freeform view prefs', () => {
 
   it('rejects malformed export options back to the defaults', () => {
     localStorage.setItem(
-      'slicer.freeform.prefs.v1',
+      'facet.freeform.prefs.v1',
       '{"guidesVisible":true,"snappingEnabled":true,"exportFormat":"webp","exportQuality":3,"exportScale":4}',
     )
     expect(loadViewPrefs()).toEqual(DEFAULT_VIEW_PREFS)
@@ -90,7 +90,7 @@ describe('freeform view prefs', () => {
 
   it('strips unknown keys from stored payloads', () => {
     localStorage.setItem(
-      'slicer.freeform.prefs.v1',
+      'facet.freeform.prefs.v1',
       '{"guidesVisible":true,"snappingEnabled":true,"extra":1}',
     )
     expect(loadViewPrefs()).toEqual(DEFAULT_VIEW_PREFS)

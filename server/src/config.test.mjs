@@ -10,7 +10,7 @@ const configUrl = new URL('./config.js', import.meta.url).href
 function loadConfig(environment = {}) {
   const {
     WEB_ROOT: _webRoot,
-    DINGCARD_IMAGE: _imageRuntime,
+    FACET_IMAGE: _imageRuntime,
     ...baseEnvironment
   } = process.env
   const result = spawnSync(
@@ -50,13 +50,13 @@ test('WEB_ROOT resolves a configured relative path to an absolute path', () => {
   assert.equal(result.parsed.webRoot, path.resolve('dist'))
 })
 
-test('DINGCARD_IMAGE enables strict image runtime only for the exact value 1', () => {
-  const enabled = loadConfig({ DINGCARD_IMAGE: '1' })
+test('FACET_IMAGE enables strict image runtime only for the exact value 1', () => {
+  const enabled = loadConfig({ FACET_IMAGE: '1' })
   assert.equal(enabled.status, 0, `${enabled.stdout}\n${enabled.stderr}`)
   assert.equal(enabled.parsed.imageRuntime, true)
 
   for (const value of ['0', 'true', ' 1 ']) {
-    const disabled = loadConfig({ DINGCARD_IMAGE: value })
+    const disabled = loadConfig({ FACET_IMAGE: value })
     assert.equal(disabled.status, 0, `${disabled.stdout}\n${disabled.stderr}`)
     assert.equal(disabled.parsed.imageRuntime, false, value)
   }

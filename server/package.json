@@ -1,9 +1,9 @@
 {
-  "name": "dinka-server",
+  "name": "facet-server",
   "version": "0.3.0",
   "private": true,
   "type": "module",
-  "description": "叮卡后端 — Fastify + SQLite + JWT",
+  "description": "琢面后端 — Fastify + SQLite + JWT",
   "scripts": {
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",

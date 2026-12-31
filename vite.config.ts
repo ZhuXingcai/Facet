@@ -6,7 +6,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       // Two entries: the app (index.html) and the headless render page used by
-      // the dingcard-mcp automation surface (render.html).
+      // the facet-mcp automation surface (render.html).
       input: {
         main: 'index.html',
         render: 'render.html',

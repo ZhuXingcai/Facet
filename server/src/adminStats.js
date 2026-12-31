@@ -1,7 +1,7 @@
 // The operator dashboard: a tiny instance overview behind one admin token.
 //
-// Self-hosted DingCard has no roles or admin accounts; the operator is whoever
-// holds DINGCARD_ADMIN_TOKEN. With the token unset neither route is registered,
+// Self-hosted Facet has no roles or admin accounts; the operator is whoever
+// holds FACET_ADMIN_TOKEN. With the token unset neither route is registered,
 // so a deployment that never opted in exposes nothing. The token is checked in
 // constant time and never appears in a response or a log line.
 
@@ -105,20 +105,20 @@ function adminPage() {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>叮卡实例总览 · 管理员</title>
+<title>琢面实例总览 · 管理员</title>
 <style>${PAGE_CSS}</style>
 </head>
 <body>
 <main>
-<h1>叮卡实例总览</h1>
-<p class="meta">输入管理员令牌（环境变量 DINGCARD_ADMIN_TOKEN 的值），查看这个实例的使用情况。令牌只在本地使用，不会发给别的地址。</p>
+<h1>琢面实例总览</h1>
+<p class="meta">输入管理员令牌（环境变量 FACET_ADMIN_TOKEN 的值），查看这个实例的使用情况。令牌只在本地使用，不会发给别的地址。</p>
 <form id="admin-form">
 <input id="admin-token" type="password" autocomplete="off" placeholder="管理员令牌" aria-label="管理员令牌">
 <button type="submit">查看</button>
 </form>
 <p id="error" role="alert"></p>
 <div id="out"></div>
-<footer>由 叮卡 生成</footer>
+<footer>由 琢面 生成</footer>
 </main>
 <script>${PAGE_SCRIPT}</script>
 </body>

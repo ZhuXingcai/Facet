@@ -440,8 +440,8 @@ test('a JSON document dropped on 我的项目 becomes a project and opens', asyn
     themeId: 'light',
     fontFamily: "'Noto Sans SC', sans-serif",
     profile: {
-      nickname: '叮卡',
-      handle: 'dingcard',
+      nickname: '琢面',
+      handle: 'facet',
       location: '',
       avatarColor: '#f97316',
       avatarImage: null,
@@ -472,7 +472,7 @@ test('a JSON document dropped on 我的项目 becomes a project and opens', asyn
 test('templates saved by older versions turn into projects', async ({ page }) => {
   await registerOnLoginPage(page)
   await page.evaluate(() => {
-    const userId = localStorage.getItem('slicer.session.v1')
+    const userId = localStorage.getItem('facet.session.v1')
     const slide = {
       id: 'legacy-slide',
       name: '旧模板页',
@@ -481,7 +481,7 @@ test('templates saved by older versions turn into projects', async ({ page }) =>
       background: { type: 'solid', color: '#ffffff' },
       nodes: [],
     }
-    localStorage.setItem(`slicer.user-templates.${userId}`, JSON.stringify([{
+    localStorage.setItem(`facet.user-templates.${userId}`, JSON.stringify([{
       id: 'legacy-template',
       name: '我的旧模板',
       createdAt: 1,
@@ -499,7 +499,7 @@ test('templates saved by older versions turn into projects', async ({ page }) =>
   await page.reload()
   await expect(page.getByRole('alert')).toContainText('你存过的 1 个模板已经放进「我的项目」')
   await expect(page.getByTestId('project-card')).toContainText('我的旧模板')
-  const remaining = await page.evaluate(() => Object.keys(localStorage).filter((key) => key.startsWith('slicer.user-templates.')))
+  const remaining = await page.evaluate(() => Object.keys(localStorage).filter((key) => key.startsWith('facet.user-templates.')))
   expect(remaining).toEqual([])
 })
 
@@ -522,18 +522,18 @@ test('接入 AI in the top bar hands each AI client its MCP config to copy', asy
   const snippet = dialog.getByTestId('connect-ai-snippet')
   await expect(dialog.getByRole('tab', { name: 'Claude Code' })).toHaveAttribute('aria-selected', 'true')
   await expect(dialog.getByRole('tab', { name: 'Claude Code' })).toBeFocused()
-  await expect(snippet).toHaveText('claude mcp add dingcard -- npx -y dingcard-mcp')
+  await expect(snippet).toHaveText('claude mcp add facet -- npx -y facet-mcp')
 
   await page.keyboard.press('ArrowRight')
   await expect(dialog.getByRole('tab', { name: 'Codex' })).toBeFocused()
-  await expect(snippet).toHaveText('codex mcp add dingcard -- npx -y dingcard-mcp')
+  await expect(snippet).toHaveText('codex mcp add facet -- npx -y facet-mcp')
 
   await dialog.getByRole('tab', { name: 'Grok Build' }).click()
   await expect(dialog.getByRole('tabpanel')).toContainText('~/.cursor/mcp.json')
   await dialog.getByTestId('connect-ai-copy').click()
   await expect(dialog.getByTestId('connect-ai-copy')).toHaveText('已复制')
   const copied = await page.evaluate(() => navigator.clipboard.readText())
-  expect(JSON.parse(copied)).toEqual({ mcpServers: { dingcard: { command: 'npx', args: ['-y', 'dingcard-mcp'] } } })
+  expect(JSON.parse(copied)).toEqual({ mcpServers: { facet: { command: 'npx', args: ['-y', 'facet-mcp'] } } })
 
   await page.keyboard.press('Escape')
   await expect(dialog).toHaveCount(0)

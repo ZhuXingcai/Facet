@@ -1,6 +1,6 @@
 # 贡献模板
 
-叮卡的模板由社区共建：每套模板都是仓库里的一段代码，经 Pull Request 审阅合并后，所有人都能在模板中心使用，MCP 工具（`list_templates`、`create_document_from_template`）也会同时拿到它。
+琢面的模板由社区共建：每套模板都是仓库里的一段代码，经 Pull Request 审阅合并后，所有人都能在模板中心使用，MCP 工具（`list_templates`、`create_document_from_template`）也会同时拿到它。
 
 用户自己的作品不再存成「个人模板」。想复用一份排好的版式，在「我的项目」里把它「复制一份」再改即可；0.17–0.20 期间存过的个人模板，会在账号下次打开工作台时自动转成项目。
 

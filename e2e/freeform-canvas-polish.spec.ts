@@ -773,7 +773,7 @@ test.describe('freeform rulers and guides', () => {
   // Rulers start hidden; these tests begin with them turned on.
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => {
-      const key = 'slicer.freeform.prefs.v1'
+      const key = 'facet.freeform.prefs.v1'
       const current = JSON.parse(localStorage.getItem(key) ?? '{}') as Record<string, unknown>
       if (typeof current.rulersVisible !== 'boolean') {
         localStorage.setItem(key, JSON.stringify({ ...current, rulersVisible: true }))
@@ -785,7 +785,7 @@ test.describe('freeform rulers and guides', () => {
     await page.addInitScript(() => {
       if (!sessionStorage.getItem('rulers-reset')) {
         sessionStorage.setItem('rulers-reset', '1')
-        localStorage.setItem('slicer.freeform.prefs.v1', JSON.stringify({ rulersVisible: false }))
+        localStorage.setItem('facet.freeform.prefs.v1', JSON.stringify({ rulersVisible: false }))
       }
     })
     await openFreeform(page)
@@ -2097,7 +2097,7 @@ test('finds and replaces text across the whole deck with one undo', async ({ pag
   await expect(page.locator('.freeform-element .freeform-textbox').first()).toHaveText('周二也喝手冲')
   // ...and so does the first page in the stored draft: one apply covered the deck.
   const stored = await page.evaluate(() => {
-    const key = Object.keys(localStorage).find((value) => value.startsWith('slicer.drafts.'))
+    const key = Object.keys(localStorage).find((value) => value.startsWith('facet.drafts.'))
     const drafts = key ? JSON.parse(localStorage.getItem(key) ?? '[]') : []
     return drafts.find((entry: { mode?: string }) => entry.mode === 'freeform-slide') ?? null
   })
@@ -2113,7 +2113,7 @@ test('finds and replaces text across the whole deck with one undo', async ({ pag
   await expect(page.locator('.freeform-element .freeform-textbox').first()).toHaveText('周二也喝咖啡')
   await expect(page.getByTestId('editor-save-state')).toHaveText(/已保存/)
   const undone = await page.evaluate(() => {
-    const key = Object.keys(localStorage).find((value) => value.startsWith('slicer.drafts.'))
+    const key = Object.keys(localStorage).find((value) => value.startsWith('facet.drafts.'))
     const drafts = key ? JSON.parse(localStorage.getItem(key) ?? '[]') : []
     return drafts.find((entry: { mode?: string }) => entry.mode === 'freeform-slide') ?? null
   })

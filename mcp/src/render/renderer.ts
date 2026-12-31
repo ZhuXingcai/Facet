@@ -147,16 +147,16 @@ async function runFrontendBuild(repoRoot: string): Promise<void> {
 }
 
 /**
- * The built frontend: DINGCARD_DIST_DIR if set; inside the repository its
+ * The built frontend: FACET_DIST_DIR if set; inside the repository its
  * dist/ (built first if missing, so a checkout just works); else the copy an
  * installed package carries.
  */
 async function resolveFrontend(): Promise<string> {
-  const override = process.env.DINGCARD_DIST_DIR?.trim()
+  const override = process.env.FACET_DIST_DIR?.trim()
   if (override) {
     const distDir = path.resolve(override)
     if (!existsSync(path.join(distDir, 'render.html'))) {
-      throw new Error(`DINGCARD_DIST_DIR=${override} 下没有 render.html；请先在仓库根执行 npm run build，或去掉该环境变量`)
+      throw new Error(`FACET_DIST_DIR=${override} 下没有 render.html；请先在仓库根执行 npm run build，或去掉该环境变量`)
     }
     return distDir
   }
@@ -175,41 +175,41 @@ async function resolveFrontend(): Promise<string> {
   }
   const bundled = bundledFrontendDir()
   if (bundled) return bundled
-  throw new Error('找不到叮卡前端：不在叮卡仓库里，安装包里也没有 dist/app；请设 DINGCARD_DIST_DIR 指向构建好的 dist/')
+  throw new Error('找不到琢面前端：不在琢面仓库里，安装包里也没有 dist/app；请设 FACET_DIST_DIR 指向构建好的 dist/')
 }
 
 /** Prefer the system Chrome (like the e2e suites); playwright-core ships no
  * browsers, so without a system Chrome the fallback explains the options.
- * DINGCARD_CHROME_PATH overrides the search (a distro Chromium, say).
- * Inside the Docker image (DINGCARD_IMAGE=1) the system Chromium cannot use
+ * FACET_CHROME_PATH overrides the search (a distro Chromium, say).
+ * Inside the Docker image (FACET_IMAGE=1) the system Chromium cannot use
  * its sandbox as a non-root user, and /dev/shm is small. */
 function containerLaunchArgs() {
-  return process.env.DINGCARD_IMAGE === '1'
+  return process.env.FACET_IMAGE === '1'
     ? ['--no-sandbox', '--disable-dev-shm-usage']
     : []
 }
 
 async function launchBrowser() {
-  const chromePath = process.env.DINGCARD_CHROME_PATH?.trim()
+  const chromePath = process.env.FACET_CHROME_PATH?.trim()
   if (chromePath) {
     try {
       return await chromium.launch({ executablePath: chromePath, headless: true, args: containerLaunchArgs() })
     } catch (error) {
       const reason = error instanceof Error ? error.message : String(error)
-      console.error(`[dingcard-mcp] DINGCARD_CHROME_PATH=${chromePath} 启动失败（${reason}），回退系统 Chrome`)
+      console.error(`[facet-mcp] FACET_CHROME_PATH=${chromePath} 启动失败（${reason}），回退系统 Chrome`)
     }
   }
   try {
     return await chromium.launch({ channel: 'chrome', headless: true, args: containerLaunchArgs() })
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error)
-    console.error(`[dingcard-mcp] 系统 Chrome 不可用（${reason}），尝试默认 Chromium`)
+    console.error(`[facet-mcp] 系统 Chrome 不可用（${reason}），尝试默认 Chromium`)
     try {
       return await chromium.launch({ headless: true, args: containerLaunchArgs() })
     } catch {
       throw new Error(
         '无可用浏览器：渲染需要系统安装的 Google Chrome（推荐），'
-        + '或设 DINGCARD_CHROME_PATH 指向浏览器（如 /usr/bin/chromium），'
+        + '或设 FACET_CHROME_PATH 指向浏览器（如 /usr/bin/chromium），'
         + '或另行执行 npx playwright install chromium 后重试。'
         + `（Chrome 启动失败原因：${reason}）`,
       )
@@ -224,8 +224,8 @@ function dataUrlToBuffer(dataUrl: string): Buffer {
 }
 
 function sanitizeBaseName(value: string | undefined): string {
-  const cleaned = (value ?? 'dingcard').replace(/[^A-Za-z0-9._-]/g, '-')
-  return cleaned.length > 0 ? cleaned : 'dingcard'
+  const cleaned = (value ?? 'facet').replace(/[^A-Za-z0-9._-]/g, '-')
+  return cleaned.length > 0 ? cleaned : 'facet'
 }
 
 interface RenderPageSlide {
@@ -319,7 +319,7 @@ async function runInBrowser(payload: RenderPayload, port: number): Promise<PageR
       // globalThis so this Node module needs no DOM type library.
       await page.addInitScript(
         (init: RenderPayload) => {
-          ;(globalThis as unknown as Record<string, unknown>).__DINGCARD_RENDER__ = init
+          ;(globalThis as unknown as Record<string, unknown>).__FACET_RENDER__ = init
         },
         payload,
       )
@@ -328,13 +328,13 @@ async function runInBrowser(payload: RenderPayload, port: number): Promise<PageR
       await page.goto(`http://127.0.0.1:${port}/render.html`, { waitUntil: 'load', timeout: RENDER_TIMEOUT_MS })
       await page.waitForFunction(
         () =>
-          (globalThis as unknown as Record<string, unknown>).__DINGCARD_RENDER_RESULT__
+          (globalThis as unknown as Record<string, unknown>).__FACET_RENDER_RESULT__
             !== undefined,
         undefined,
         { timeout: RENDER_TIMEOUT_MS },
       )
       const raw = (await page.evaluate(
-        () => (globalThis as unknown as Record<string, unknown>).__DINGCARD_RENDER_RESULT__,
+        () => (globalThis as unknown as Record<string, unknown>).__FACET_RENDER_RESULT__,
       )) as PageResult
       if (!raw || raw.ok !== true) throw new Error(raw?.error ?? '渲染页未返回结果')
       const fallback = fonts.fallback(payloadFontStacks(payload))

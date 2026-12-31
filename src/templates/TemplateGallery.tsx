@@ -289,7 +289,7 @@ export function TemplateGallery({ open, workspace, hasCurrentContent, currentIsS
       >
         <header className='template-dialog-head'>
           <div>
-            <p className='template-kicker'>DINGCARD / TEMPLATE LIBRARY</p>
+            <p className='template-kicker'>FACET / TEMPLATE LIBRARY</p>
             <h2 id='template-gallery-title'>{t('从一套成品开始')}</h2>
             <p className='template-dialog-subtitle'>{t('样式和内容都可以继续改，先选一套接近你想法的。')}</p>
           </div>

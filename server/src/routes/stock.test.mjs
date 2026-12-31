@@ -19,7 +19,7 @@ const BASE_CONFIG = {
   pexelsKey: '',
   imageLeaseMs: 5_000,
   uploadsPublicPath: '/uploads',
-  uploadsDir: '/tmp/dingcard-stock-test-uploads',
+  uploadsDir: '/tmp/facet-stock-test-uploads',
   maxUploadBytes: 1_000,
   userQuotaBytes: 1_000,
 }

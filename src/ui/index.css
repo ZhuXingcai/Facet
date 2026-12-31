@@ -1,4 +1,4 @@
-/* 叮卡 UI entry.
+/* 琢面 UI entry.
    styles.css stays the structural base (layout, freeform internals, the exported
    card) and sits in the lower `legacy` layer; the design system lives in `ui`
    and wins regardless of selector specificity. */

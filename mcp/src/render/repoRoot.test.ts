@@ -5,7 +5,7 @@ import { afterAll, describe, expect, it } from 'vitest'
 import { repoRootFrom } from './renderer'
 
 describe('repoRootFrom', () => {
-  const checkout = mkdtempSync(path.join(tmpdir(), 'dingcard-checkout-'))
+  const checkout = mkdtempSync(path.join(tmpdir(), 'facet-checkout-'))
   writeFileSync(path.join(checkout, 'package.json'), '{}')
   mkdirSync(path.join(checkout, 'mcp', 'dist'), { recursive: true })
   writeFileSync(path.join(checkout, 'mcp', 'package.json'), '{}')
@@ -16,8 +16,8 @@ describe('repoRootFrom', () => {
   })
 
   it('does not climb out of node_modules into a checkout around an installed package', () => {
-    // Glama clones the repository into /app and installs dingcard-mcp inside it.
-    const installed = path.join(checkout, '.dingcard-mcp', 'node_modules', 'dingcard-mcp', 'dist')
+    // Glama clones the repository into /app and installs facet-mcp inside it.
+    const installed = path.join(checkout, '.facet-mcp', 'node_modules', 'facet-mcp', 'dist')
     mkdirSync(installed, { recursive: true })
     expect(repoRootFrom(installed)).toBeNull()
   })

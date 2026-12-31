@@ -26,7 +26,7 @@ function seedDocument(): FreeformDocument {
             height: 200,
             rotation: 0,
             scale: 1,
-            text: '你好，叮卡',
+            text: '你好，琢面',
             fontSize: 64,
             fontFamily: 'PingFang SC',
             textFill: { type: 'solid', color: '#18181b' },
@@ -471,7 +471,7 @@ describe('inspectDocument', () => {
 
     const title = slide.nodes[0]
     expect(title.type).toBe('text')
-    expect(title.text).toBe('你好，叮卡')
+    expect(title.text).toBe('你好，琢面')
     expect(title.fontSize).toBe(64)
 
     const group = slide.nodes[1]
@@ -1225,7 +1225,7 @@ describe('applyActions', () => {
       height: 240,
       rotation: 0,
       scale: 1,
-      payload: 'https://dingcard.app',
+      payload: 'https://facet.app',
       dark: '#18181b',
       light: '#ffffff',
     })
@@ -1470,7 +1470,7 @@ describe('applyActions', () => {
 
   test('applies the deck-wide find-replace action', () => {
     const result = applyActions(seedDocument(), [
-      { type: 'document/find-replace', find: '你好，叮卡', replace: '你好，世界' },
+      { type: 'document/find-replace', find: '你好，琢面', replace: '你好，世界' },
       // An empty find changes nothing.
       { type: 'document/find-replace', find: '', replace: 'x' },
       // Nor does a word the deck doesn't have — and the reason says so.

@@ -3,7 +3,7 @@ import { useLang, useT } from '../i18n'
 import { CheckIcon, CopyIcon } from '../ui/icons'
 import { AI_CLIENTS, MCP_GUIDE_URL, MCP_GUIDE_URL_EN, normalizeAiClientId, type AiClient, type AiClientId } from './aiClients'
 
-const CLIENT_KEY = 'dingcard.connect-client.v1'
+const CLIENT_KEY = 'facet.connect-client.v1'
 
 function readClient(): AiClientId {
   try {
@@ -24,7 +24,7 @@ function writeClient(id: AiClientId) {
 }
 
 /**
- * 接入 AI：how each MCP client starts dingcard-mcp from npm, one tab per
+ * 接入 AI：how each MCP client starts facet-mcp from npm, one tab per
  * client, copied in one click. The last client picked opens next time.
  */
 export function ConnectAiDialog({ onClose }: { onClose: () => void }) {

@@ -5,7 +5,7 @@
 // came out in a system font without a word said. These routes answer the
 // page's font requests from a disk cache, fetch the rest through the browser
 // itself (so its proxy settings hold) within a time limit, can take the
-// stylesheet from another source (DINGCARD_FONTS_URL), and report the faces
+// stylesheet from another source (FACET_FONTS_URL), and report the faces
 // a render went without.
 
 import { createHash } from 'node:crypto'
@@ -23,17 +23,17 @@ export const FONT_FETCH_TIMEOUT_MS = 10_000
 /** A cached stylesheet is used as it is for this long, then fetched again (and kept if that fails). */
 export const STYLESHEET_FRESH_MS = 30 * 24 * 60 * 60_000
 
-/** Where fonts are kept between renders: DINGCARD_FONT_CACHE_DIR, else <XDG_CACHE_HOME or ~/.cache>/dingcard/fonts. */
+/** Where fonts are kept between renders: FACET_FONT_CACHE_DIR, else <XDG_CACHE_HOME or ~/.cache>/facet/fonts. */
 export function fontCacheDir(env: NodeJS.ProcessEnv = process.env): string {
-  const configured = env.DINGCARD_FONT_CACHE_DIR?.trim()
+  const configured = env.FACET_FONT_CACHE_DIR?.trim()
   if (configured) return path.resolve(configured)
   const base = env.XDG_CACHE_HOME?.trim() || path.join(os.homedir(), '.cache')
-  return path.join(base, 'dingcard', 'fonts')
+  return path.join(base, 'facet', 'fonts')
 }
 
-/** DINGCARD_FONTS_URL: the address that stands in for https://fonts.googleapis.com (say https://fonts.googleapis.cn). */
+/** FACET_FONTS_URL: the address that stands in for https://fonts.googleapis.com (say https://fonts.googleapis.cn). */
 export function fontsSource(env: NodeJS.ProcessEnv = process.env): string | null {
-  const value = env.DINGCARD_FONTS_URL?.trim()
+  const value = env.FACET_FONTS_URL?.trim()
   if (!value) return null
   let url: URL | null = null
   try {
@@ -42,7 +42,7 @@ export function fontsSource(env: NodeJS.ProcessEnv = process.env): string | null
     url = null
   }
   if (!url || (url.protocol !== 'https:' && url.protocol !== 'http:')) {
-    throw new Error(`DINGCARD_FONTS_URL=${value} 不是网址；它替代 https://fonts.googleapis.com，例如 https://fonts.googleapis.cn`)
+    throw new Error(`FACET_FONTS_URL=${value} 不是网址；它替代 https://fonts.googleapis.com，例如 https://fonts.googleapis.cn`)
   }
   return url.origin + url.pathname.replace(/\/+$/, '')
 }
@@ -305,7 +305,7 @@ export class WebFontRoutes {
     const which = list.length > 0 ? `网页字体 ${list.join('、')} ` : '用到的网页字体'
     return {
       families: list,
-      note: `${which}这次没加载到（连不上字体源或超过 ${this.timeoutMs / 1000} 秒），换成了系统字体，排版和出图会和编辑器里不一样。网络恢复后再调用一次就会用回来，下载过的字体存在本机，之后不再联网；连不上 Google Fonts 时，可以设环境变量 DINGCARD_FONTS_URL 换一个字体源，见 docs/mcp.md「环境与配置」。`,
+      note: `${which}这次没加载到（连不上字体源或超过 ${this.timeoutMs / 1000} 秒），换成了系统字体，排版和出图会和编辑器里不一样。网络恢复后再调用一次就会用回来，下载过的字体存在本机，之后不再联网；连不上 Google Fonts 时，可以设环境变量 FACET_FONTS_URL 换一个字体源，见 docs/mcp.md「环境与配置」。`,
     }
   }
 }

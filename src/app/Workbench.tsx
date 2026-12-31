@@ -83,7 +83,7 @@ const SYSTEM_NAME: Record<WorkspaceMode, string> = {
   'freeform-slide': '自由编辑',
 }
 
-const COLLAPSED_KEY = 'dingcard.sidebar-collapsed.v1'
+const COLLAPSED_KEY = 'facet.sidebar-collapsed.v1'
 
 function readCollapsed(): boolean {
   try {
@@ -350,7 +350,7 @@ export function Workbench({
       <aside className="wb-side" aria-label={t('主导航')}>
         <div className="wb-brand">
           <img src={logoUrl} alt="" width="28" height="28" />
-          <span className="wb-brand-name">{t('叮卡')}</span>
+          <span className="wb-brand-name">{t('琢面')}</span>
           <button
             className="icon-btn wb-collapse"
             type="button"

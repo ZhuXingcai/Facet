@@ -8,7 +8,7 @@ import { readFile } from 'node:fs/promises'
  */
 export async function startWithSettingsPanelOpen(page: Page) {
   await page.addInitScript(() => {
-    const key = 'slicer.freeform.prefs.v1'
+    const key = 'facet.freeform.prefs.v1'
     try {
       const current = JSON.parse(localStorage.getItem(key) ?? '{}') as Record<string, unknown>
       if (typeof current.panelOpen !== 'boolean') {
@@ -943,7 +943,7 @@ export async function openExportMenu(page: import('@playwright/test').Page) {
 
 /** The signed-in user's id in the local store. */
 export async function currentUserId(page: import('@playwright/test').Page): Promise<string> {
-  const id = await page.evaluate(() => localStorage.getItem('slicer.session.v1'))
+  const id = await page.evaluate(() => localStorage.getItem('facet.session.v1'))
   if (!id) throw new Error('no signed-in user')
   return id
 }
@@ -952,7 +952,7 @@ export async function currentUserId(page: import('@playwright/test').Page): Prom
 export async function openStoredDrafts(page: import('@playwright/test').Page, drafts: unknown[]) {
   const userId = await currentUserId(page)
   await page.evaluate(([key, value]) => localStorage.setItem(key, value), [
-    `slicer.drafts.${userId}`,
+    `facet.drafts.${userId}`,
     JSON.stringify(drafts),
   ])
   const first = drafts[0] as { id: string }

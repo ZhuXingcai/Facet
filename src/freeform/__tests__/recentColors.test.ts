@@ -65,9 +65,9 @@ describe('freeform recent colors', () => {
   })
 
   it('drops a corrupt store payload to an empty list', () => {
-    localStorage.setItem('slicer.recent-colors.v1', '{{{')
+    localStorage.setItem('facet.recent-colors.v1', '{{{')
     expect(loadRecentColors()).toEqual([])
-    localStorage.setItem('slicer.recent-colors.v1', '"just a string"')
+    localStorage.setItem('facet.recent-colors.v1', '"just a string"')
     expect(loadRecentColors()).toEqual([])
   })
 })

@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react'
 
 export type Mode = 'light' | 'dark'
 
-const KEY = 'slicer.mode.v1'
+const KEY = 'facet.mode.v1'
 
 // Shared across toggles so a rapid re-toggle resets the cleanup timer rather
 // than leaving a stale one to strip the anim class mid-transition.

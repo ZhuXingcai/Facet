@@ -1,6 +1,6 @@
-# 叮卡 · 后端接入方案
+# 琢面 · 后端接入方案
 
-> 当前源码版本：前端 `0.64.0`，后端 `0.3.0`；当前已发布的 GHCR 镜像为 `0.63.0`。后端自动化测试可从仓库根目录运行 `npm run test:server`（等价于 `npm --prefix server test`，覆盖数据库迁移、图片引用扫描、租约回收与用户级资源锁）；端到端冒烟运行 `node server/smoke-test.mjs`。
+> 当前源码版本：前端 `0.65.0`，后端 `0.3.0`；当前已发布的 GHCR 镜像为 `0.63.0`。后端自动化测试可从仓库根目录运行 `npm run test:server`（等价于 `npm --prefix server test`，覆盖数据库迁移、图片引用扫描、租约回收与用户级资源锁）；端到端冒烟运行 `node server/smoke-test.mjs`。
 
 把当前"纯浏览器存储"改造成真实后端,实现跨设备同步与真实账号。
 
@@ -23,7 +23,7 @@
 |---|---|---|
 | 账号/密码/登录态 | `localStorage`,SHA-256(非加盐) | `src/storage/local.ts` 包装 `src/auth.ts` |
 | 草稿 | `localStorage`,按 userId 分区 | `src/storage/local.ts` 包装 `src/drafts.ts` |
-| 草稿内图片 | 编辑时可用会话级 `img:` 引用；保存时大于 4 KB 的图片存进 IndexedDB（`dingcard.pictures`，按内容哈希去重），草稿里只记 `picture:<key>`，读取时还原成 Data URL；IndexedDB 不可用时照旧内嵌 | `src/storage/local.ts` + `src/storage/localPictures.ts` |
+| 草稿内图片 | 编辑时可用会话级 `img:` 引用；保存时大于 4 KB 的图片存进 IndexedDB（`facet.pictures`，按内容哈希去重），草稿里只记 `picture:<key>`，读取时还原成 Data URL；IndexedDB 不可用时照旧内嵌 | `src/storage/local.ts` + `src/storage/localPictures.ts` |
 | 会话图片缓存 | `sessionStorage` | `src/storage/local.ts` 包装 `src/imageStore.ts` |
 
 `src/storage/types.ts` 定义统一异步契约，UI 只依赖 `store`。LocalStore 包装 `auth.ts` / `drafts.ts` / `imageStore.ts`，RemoteStore 通过 HTTP 调后端；切换模式不会自动把已有 localStorage 草稿或图片上传到服务器，需要用户显式导入。
@@ -213,7 +213,7 @@ DELETE /api/assets/:id    → { ok: true }
 - 上传仍走 `POST /api/images`；素材只是给用户自己的一张托管图片起名并登记。`url` 与 retain 的同源规则一致（根路径、同公开 origin 的绝对 URL 或协议相对 URL），外部 origin 与 data URL 返回 400。
 - 名称去掉首尾空白、合并空白、最多 60 个字符，空名返回 400；宽高必须是 1~20000 的整数，否则 400；图片不存在或不属于当前用户返回 409 + `ASSET_IMAGE_MISSING`；重命名不存在或不属于自己的素材返回 404。
 - GC 把素材的 `image_path` 和草稿里的托管 URL 同样视为引用：素材还在，图片就不回收。删除素材在同一把用户资源锁内触发 GC；仍被草稿引用、或租约未到期的图片继续保留，所以删除素材不会让已经用上它的项目丢图。
-- 本地模式没有这组接口：LocalStore 把素材存在浏览器 IndexedDB（`dingcard.assets`），插入项目时复制一份进文档，删除素材同样不影响项目。
+- 本地模式没有这组接口：LocalStore 把素材存在浏览器 IndexedDB（`facet.assets`），插入项目时复制一份进文档，删除素材同样不影响项目。
 
 ### 分享链接
 ```
@@ -235,9 +235,9 @@ GET    /share/:token      → 公开 HTML 页(无需登录)
 POST   /api/decks   { document, mode?, title?, expiresInHours? }  →  { images: string[], share: Share }
 ```
 - 一步到位的 agent 接口：把文档 JSON 直接 POST 进来，服务端用与编辑器导出、MCP 渲染同一条无头管线逐页渲染成 PNG，按 `POST /api/images` 的同一套规则落盘（配额、租约、GC 保护），再建好分享，返回图片路径和 `Share`。调用方不需要浏览器。
-- `document` 两种都收：自由画布文档（MCP `create_document_*` 生成的那种，v1–v45，带非空 `slides`，最多 50 页）或 Markdown 卡片信封（Markdown 工作台 / `render_markdown` 用的那种，`source` + `platformId`）。按形状区分；`mode: 'markdown-card'` / `'freeform-slide'` 可明说，与形状矛盾返回 400。`title` 缺省「叮卡分享」，`expiresInHours` 同分享（1–720，缺省 24）。请求体上限 8 MB。
+- `document` 两种都收：自由画布文档（MCP `create_document_*` 生成的那种，v1–v45，带非空 `slides`，最多 50 页）或 Markdown 卡片信封（Markdown 工作台 / `render_markdown` 用的那种，`source` + `platformId`）。按形状区分；`mode: 'markdown-card'` / `'freeform-slide'` 可明说，与形状矛盾返回 400。`title` 缺省「琢面分享」，`expiresInHours` 同分享（1–720，缺省 24）。请求体上限 8 MB。
 - 渲染需要服务端所在机器有 Chrome/Chromium（Docker 镜像内置 Chromium 与 CJK 字体）；没有可用浏览器或渲染失败返回 503 + `DECK_RENDER_FAILED`（信息里带原因）。渲染逐个排队（每进程同时一个浏览器），图片配额不足返回 413 + `IMAGE_QUOTA_EXCEEDED`。
-- 渲染库是 `mcp` 包构建出的 `mcp/dist/render.mjs`（`DINGCARD_DIST_DIR` 指向前端 dist；`DINGCARD_CHROME_PATH` 可指定浏览器路径），服务端路由第一次用到时才懒加载。
+- 渲染库是 `mcp` 包构建出的 `mcp/dist/render.mjs`（`FACET_DIST_DIR` 指向前端 dist；`FACET_CHROME_PATH` 可指定浏览器路径），服务端路由第一次用到时才懒加载。
 
 ### API 令牌（给程序的钥匙）
 ```
@@ -248,7 +248,7 @@ DELETE /api/tokens/:id  →  { ok: true }
 - 令牌是给程序（AI 客户端、脚本）用的凭证：请求带 `Authorization: Bearer dc_…` 就代表账号，不需要登录会话。值是 256 位随机数，只在创建响应里出现一次，库里只存 SHA-256 哈希；最多同时保留 10 个有效令牌（超出 409 + `TOKEN_LIMIT_EXCEEDED`）。
 - `scopes` 是 `decks`、`shares`、`drafts`、`assets`、`images` 的非空子集：令牌只能调自己权限覆盖的接口（缺权限 403 + `TOKEN_SCOPE_DENIED`），浏览器登录会话（JWT）是用户本人、不受限。
 - 令牌不能管理令牌（403 + `TOKEN_MANAGEMENT_DENIED`）：否则一个令牌可以给自己扩权。撤销立即生效，之后用它请求返回 401；`lastUsedAt` 按分钟粒度更新。
-- MCP 配 `DINGCARD_SERVER_TOKEN`（代替账号密码）即用令牌调用以上全部接口；`share_document` 需要 `images` + `shares` 权限。
+- MCP 配 `FACET_SERVER_TOKEN`（代替账号密码）即用令牌调用以上全部接口；`share_document` 需要 `images` + `shares` 权限。
 
 ### 状态码约定
 
@@ -333,7 +333,7 @@ Markdown 粘贴图片、自由编辑普通图片和形状图片填充都统一�
 
 | 键 | 说明 | 默认 |
 |---|---|---|
-| `DINGCARD_VERSION` | GHCR 发布镜像版本 | 0.15.0 |
+| `FACET_VERSION` | GHCR 发布镜像版本 | 0.15.0 |
 | `JWT_SECRET` | **必填**,JWT 签名密钥,强随机 | 无(缺失则拒绝启动) |
 | `WEB_PORT` | 宿主机到 `app:3000` 的端口映射 | 8080 |
 | `JWT_EXPIRY` | 登录有效期 | 7d |
@@ -369,7 +369,7 @@ Markdown 粘贴图片、自由编辑普通图片和形状图片填充都统一�
 
 ### 6.7 运营看板
 
-自部署实例没有角色系统；运营者就是持有 `DINGCARD_ADMIN_TOKEN` 的人。设置该环境变量后注册两个路由（不设置则完全不注册）：`GET /admin` 是一个自带样式的极简页面（noindex，输入令牌就地取数），`GET /api/admin/stats` 返回实例总览——用户数、作品数（按 markdown-card / freeform-slide 分）、图片数与占用字节、素材数、分享链接总数与未过期数、启用中的 API 令牌数。令牌用常数时间比较，错误返回 401，不出现在任何响应或日志里；所有数字直接来自 SQL COUNT，不带任何用户内容。
+自部署实例没有角色系统；运营者就是持有 `FACET_ADMIN_TOKEN` 的人。设置该环境变量后注册两个路由（不设置则完全不注册）：`GET /admin` 是一个自带样式的极简页面（noindex，输入令牌就地取数），`GET /api/admin/stats` 返回实例总览——用户数、作品数（按 markdown-card / freeform-slide 分）、图片数与占用字节、素材数、分享链接总数与未过期数、启用中的 API 令牌数。令牌用常数时间比较，错误返回 401，不出现在任何响应或日志里；所有数字直接来自 SQL COUNT，不带任何用户内容。
 
 ---
 
@@ -532,7 +532,7 @@ UI 层只 import `store`,对两种模式无感。这正是之前"抽 StorageAdap
 
 - [x] **密钥不进仓库**:`JWT_SECRET`、邮件 API Key 等全走环境变量;提供 `server/.env.example` 模板(只有键名,无值)
 - [ ] **`.superpowers/`**:确认目录内无不宜公开内容(设计稿注明"不属于产品源代码"),按需加进 `.gitignore` 或清理
-- [x] **LICENSE**:采用 MIT License，Copyright (c) 2026 lottshin
+- [x] **LICENSE**:采用 MIT License，Copyright (c) 2026 ZhuXingcai
 - [x] **README**:说明两种模式;本地模式一键跑,服务器模式指向部署文档(本文)
 - [x] **示例配置**:根 `.env.example` 写明 `VITE_API_BASE`（留空 = 本地模式）；Docker Compose 构建仍固定使用同源 `/`。
 

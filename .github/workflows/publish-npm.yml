@@ -8,7 +8,7 @@ on:
 permissions:
   contents: read
 
-# The tag stages dingcard-mcp on npm through trusted publishing (OIDC, no
+# The tag stages facet-mcp on npm through trusted publishing (OIDC, no
 # token). A staged version stays private until a maintainer approves it with
 # 2FA: `npm stage approve <stage-id>` or the Staged Packages tab on npmjs.com.
 jobs:
@@ -35,7 +35,7 @@ jobs:
           set -euo pipefail
           VERSION="$(node -p "require('./mcp/package.json').version")"
           if [[ "$TAG" != "v$VERSION" ]]; then
-            echo "Tag $TAG does not match dingcard-mcp $VERSION" >&2
+            echo "Tag $TAG does not match facet-mcp $VERSION" >&2
             exit 1
           fi
       - run: npm ci

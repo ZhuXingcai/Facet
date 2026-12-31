@@ -40,7 +40,7 @@ function storageError(error: unknown): Error {
   return error instanceof Error ? error : new Error('素材库读写失败，请稍后重试')
 }
 
-export function createIndexedDbAssetBackend(name = 'dingcard.assets'): AssetBackend {
+export function createIndexedDbAssetBackend(name = 'facet.assets'): AssetBackend {
   let opening: Promise<IDBDatabase> | null = null
 
   function open(): Promise<IDBDatabase> {

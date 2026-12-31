@@ -36,7 +36,7 @@ describe('readLastSession', () => {
   })
 
   it('returns the default session for an empty user id', () => {
-    stubStorage({ 'slicer.last-session.user-1': JSON.stringify({ mode: 'freeform-slide' }) })
+    stubStorage({ 'facet.last-session.user-1': JSON.stringify({ mode: 'freeform-slide' }) })
     expect(readLastSession('')).toEqual({
       mode: 'markdown-card',
       markdownDraftId: null,
@@ -61,13 +61,13 @@ describe('readLastSession', () => {
   })
 
   it('falls back to defaults on corrupted JSON', () => {
-    stubStorage({ 'slicer.last-session.user-1': '{not json' })
+    stubStorage({ 'facet.last-session.user-1': '{not json' })
     expect(readLastSession('user-1').mode).toBe('markdown-card')
   })
 
   it('drops invalid fields instead of trusting them', () => {
     stubStorage({
-      'slicer.last-session.user-1': JSON.stringify({
+      'facet.last-session.user-1': JSON.stringify({
         mode: 'something-else',
         markdownDraftId: 42,
         freeformDraftId: ['draft-a'],
@@ -111,7 +111,7 @@ describe('updateLastSession', () => {
 
   it('ignores writes for an empty user id', () => {
     updateLastSession('', { mode: 'freeform-slide' })
-    expect(localStorage.getItem('slicer.last-session.')).toBeNull()
+    expect(localStorage.getItem('facet.last-session.')).toBeNull()
   })
 
   it('silently gives up when storage throws on write', () => {

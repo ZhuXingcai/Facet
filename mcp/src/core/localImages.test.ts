@@ -11,7 +11,7 @@ const DATA_URL = `data:image/png;base64,${PNG.toString('base64')}`
 
 describe('embedLocalHtmlImages', () => {
   test('embeds pictures named in attributes, CSS and local stylesheets, and leaves the rest alone', async () => {
-    const dir = mkdtempSync(path.join(tmpdir(), 'dingcard-html-'))
+    const dir = mkdtempSync(path.join(tmpdir(), 'facet-html-'))
     mkdirSync(path.join(dir, 'css'))
     writeFileSync(path.join(dir, 'photo.png'), PNG)
     writeFileSync(path.join(dir, 'css', 'dot.png'), PNG)

@@ -42,8 +42,8 @@ test('autosave and export reject a transient live pointer snapshot', async ({ pa
   await page.getByTestId('freeform-element').first().click()
   await expect(page.getByTestId('freeform-selection-move')).toHaveCount(1)
   const storedShape = () => page.evaluate(() => {
-    const userId = localStorage.getItem('slicer.session.v1')
-    const drafts = JSON.parse(localStorage.getItem(`slicer.drafts.${userId}`) ?? '[]') as Array<{
+    const userId = localStorage.getItem('facet.session.v1')
+    const drafts = JSON.parse(localStorage.getItem(`facet.drafts.${userId}`) ?? '[]') as Array<{
       document: { slides: Array<{ nodes: Array<{ x: number; y: number }> }> }
     }>
     const node = drafts[0]?.document.slides[0]?.nodes[0]
@@ -262,8 +262,8 @@ test('layer tree reports structural read-only state for a group with locked desc
 test('opening another project cannot be rolled back by an old pointer cancellation', async ({ page }) => {
   await openNestedV3Draft(page, `group-live-open-${Date.now()}`, false, groupingDraft)
   await page.evaluate(() => {
-    const userId = localStorage.getItem('slicer.session.v1')
-    const key = `slicer.drafts.${userId}`
+    const userId = localStorage.getItem('facet.session.v1')
+    const key = `facet.drafts.${userId}`
     const drafts = JSON.parse(localStorage.getItem(key) ?? '[]')
     const other = structuredClone(drafts[0])
     other.id = 'group-live-other'

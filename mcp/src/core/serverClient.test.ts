@@ -25,23 +25,23 @@ function textBody(init: RequestInit | undefined): string {
 }
 
 describe('serverClientFromEnv', () => {
-  test('returns null without DINGCARD_SERVER_URL', () => {
+  test('returns null without FACET_SERVER_URL', () => {
     expect(serverClientFromEnv({})).toBeNull()
-    expect(serverClientFromEnv({ DINGCARD_SERVER_URL: '   ' })).toBeNull()
+    expect(serverClientFromEnv({ FACET_SERVER_URL: '   ' })).toBeNull()
   })
 
   test('builds a client from the environment', () => {
     expect(serverClientFromEnv({
-      DINGCARD_SERVER_URL: 'https://cards.example.com/',
-      DINGCARD_SERVER_USERNAME: 'a',
-      DINGCARD_SERVER_PASSWORD: 'b',
+      FACET_SERVER_URL: 'https://cards.example.com/',
+      FACET_SERVER_USERNAME: 'a',
+      FACET_SERVER_PASSWORD: 'b',
     })).not.toBeNull()
   })
 
-  test('accepts DINGCARD_SERVER_TOKEN alongside the account variables', () => {
+  test('accepts FACET_SERVER_TOKEN alongside the account variables', () => {
     expect(serverClientFromEnv({
-      DINGCARD_SERVER_URL: 'https://cards.example.com',
-      DINGCARD_SERVER_TOKEN: 'dc_an-api-token',
+      FACET_SERVER_URL: 'https://cards.example.com',
+      FACET_SERVER_TOKEN: 'dc_an-api-token',
     })).not.toBeNull()
   })
 })
@@ -136,7 +136,7 @@ describe('createServerClient', () => {
     const { fetchImpl } = fakeFetch([])
     const client = createServerClient({ serverUrl: 'https://cards.example.com', fetchImpl: fetchImpl as unknown as typeof fetch })
 
-    await expect(client.listShares()).rejects.toThrow('DINGCARD_SERVER_USERNAME')
+    await expect(client.listShares()).rejects.toThrow('FACET_SERVER_USERNAME')
   })
 
   test('revoking treats 404 as done and surfaces other failures', async () => {
@@ -248,7 +248,7 @@ describe('createServerClient', () => {
     ])
     const client = createServerClient({ serverUrl: 'https://cards.example.com', apiToken: 'dc_revoked', fetchImpl: fetchImpl as unknown as typeof fetch })
 
-    await expect(client.listShares()).rejects.toThrow('DINGCARD_SERVER_TOKEN')
+    await expect(client.listShares()).rejects.toThrow('FACET_SERVER_TOKEN')
     // No login attempt followed the 401: the token is all this client has.
     expect(calls).toHaveLength(1)
   })

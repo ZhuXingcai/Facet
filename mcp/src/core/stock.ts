@@ -4,7 +4,7 @@
 // keyless Openverse otherwise (CC0 only, so anything made with the results is
 // safe to publish).
 
-import type { DingcardServer } from './serverClient'
+import type { FacetServer } from './serverClient'
 
 export interface StockImageHit {
   id: string
@@ -62,7 +62,7 @@ export async function searchStockImages(
   options: {
     page?: unknown
     source?: unknown
-    server: DingcardServer | null
+    server: FacetServer | null
     fetchImpl?: typeof fetch
   },
 ): Promise<StockSearch> {
@@ -121,7 +121,7 @@ export async function searchStockImages(
   try {
     const response = await fetchWithTimeout(`https://api.openverse.org/v1/images/?${params.toString()}`, fetchImpl, SEARCH_TIMEOUT_MS)
     if (!response.ok) {
-      return { ok: false, error: `Openverse 搜索失败（HTTP ${response.status}）：稍后再试，或配置 DINGCARD_SERVER_URL 走服务端图库` }
+      return { ok: false, error: `Openverse 搜索失败（HTTP ${response.status}）：稍后再试，或配置 FACET_SERVER_URL 走服务端图库` }
     }
     const data = await response.json() as {
       result_count?: unknown
@@ -151,7 +151,7 @@ export async function searchStockImages(
     }
   } catch (error) {
     if (error instanceof Error && error.name === 'TimeoutError') {
-      return { ok: false, error: 'Openverse 搜索超时：稍后再试，或配置 DINGCARD_SERVER_URL 走服务端图库' }
+      return { ok: false, error: 'Openverse 搜索超时：稍后再试，或配置 FACET_SERVER_URL 走服务端图库' }
     }
     return { ok: false, error: `Openverse 搜索失败：${error instanceof Error ? error.message : String(error)}` }
   }
@@ -168,10 +168,10 @@ export type StockImport =
 export async function importStockImage(
   source: unknown,
   id: unknown,
-  options: { server: DingcardServer | null },
+  options: { server: FacetServer | null },
 ): Promise<StockImport> {
   if (!options.server) {
-    return { ok: false, error: '转存图片需要部署的服务端：设置 DINGCARD_SERVER_URL（和账号）后重启 MCP。没配置时直接用搜索结果里的 url 即可' }
+    return { ok: false, error: '转存图片需要部署的服务端：设置 FACET_SERVER_URL（和账号）后重启 MCP。没配置时直接用搜索结果里的 url 即可' }
   }
   if (typeof source !== 'string' || source.trim() === '' || typeof id !== 'string' || id.trim() === '') {
     return { ok: false, error: 'source 和 id 都要给（来自 search_images 的结果）' }

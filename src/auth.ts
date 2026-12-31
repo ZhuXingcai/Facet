@@ -9,8 +9,8 @@
 // The public surface (register/login/logout/current) is deliberately shaped
 // like an async API so a server implementation can drop in behind it.
 
-const USERS_KEY = 'slicer.users.v1'
-const SESSION_KEY = 'slicer.session.v1'
+const USERS_KEY = 'facet.users.v1'
+const SESSION_KEY = 'facet.session.v1'
 
 import { randomId } from './uid'
 export interface User {

@@ -48,7 +48,7 @@ async function loadRenderModule() {
 
 async function renderDeckWithBrowser(document, kind) {
   const { renderDocument, renderMarkdownDocument } = await loadRenderModule()
-  const tempDir = await fs.mkdtemp(path.join(tmpdir(), 'dingcard-deck-'))
+  const tempDir = await fs.mkdtemp(path.join(tmpdir(), 'facet-deck-'))
   try {
     const rendered = kind === 'markdown'
       ? await renderMarkdownDocument(document, { outputDir: tempDir })
@@ -129,7 +129,7 @@ export default async function deckRoutes(fastify, options = {}) {
         return reply.code(400).send({ error: 'Markdown 文档的 source 不能为空' })
       }
     }
-    const title = (typeof body.title === 'string' ? shareTitle(body.title) : null) ?? '叮卡分享'
+    const title = (typeof body.title === 'string' ? shareTitle(body.title) : null) ?? '琢面分享'
     const hours = expiresInHours(body.expiresInHours)
     if (!hours) {
       return reply.code(400).send({ error: '有效期必须是 1–720 之间的整数小时' })

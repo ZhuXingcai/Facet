@@ -1,5 +1,5 @@
 // Six gallery-grade showstopper ("镇场子") 9:16 posters built purely from
-// DingCard v44 vector layers (custom cubic-Bézier SVG paths, Risograph
+// Facet v44 vector layers (custom cubic-Bézier SVG paths, Risograph
 // multiply overprints, radial-gradient eclipses, Op-Art kinetic waves,
 // architectural colonnades, Song-Dynasty ink ridges, and chromatic screen
 // refraction). Zero raster images; every layer stays live in the editor.
@@ -653,7 +653,7 @@ export function createKineticTypeDocument(): FreeformDocument {
     textNode('开幕对谈与工作坊\n早鸟票 ¥60', 720, 1590, 292, 96, { name: '信息三', fontSize: 28, fontWeight: 'bold', lineHeight: 1.45, textFill: solid('#111216') }),
 
     lineNode(68, 1764, 944, '#111216', 3, { name: '底粗线' }),
-    textNode('INTERNATIONAL TYPOGRAPHIC EXHIBITION · DINGCARD PRESS', 68, 1794, 944, 40, {
+    textNode('INTERNATIONAL TYPOGRAPHIC EXHIBITION · FACET PRESS', 68, 1794, 944, 40, {
       name: '品牌',
       fontSize: 21,
       fontWeight: 'bold',

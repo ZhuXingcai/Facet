@@ -54,7 +54,7 @@ test('fills a shape with an image', async ({ page }) => {
 
 test('PowerPoint crop shows the full source around the crop frame', async ({ page }) => {
   await page.goto('/#/edit')
-  await page.evaluate(() => localStorage.setItem('slicer.mode.v1', 'light'))
+  await page.evaluate(() => localStorage.setItem('facet.mode.v1', 'light'))
   await page.reload()
   await page.goto('/#/edit/canvas')
   await page.locator('input.freeform-file').first().setInputFiles({

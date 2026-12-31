@@ -14,7 +14,7 @@ import {
 } from '../freeform/imageAssets'
 import type { ApiToken, AssetStore, AuthStore, DraftStore, DraftVersion, ImageStore, Share, ShareStore, StockHit, StockSearchPage, StockSourceInfo, StockSources, StockStore, Storage, TokenStore, TrashedProject } from './types'
 
-const TOKEN_KEY = 'slicer.token.v1'
+const TOKEN_KEY = 'facet.token.v1'
 const invalidationListeners = new Set<() => void>()
 
 let memoryToken: string | null = null

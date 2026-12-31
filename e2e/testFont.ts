@@ -50,7 +50,7 @@ function nameTable(english: string, chinese: string): Buffer {
   return Buffer.concat([head, ...entries, ...strings])
 }
 
-export function makeTestFont(english = 'DingCard Test', chinese = '叮卡测试体'): Buffer {
+export function makeTestFont(english = 'Facet Test', chinese = '琢面测试体'): Buffer {
   const glyph = Buffer.concat([
     u16(1, 100, 0, 900, 700), // one contour, its bounds
     u16(3, 0), // last point, no instructions

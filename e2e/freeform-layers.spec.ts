@@ -213,7 +213,7 @@ test('layers selection resets when another draft opens in the same workspace mou
   await expect(page.getByTestId('freeform-canvas')).toHaveAttribute('data-active-group-path', 'outer')
 
   await page.evaluate(() => {
-    const key = Object.keys(localStorage).find((value) => value.startsWith('slicer.drafts.'))
+    const key = Object.keys(localStorage).find((value) => value.startsWith('facet.drafts.'))
     if (!key) throw new Error('draft storage key missing')
     const drafts = JSON.parse(localStorage.getItem(key) ?? '[]')
     const source = structuredClone(drafts[0])

@@ -1,4 +1,4 @@
-// dingcard-mcp — MCP server exposing DingCard's freeform document model,
+// facet-mcp — MCP server exposing Facet's freeform document model,
 // template registry, reducer, and headless PNG rendering to AI clients.
 //
 // Protocol: stdio. All diagnostics go to stderr; stdout is JSON-RPC only.
@@ -26,7 +26,7 @@ import {
   MAX_PREVIEWS,
   assertNoMissingNodeType,
 } from './guides'
-import { registerDingcardPrompts } from './prompts'
+import { registerFacetPrompts } from './prompts'
 import { composeDeck } from './core/compose'
 import { applyActions, inspectDocument, validateDocument } from './core/document'
 import { DocumentStore, expandPath, resolveDocumentInput, writeDocumentFile, type DocumentInput, type StoredDocument } from './core/documents'
@@ -155,10 +155,10 @@ const pageSchema = z.object({
   }).optional().describe('Optional progress bar/ring'),
 }).meta({ id: 'deckPage' })
 
-/** Build a dingcard MCP server with all tools, resources, and prompts registered. */
-export function createDingcardServer(): McpServer {
+/** Build a facet MCP server with all tools, resources, and prompts registered. */
+export function createFacetServer(): McpServer {
   const server = new McpServer({
-    name: 'dingcard-mcp',
+    name: 'facet-mcp',
     version: packageVersion,
   })
   const documents = new DocumentStore()
@@ -192,7 +192,7 @@ export function createDingcardServer(): McpServer {
 
   server.tool(
     'get_guide',
-    `Read detailed DingCard reference guides by topic before writing complex payloads. Tool descriptions stay brief; complete syntax, node schemas, action specs, HTML import rules, layout check kinds, and export modes live here. Pass section id (omit to list all topics): ${GUIDE_TOPICS}.`,
+    `Read detailed Facet reference guides by topic before writing complex payloads. Tool descriptions stay brief; complete syntax, node schemas, action specs, HTML import rules, layout check kinds, and export modes live here. Pass section id (omit to list all topics): ${GUIDE_TOPICS}.`,
     {
       section: z.enum(GUIDE_IDS).optional().describe('Topic id (e.g. "actions"); omit to list all topics'),
     },
@@ -207,7 +207,7 @@ export function createDingcardServer(): McpServer {
 
   server.tool(
     'list_templates',
-    'Browse built-in DingCard templates and pick templateId values. Returns compact cards by default (id, title, description, kind, format, uses, styles). kind is "deck" (multi-page series for create_document_from_content / outline) or "poster" (single page for create_poster_from_content). Filter with kind, format, or q. After shortlisting, pass ids (up to 12) for capacity, posterCapacity, dimensions, tags, and colors. Details: get_guide("templates").',
+    'Browse built-in Facet templates and pick templateId values. Returns compact cards by default (id, title, description, kind, format, uses, styles). kind is "deck" (multi-page series for create_document_from_content / outline) or "poster" (single page for create_poster_from_content). Filter with kind, format, or q. After shortlisting, pass ids (up to 12) for capacity, posterCapacity, dimensions, tags, and colors. Details: get_guide("templates").',
     {
       kind: z.enum(['deck', 'poster']).optional().describe('Filter by template kind: deck or poster'),
       format: z.string().optional().describe('Case-insensitive format id substring (e.g. "xhs", "a4", "landscape")'),
@@ -278,7 +278,7 @@ export function createDingcardServer(): McpServer {
 
   server.tool(
     'create_document_from_html',
-    `Convert custom HTML/CSS into an editable freeform v${FREEFORM_DOCUMENT_VERSION} DingCard document. Ideal when no template fits: DingCard lays out the HTML in headless Chromium and reads back every block, text box, image, inline SVG, table, and progress bar as native editable nodes (preserving positions, typography, gradients, shadows, blends, and z-order). Returns documentId, slide metadata, conversion notes, and thumbnails. Read get_guide("html-import") before authoring HTML.`,
+    `Convert custom HTML/CSS into an editable freeform v${FREEFORM_DOCUMENT_VERSION} Facet document. Ideal when no template fits: Facet lays out the HTML in headless Chromium and reads back every block, text box, image, inline SVG, table, and progress bar as native editable nodes (preserving positions, typography, gradients, shadows, blends, and z-order). Returns documentId, slide metadata, conversion notes, and thumbnails. Read get_guide("html-import") before authoring HTML.`,
     {
       html: z.string().optional().describe('HTML source (a <style> block and <section> pages suffice)'),
       htmlPath: z.string().optional().describe('Path to an HTML file; relative assets resolve from its directory'),
@@ -409,7 +409,7 @@ export function createDingcardServer(): McpServer {
 
   server.tool(
     'list_assets',
-    'Browse DingCard\'s built-in visual libraries by kind: icons (searchable 24×24 SVG icons with ready-to-insert path node examples), decorations (hand-drawn lines, stickers, labels for add_decorations), styles (palettes & font sets for document/restyle), text_styles (ready-made text effect patches for node/update-style), collages (photo grid groups), and filter_presets (photo filter patches). Omit kind for an overview.',
+    'Browse Facet\'s built-in visual libraries by kind: icons (searchable 24×24 SVG icons with ready-to-insert path node examples), decorations (hand-drawn lines, stickers, labels for add_decorations), styles (palettes & font sets for document/restyle), text_styles (ready-made text effect patches for node/update-style), collages (photo grid groups), and filter_presets (photo filter patches). Omit kind for an overview.',
     {
       kind: z.enum(['icons', 'decorations', 'styles', 'text_styles', 'collages', 'filter_presets']).optional().describe('Asset category; omit for summary'),
       query: z.string().optional().describe('icons/decorations: space-separated Chinese or English keywords'),
@@ -478,7 +478,7 @@ export function createDingcardServer(): McpServer {
 
   server.tool(
     'validate_document',
-    `Strictly validate a freeform v${FREEFORM_DOCUMENT_VERSION} document (v1–v${FREEFORM_DOCUMENT_VERSION - 1} auto-migrate; local image paths embed as data URLs). Stores valid documents and returns documentId; reports exact slide, node, and key errors if invalid. Top-level: { documentVersion: ${FREEFORM_DOCUMENT_VERSION}, slides, activeSlideId }; ${FREEFORM_NODE_TYPES.length} node types (${FREEFORM_NODE_TYPES.join(' / ')}). Full schema: dingcard://schema/freeform or get_guide("document-model").`,
+    `Strictly validate a freeform v${FREEFORM_DOCUMENT_VERSION} document (v1–v${FREEFORM_DOCUMENT_VERSION - 1} auto-migrate; local image paths embed as data URLs). Stores valid documents and returns documentId; reports exact slide, node, and key errors if invalid. Top-level: { documentVersion: ${FREEFORM_DOCUMENT_VERSION}, slides, activeSlideId }; ${FREEFORM_NODE_TYPES.length} node types (${FREEFORM_NODE_TYPES.join(' / ')}). Full schema: facet://schema/freeform or get_guide("document-model").`,
     { ...documentInput, includeDocument },
     async ({ includeDocument: withDocument, ...input }) => {
       const resolved = await documentFor(input)
@@ -501,7 +501,7 @@ export function createDingcardServer(): McpServer {
 
   server.tool(
     'apply_actions',
-    `Apply a batch of FreeformAction edits using the exact same reducer as the DingCard editor. Returns per-action changes[] booleans and reasons[] explaining any rejected action. Updates documentId in place (incrementing version) and embeds local image paths automatically. Supports node/insert-children, node/update-content, node/update-style, node/update-geometry, slide/*, document/find-replace, and document/restyle. Full action reference: get_guide("actions"). ${DOCUMENT_GUIDE_POINTER}.`,
+    `Apply a batch of FreeformAction edits using the exact same reducer as the Facet editor. Returns per-action changes[] booleans and reasons[] explaining any rejected action. Updates documentId in place (incrementing version) and embeds local image paths automatically. Supports node/insert-children, node/update-content, node/update-style, node/update-geometry, slide/*, document/find-replace, and document/restyle. Full action reference: get_guide("actions"). ${DOCUMENT_GUIDE_POINTER}.`,
     {
       ...documentInput,
       actions: z.array(z.unknown()).describe('Array of FreeformAction objects'),
@@ -552,7 +552,7 @@ export function createDingcardServer(): McpServer {
     {
       ...documentInput,
       outputDir: z.string().describe('Output directory (created if missing)'),
-      baseName: z.string().optional().describe('Output filename prefix (default "dingcard")'),
+      baseName: z.string().optional().describe('Output filename prefix (default "facet")'),
       slideIds: z.array(z.string()).optional().describe('Render only these slide ids (in document order)'),
       format: z.enum(['png', 'jpeg', 'pdf']).optional().describe('Output format: png (default), jpeg, or pdf'),
       scale: z.union([z.literal(1), z.literal(2)]).optional().describe('Pixel scale: 1 (default) or 2'),
@@ -570,7 +570,7 @@ export function createDingcardServer(): McpServer {
 
   server.tool(
     'get_document',
-    'Retrieve the full JSON of a stored freeform document. Pass path to write it as a .json file (creating parent directories) that can be dragged into DingCard "My projects" or passed back via documentPath; omit path to return the JSON inline.',
+    'Retrieve the full JSON of a stored freeform document. Pass path to write it as a .json file (creating parent directories) that can be dragged into Facet "My projects" or passed back via documentPath; omit path to return the JSON inline.',
     {
       ...documentInput,
       path: z.string().optional().describe('Write document JSON to this file path instead of returning it inline'),
@@ -586,11 +586,11 @@ export function createDingcardServer(): McpServer {
 
   server.tool(
     'open_in_editor',
-    'Hand off a freeform document to the DingCard web editor so a human can fine-tune it visually. Serves the document on a loopback URL and opens the editor import link (saving a local project, no login required). Defaults to the bundled local editor on port 5390 (override with DINGCARD_APP_URL or appUrl). Set open: false to return the URL without launching a browser.',
+    'Hand off a freeform document to the Facet web editor so a human can fine-tune it visually. Serves the document on a loopback URL and opens the editor import link (saving a local project, no login required). Defaults to the bundled local editor on port 5390 (override with FACET_APP_URL or appUrl). Set open: false to return the URL without launching a browser.',
     {
       ...documentInput,
       title: z.string().optional().describe('Project title in the editor'),
-      appUrl: z.string().optional().describe('Target DingCard editor URL (e.g. http://127.0.0.1:5173)'),
+      appUrl: z.string().optional().describe('Target Facet editor URL (e.g. http://127.0.0.1:5173)'),
       open: z.boolean().optional().describe('Open in the default browser (default true)'),
     },
     async ({ title, appUrl, open, ...input }) => {
@@ -612,12 +612,12 @@ export function createDingcardServer(): McpServer {
 
   const SHARE_SERVER_UNCONFIGURED = {
     ok: false as const,
-    error: 'Server not configured: set DINGCARD_SERVER_URL (e.g. https://cards.example.com) and DINGCARD_SERVER_TOKEN (or DINGCARD_SERVER_USERNAME / DINGCARD_SERVER_PASSWORD), then restart dingcard-mcp.',
+    error: 'Server not configured: set FACET_SERVER_URL (e.g. https://cards.example.com) and FACET_SERVER_TOKEN (or FACET_SERVER_USERNAME / FACET_SERVER_PASSWORD), then restart facet-mcp.',
   }
 
   server.tool(
     'share_document',
-    `Render a freeform v${FREEFORM_DOCUMENT_VERSION} document or Markdown card envelope, upload its pages to a deployed DingCard server, and return a public share URL plus QR code so anyone can view and long-press save on a phone without logging in. Also supports action: "list" and "revoke". Requires DINGCARD_SERVER_URL plus token or account env vars.`,
+    `Render a freeform v${FREEFORM_DOCUMENT_VERSION} document or Markdown card envelope, upload its pages to a deployed Facet server, and return a public share URL plus QR code so anyone can view and long-press save on a phone without logging in. Also supports action: "list" and "revoke". Requires FACET_SERVER_URL plus token or account env vars.`,
     {
       action: z.enum(['share', 'list', 'revoke']).optional().describe('share (default), list existing shares, or revoke by id'),
       id: z.string().optional().describe('revoke: share id from action="list"'),
@@ -650,7 +650,7 @@ export function createDingcardServer(): McpServer {
       // The pages only need to exist until they are uploaded.
       let tempDir: string | null = null
       try {
-        tempDir = await mkdtemp(path.join(tmpdir(), 'dingcard-share-'))
+        tempDir = await mkdtemp(path.join(tmpdir(), 'facet-share-'))
         // A Markdown card envelope (no slides, a source and a platform) goes
         // down the Markdown pipeline; everything else is a freeform document.
         const isMarkdown = typeof (resolved.value as { slides?: unknown })?.slides === 'undefined'
@@ -672,7 +672,7 @@ export function createDingcardServer(): McpServer {
           urls.push(await client.uploadImage(bytes, `page-${String(index + 1).padStart(2, '0')}.png`))
         }
         if (urls.length === 0) throw new Error('Render produced no pages to share')
-        const share = await client.createShare(title ?? 'DingCard Share', urls, expiresInHours)
+        const share = await client.createShare(title ?? 'Facet Share', urls, expiresInHours)
         const value = {
           ok: true as const,
           share: { id: share.id, url: share.url, expiresAt: share.expiresAt, imageCount: share.imageCount },
@@ -792,7 +792,7 @@ export function createDingcardServer(): McpServer {
 
   server.tool(
     'server_projects',
-    'List, open, or save projects stored on a deployed DingCard server so AI and humans can collaborate on the same account. list returns project ids/titles/modes (optional query filter); open loads a freeform project into documentId (or returns markdownDocument for Markdown projects); save writes a freeform document as a new project or overwrites projectId. Requires DINGCARD_SERVER_URL plus token (drafts scope) or account env vars.',
+    'List, open, or save projects stored on a deployed Facet server so AI and humans can collaborate on the same account. list returns project ids/titles/modes (optional query filter); open loads a freeform project into documentId (or returns markdownDocument for Markdown projects); save writes a freeform document as a new project or overwrites projectId. Requires FACET_SERVER_URL plus token (drafts scope) or account env vars.',
     {
       action: z.enum(['list', 'open', 'save']).describe('Operation to perform'),
       query: z.string().optional().describe('list: case-insensitive title filter'),
@@ -814,7 +814,7 @@ export function createDingcardServer(): McpServer {
 
   server.tool(
     'search_images',
-    'Search commercial-safe stock photos for posters, slides, and backgrounds. Uses the deployed server stock proxy (Pixabay / Unsplash / Pexels / Openverse) when DINGCARD_SERVER_URL is configured (then call import_stock_image to persist), or queries Openverse CC0 directly with no key needed (URLs usable as-is). Accepts Chinese or English queries.',
+    'Search commercial-safe stock photos for posters, slides, and backgrounds. Uses the deployed server stock proxy (Pixabay / Unsplash / Pexels / Openverse) when FACET_SERVER_URL is configured (then call import_stock_image to persist), or queries Openverse CC0 directly with no key needed (URLs usable as-is). Accepts Chinese or English queries.',
     {
       query: z.string().min(1).describe('Search keywords in English or Chinese'),
       page: z.number().int().min(1).max(50).optional().describe('Page number (default 1, ~12 results/page)'),
@@ -828,7 +828,7 @@ export function createDingcardServer(): McpServer {
 
   server.tool(
     'import_stock_image',
-    'Persist a stock photo returned by search_images into your deployed DingCard server\'s image library, returning a stable full-resolution URL for poster image fields or image nodes. Requires DINGCARD_SERVER_URL (without a server, use Openverse URLs from search_images directly).',
+    'Persist a stock photo returned by search_images into your deployed Facet server\'s image library, returning a stable full-resolution URL for poster image fields or image nodes. Requires FACET_SERVER_URL (without a server, use Openverse URLs from search_images directly).',
     {
       source: z.string().describe('Stock provider id from search_images (e.g. pixabay, openverse)'),
       id: z.string().describe('Photo id from search_images'),
@@ -844,7 +844,7 @@ export function createDingcardServer(): McpServer {
     {
       document: z.unknown().describe('Markdown envelope: { source, platformId, themeId, fontFamily, radius, profile, images? }'),
       outputDir: z.string().describe('Output directory (created if missing)'),
-      baseName: z.string().optional().describe('Output filename prefix (default "dingcard")'),
+      baseName: z.string().optional().describe('Output filename prefix (default "facet")'),
       previews: z.boolean().optional().describe('Attach JPEG thumbnails inline (default true)'),
     },
     async ({ document, outputDir, baseName, previews }) =>
@@ -858,19 +858,19 @@ export function createDingcardServer(): McpServer {
 
   server.registerResource(
     'freeform-schema',
-    'dingcard://schema/freeform',
+    'facet://schema/freeform',
     { description: `Freeform v${FREEFORM_DOCUMENT_VERSION} document model and strict validation schema` },
     textResource(DOCUMENT_SCHEMA_HINT),
   )
   server.registerResource(
     'actions-schema',
-    'dingcard://schema/actions',
+    'facet://schema/actions',
     { description: 'FreeformAction union reference for apply_actions' },
     textResource(ACTIONS_SCHEMA_HINT),
   )
   server.registerResource(
     'templates',
-    'dingcard://templates',
+    'facet://templates',
     { description: 'Complete built-in template catalogue with capacities and dimensions', mimeType: 'application/json' },
     async (uri: URL) => ({
       contents: [{
@@ -882,7 +882,7 @@ export function createDingcardServer(): McpServer {
   )
   server.registerResource(
     'icons',
-    'dingcard://icons',
+    'facet://icons',
     { description: 'Complete built-in 24×24 icon library with bilingual names and SVG path data', mimeType: 'application/json' },
     async (uri: URL) => ({
       contents: [{
@@ -894,7 +894,7 @@ export function createDingcardServer(): McpServer {
   )
   server.registerResource(
     'decorations',
-    'dingcard://decorations',
+    'facet://decorations',
     { description: 'Complete built-in decoration library (hand-drawn strokes, stickers, labels)', mimeType: 'application/json' },
     async (uri: URL) => ({
       contents: [{
@@ -906,7 +906,7 @@ export function createDingcardServer(): McpServer {
   )
   server.registerResource(
     'freeform-example',
-    'dingcard://examples/freeform',
+    'facet://examples/freeform',
     { description: `Complete freeform v${FREEFORM_DOCUMENT_VERSION} example document (editorial deck)`, mimeType: 'application/json' },
     async (uri: URL) => ({
       contents: [{
@@ -918,7 +918,7 @@ export function createDingcardServer(): McpServer {
   )
   server.registerResource(
     'markdown-example',
-    'dingcard://examples/markdown',
+    'facet://examples/markdown',
     { description: 'Complete Markdown card envelope example (column look)', mimeType: 'application/json' },
     async (uri: URL) => ({
       contents: [{
@@ -929,13 +929,13 @@ export function createDingcardServer(): McpServer {
     }),
   )
 
-  registerDingcardPrompts(server)
+  registerFacetPrompts(server)
 
   return server
 }
 
 async function main() {
-  const server = createDingcardServer()
+  const server = createFacetServer()
   let shuttingDown = false
   const shutdown = (exitCode?: number) => {
     if (shuttingDown) return
@@ -964,7 +964,7 @@ function runDirectly(): boolean {
 
 if (runDirectly()) {
   main().catch((error) => {
-    console.error('[dingcard-mcp] Failed to start:', error)
+    console.error('[facet-mcp] Failed to start:', error)
     process.exit(1)
   })
 }

@@ -10,7 +10,7 @@ export function templateSystem(template: TemplateDefinition): WorkspaceMode {
   return template.workspace === 'markdown' ? 'markdown-card' : 'freeform-slide'
 }
 
-/** The templates that ship with DingCard for one system (see docs/templates.md). */
+/** The templates that ship with Facet for one system (see docs/templates.md). */
 export function templatesFor(system: WorkspaceMode): readonly TemplateDefinition[] {
   return templatesForWorkspace(templateWorkspace(system))
 }

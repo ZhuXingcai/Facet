@@ -12,7 +12,7 @@ test.beforeEach(async ({ context, page }) => {
 /** The saved project's first text, as stored on this device. */
 async function storedText(page: Page) {
   return page.evaluate(() => {
-    const key = Object.keys(localStorage).find((value) => value.startsWith('slicer.drafts.'))
+    const key = Object.keys(localStorage).find((value) => value.startsWith('facet.drafts.'))
     const drafts = JSON.parse((key && localStorage.getItem(key)) || '[]') as Array<{ document: { slides: Array<{ nodes: Array<Record<string, unknown>> }> } }>
     return drafts[0]?.document.slides[0].nodes.find((node) => node.type === 'text') ?? null
   })

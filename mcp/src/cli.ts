@@ -1,4 +1,4 @@
-// dingcard CLI — lightweight command-line wrapper over DingCard's template
+// facet CLI — lightweight command-line wrapper over Facet's template
 // composer, layout checker, and headless renderer for scripts, CI pipelines,
 // and shell-based AI agents.
 
@@ -29,16 +29,16 @@ const DEFAULT_IO: CliIo = {
   cwd: () => process.cwd(),
 }
 
-const HELP_TEXT = `dingcard v${packageVersion} — DingCard CLI for posters, social cards, slide decks, and Markdown long reads.
+const HELP_TEXT = `facet v${packageVersion} — Facet CLI for posters, social cards, slide decks, and Markdown long reads.
 
 Usage:
-  dingcard templates [--kind deck|poster] [--format <fmt>] [--q <query>] [--id <id>...] [--json]
-  dingcard outline <file.md> --template <id> [--out <dir>] [--save <doc.json>] [render options]
-  dingcard poster --template <id> --title <text> [poster fields] [--out <dir>] [--save <doc.json>] [render options]
-  dingcard html <file.html> [--width 1080] [--height 1440] [--out <dir>] [--save <doc.json>] [render options]
-  dingcard markdown <file.md> [--template <id>] [--platform rednote|weibo|twitter] --out <dir> [--name <base>] [--json]
-  dingcard check <doc.json> [--fix] [--write] [--json]
-  dingcard render <doc.json> --out <dir> [render options]
+  facet templates [--kind deck|poster] [--format <fmt>] [--q <query>] [--id <id>...] [--json]
+  facet outline <file.md> --template <id> [--out <dir>] [--save <doc.json>] [render options]
+  facet poster --template <id> --title <text> [poster fields] [--out <dir>] [--save <doc.json>] [render options]
+  facet html <file.html> [--width 1080] [--height 1440] [--out <dir>] [--save <doc.json>] [render options]
+  facet markdown <file.md> [--template <id>] [--platform rednote|weibo|twitter] --out <dir> [--name <base>] [--json]
+  facet check <doc.json> [--fix] [--write] [--json]
+  facet render <doc.json> --out <dir> [render options]
 
 Poster fields:
   --subtitle <text>  --body <text>  --recipient <text>  --cta <text>
@@ -46,7 +46,7 @@ Poster fields:
 
 Render options:
   --out <dir>        Output directory (PNG by default)
-  --name <base>      Output filename prefix (default "dingcard")
+  --name <base>      Output filename prefix (default "facet")
   --format <fmt>     png (default) | jpeg | pdf
   --scale <1|2>      Pixel scale (default 1)
   --long             Stitch all pages into one tall image (png/jpeg)
@@ -55,10 +55,10 @@ Render options:
   --json             Print machine-readable JSON output
 
 Examples:
-  dingcard templates --kind poster --format xhs
-  dingcard poster --template quote-card-freeform --title "Ship small, ship often" --out ./out
-  dingcard outline ./notes.md --template editorial-freeform --out ./out --format pdf
-  dingcard markdown ./article.md --template column-markdown --platform rednote --out ./out
+  facet templates --kind poster --format xhs
+  facet poster --template quote-card-freeform --title "Ship small, ship often" --out ./out
+  facet outline ./notes.md --template editorial-freeform --out ./out --format pdf
+  facet markdown ./article.md --template column-markdown --platform rednote --out ./out
 `
 
 function parseScale(raw: string | undefined): 1 | 2 {
@@ -492,7 +492,7 @@ export async function runCli(argv: string[], io: CliIo = DEFAULT_IO): Promise<nu
       case 'render':
         return await cmdRender(rest, io)
       default:
-        return printError(io, rest.includes('--json'), `Unknown command "${command}". Run "dingcard --help" for usage.`)
+        return printError(io, rest.includes('--json'), `Unknown command "${command}". Run "facet --help" for usage.`)
     }
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error)
@@ -516,7 +516,7 @@ if (runDirectly()) {
   runCli(process.argv.slice(2)).then((code) => {
     process.exitCode = code
   }).catch((error) => {
-    console.error('[dingcard] Fatal error:', error)
+    console.error('[facet] Fatal error:', error)
     process.exitCode = 1
   })
 }

@@ -80,8 +80,8 @@ test('each editor top bar carries theme and account state', async ({ page }) => 
 test('malformed account storage falls back to a logged-out app shell', async ({ page }) => {
   await page.goto('/#/edit')
   await page.evaluate(() => {
-    localStorage.setItem('slicer.users.v1', '{}')
-    localStorage.setItem('slicer.session.v1', 'broken-session')
+    localStorage.setItem('facet.users.v1', '{}')
+    localStorage.setItem('facet.session.v1', 'broken-session')
   })
   await page.reload()
 
@@ -674,7 +674,7 @@ test('account changes reset the open project', async ({ page }) => {
   await expect(slideStatus).toHaveText('已保存')
   const userADraftIds = await page.evaluate(() =>
     Object.keys(localStorage)
-      .filter((key) => key.startsWith('slicer.drafts.'))
+      .filter((key) => key.startsWith('facet.drafts.'))
       .flatMap((key) =>
         (JSON.parse(localStorage.getItem(key) ?? '[]') as Array<{ id: string }>).map(
           (draft) => draft.id,
@@ -700,7 +700,7 @@ test('account changes reset the open project', async ({ page }) => {
 
   const draftStores = await page.evaluate(() =>
     Object.keys(localStorage)
-      .filter((key) => key.startsWith('slicer.drafts.'))
+      .filter((key) => key.startsWith('facet.drafts.'))
       .map((key) => ({
         key,
         ids: (JSON.parse(localStorage.getItem(key) ?? '[]') as Array<{ id: string }>).map(

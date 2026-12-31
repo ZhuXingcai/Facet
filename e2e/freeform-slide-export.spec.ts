@@ -208,7 +208,7 @@ test('exports current freeform slide with gradient pixels and without editor ui'
 
 test('exports identical artwork pixels across app themes and preview zooms', async ({ page }) => {
   await page.goto('/#/edit')
-  await page.evaluate(() => localStorage.setItem('slicer.mode.v1', 'light'))
+  await page.evaluate(() => localStorage.setItem('facet.mode.v1', 'light'))
   await page.reload()
   await page.goto('/#/edit/canvas')
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')

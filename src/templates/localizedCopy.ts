@@ -1,4 +1,4 @@
-// Native English sample copy for DingCard's crown-jewel templates when the UI
+// Native English sample copy for Facet's crown-jewel templates when the UI
 // is switched to English. Default Chinese creation (`lang === 'zh'` or omitted)
 // stays untouched so MCP slot replacement and Chinese previews never drift.
 
@@ -173,7 +173,7 @@ export const ENGLISH_TEMPLATE_COPY: Partial<Record<FreeformTemplateSeriesId, rea
         信息二: 'Riverside Museum · Hall 1',
         标签三: { text: 'PASS', fontSize: 26 },
         信息三: 'Ticketed entry, includes one coffee',
-        品牌: 'Hosted by DingCard Books',
+        品牌: 'Hosted by Facet Books',
       },
     },
   ],
@@ -234,7 +234,7 @@ export const ENGLISH_TEMPLATE_COPY: Partial<Record<FreeformTemplateSeriesId, rea
         信息二: 'Riverside Park South Gate',
         标签三: 'ENTRY',
         信息三: 'Open until October 31',
-        品牌: 'CITY ATHLETICS · DINGCARD RUN CLUB',
+        品牌: 'CITY ATHLETICS · FACET RUN CLUB',
       },
     },
   ],
@@ -272,9 +272,9 @@ export const ENGLISH_TEMPLATE_COPY: Partial<Record<FreeformTemplateSeriesId, rea
     {
       slideName: 'Countdown',
       nodes: {
-        品牌: 'DINGCARD',
+        品牌: 'FACET',
         副标题: 'LAUNCHING IN',
-        标题: { text: 'DingCard 3.0 Release', fontSize: 54 },
+        标题: { text: 'Facet 3.0 Release', fontSize: 54 },
         信息一: 'Nov 18 · 20:00 Livestream',
       },
     },
@@ -321,8 +321,8 @@ export const ENGLISH_TEMPLATE_COPY: Partial<Record<FreeformTemplateSeriesId, rea
         条件三: '4 days/wk · 3+ months',
         职位三: 'Design Intern',
         正文: 'Flexible hours · Async-first · Annual team offsite',
-        按钮文字: 'Send resume to hr@dingcard.app',
-        品牌: 'DINGCARD STUDIO',
+        按钮文字: 'Send resume to hr@facet.app',
+        品牌: 'FACET STUDIO',
       },
     },
   ],
@@ -335,7 +335,7 @@ export const ENGLISH_TEMPLATE_COPY: Partial<Record<FreeformTemplateSeriesId, rea
         正文: { text: 'Craft · Coffee · Books · Vinyl', fontSize: 34 },
         信息一: 'Oct 24 – 25 · From 10:00',
         信息二: 'Southside Courtyard · Central Lawn',
-        品牌: 'DINGCARD WEEKEND MARKET',
+        品牌: 'FACET WEEKEND MARKET',
       },
     },
   ],
@@ -361,7 +361,7 @@ export const ENGLISH_TEMPLATE_COPY: Partial<Record<FreeformTemplateSeriesId, rea
         标签一: 'DATE',
         标签二: 'VENUE',
         信息二: 'Grand Ballroom · Riverside Hotel',
-        品牌: 'DINGCARD · ALL HANDS 2026',
+        品牌: 'FACET · ALL HANDS 2026',
       },
     },
   ],
@@ -392,7 +392,7 @@ export const ENGLISH_TEMPLATE_COPY: Partial<Record<FreeformTemplateSeriesId, rea
       nodes: {
         主标题: { text: 'Lead With\nThe Point', fontSize: 126 },
         导语: 'Give your verdict on page one.\nUnpack the reasoning after.',
-        署名: 'DINGCARD EDITORIAL',
+        署名: 'FACET EDITORIAL',
         页脚主题: 'Verdict first, details second',
       },
     },

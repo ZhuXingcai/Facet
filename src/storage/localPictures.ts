@@ -247,7 +247,7 @@ function defaultPictureBackend(): PictureBackend | null {
   return typeof indexedDB === 'undefined' ? null : createIndexedDbPictureBackend()
 }
 
-export function createIndexedDbPictureBackend(name = 'dingcard.pictures'): PictureBackend {
+export function createIndexedDbPictureBackend(name = 'facet.pictures'): PictureBackend {
   let opening: Promise<IDBDatabase> | null = null
 
   function open(): Promise<IDBDatabase> {

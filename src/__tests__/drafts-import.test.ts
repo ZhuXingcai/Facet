@@ -45,8 +45,8 @@ const validMarkdownDocument = {
   themeId: 'light',
   fontFamily: "'Noto Sans SC', sans-serif",
   profile: {
-    nickname: '叮卡',
-    handle: 'dingcard',
+    nickname: '琢面',
+    handle: 'facet',
     location: '',
     avatarColor: '#f97316',
     avatarImage: null,

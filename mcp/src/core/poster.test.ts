@@ -17,10 +17,10 @@ import { posterTemplateIds } from './templates'
 const TALK = {
   title: '设计系统的第二年',
   subtitle: '从组件库到团队协作的一次复盘',
-  details: ['时间：11 月 2 日 周日 15:00', '地点：叮卡办公室 7 层', '线上同步直播'],
+  details: ['时间：11 月 2 日 周日 15:00', '地点：琢面办公室 7 层', '线上同步直播'],
   cta: '报名参加',
   tag: '内部分享',
-  brand: '叮卡设计组',
+  brand: '琢面设计组',
 }
 
 function compose(templateId: string, content: unknown) {
@@ -44,7 +44,7 @@ describe('composePoster', () => {
     expect(named(result, '标签三')).toBeUndefined()
     expect(text('信息三')).toBe('线上同步直播')
     expect(text('按钮文字')).toBe('报名参加')
-    expect(text('主办')).toBe('叮卡设计组')
+    expect(text('主办')).toBe('琢面设计组')
   })
 
   test('a time keeps its colon: the label ends at the colon after it', () => {
@@ -269,7 +269,7 @@ describe('composePoster', () => {
   })
 
   test('moves a short invitation to the middle of its frame, and makes a short receipt for a short price list', () => {
-    const full = compose('invitation-freeform', { title: '年度设计之夜', subtitle: '诚邀您参加', details: ['时间：12 月 20 日', '地点：外滩源', '着装：深色正装'], cta: '敬请回复', brand: '叮卡团队' })
+    const full = compose('invitation-freeform', { title: '年度设计之夜', subtitle: '诚邀您参加', details: ['时间：12 月 20 日', '地点：外滩源', '着装：深色正装'], cta: '敬请回复', brand: '琢面团队' })
     const short = compose('invitation-freeform', { title: '乔迁小聚', details: ['时间：11 月 16 日 12:00'] })
     // With less on it, the column comes down into the middle of the frame, its masthead
     // with it as one piece; a full one keeps the masthead where the template draws it.
@@ -373,7 +373,7 @@ describe('composePoster', () => {
     expect(samples.has('立即领券')).toBe(false)
     expect(samples.has('诚邀您参加')).toBe(false)
     // Another shop's name still is.
-    expect(samples.get('DINGCARD COFFEE')).toEqual(new Set(['品牌']))
+    expect(samples.get('FACET COFFEE')).toEqual(new Set(['品牌']))
   })
 
   test('closes up a menu, a growth timeline and a book list with one line, and keeps a longer list spread', () => {
@@ -413,7 +413,7 @@ describe('composePoster', () => {
   })
 
   test('puts the name on a certificate, and leaves its line blank to write one on when there is none', () => {
-    const named_ = compose('certificate-freeform', { title: '荣誉证书', recipient: '王小明', body: '在本学期表现优异，特发此证。', brand: '叮卡小学', details: ['二〇二六年七月'] })
+    const named_ = compose('certificate-freeform', { title: '荣誉证书', recipient: '王小明', body: '在本学期表现优异，特发此证。', brand: '琢面小学', details: ['二〇二六年七月'] })
     expect((named(named_, '获得者') as FreeformTextElement).text).toBe('王小明')
     expect(named(named_, '姓名线')).toBeDefined()
     expect(named(named_, '信息二')).toBeUndefined()
@@ -517,7 +517,7 @@ describe('composePoster', () => {
       subtitle: '五个节点，把一年的变化串起来',
       tag: '2026',
       body: '明年，把画画捡回来',
-      brand: '@叮卡成长记录',
+      brand: '@琢面成长记录',
       details: ['3 月：注册账号，发出第一篇笔记', '6 月：接到第一单商单合作', '9 月：粉丝破万，开始做系列内容'],
     })
     const text = (name: string) => (named(result, name) as FreeformTextElement | undefined)?.text

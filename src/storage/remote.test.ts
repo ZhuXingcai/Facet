@@ -5,7 +5,7 @@ import { normalizeFreeformDocument } from '../freeform/sceneDocument'
 import type { FreeformDocument } from '../freeform/types'
 
 const API_BASE = 'https://api.example'
-const TOKEN_KEY = 'slicer.token.v1'
+const TOKEN_KEY = 'facet.token.v1'
 const INLINE_IMAGE = 'data:image/png;base64,aGlzdG9yaWNhbA=='
 
 type FetchCall = [input: string | URL | Request, init?: RequestInit]

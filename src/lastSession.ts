@@ -1,12 +1,12 @@
 // 上次会话记忆：刷新后恢复上一次使用的工作区与最近打开的草稿。
 //
-// 记录按账号隔离（`slicer.last-session.<uid>`），与草稿存储同一套
+// 记录按账号隔离（`facet.last-session.<uid>`），与草稿存储同一套
 // localStorage 约定：读取容忍损坏数据（回退默认值），写入在存储被禁用
 // 或写满时静默放弃——恢复功能自动降级，绝不影响编辑本身。
 
 import type { WorkspaceMode } from './workspaces/types'
 
-const KEY_PREFIX = 'slicer.last-session.'
+const KEY_PREFIX = 'facet.last-session.'
 
 const DEFAULT_SESSION: LastSession = {
   mode: 'markdown-card',

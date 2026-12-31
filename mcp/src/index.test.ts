@@ -11,7 +11,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js'
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
-import { createDingcardServer } from './index'
+import { createFacetServer } from './index'
 import { instantiateTemplate } from './core/templates'
 
 function parseContent(result: { content: Array<{ type: string; text?: string }> }): unknown {
@@ -28,14 +28,14 @@ async function call<T = Record<string, unknown>>(client: Client, name: string, a
 }
 
 async function connect(): Promise<Client> {
-  const server: McpServer = createDingcardServer()
-  const client = new Client({ name: 'dingcard-mcp-test', version: '0.0.0' })
+  const server: McpServer = createFacetServer()
+  const client = new Client({ name: 'facet-mcp-test', version: '0.0.0' })
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair()
   await Promise.all([server.connect(serverTransport), client.connect(clientTransport)])
   return client
 }
 
-describe('dingcard-mcp tool layer', () => {
+describe('facet-mcp tool layer', () => {
   test('exposes the twenty-two tools', async () => {
     const client = await connect()
     const listing = await client.listTools()
@@ -73,40 +73,40 @@ describe('dingcard-mcp tool layer', () => {
   test('names its package version in the handshake', async () => {
     const client = await connect()
     const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as { version: string }
-    expect(client.getServerVersion()).toMatchObject({ name: 'dingcard-mcp', version: manifest.version })
+    expect(client.getServerVersion()).toMatchObject({ name: 'facet-mcp', version: manifest.version })
     await client.close()
   })
 
   test('server tools explain the missing server configuration', async () => {
-    const saved = process.env.DINGCARD_SERVER_URL
-    delete process.env.DINGCARD_SERVER_URL
+    const saved = process.env.FACET_SERVER_URL
+    delete process.env.FACET_SERVER_URL
     const client = await connect()
     try {
       const share = await call(client, 'share_document', {})
       expect(share).toMatchObject({ ok: false })
-      expect(share.error).toContain('DINGCARD_SERVER_URL')
+      expect(share.error).toContain('FACET_SERVER_URL')
 
       const list = await call(client, 'share_document', { action: 'list' })
       expect(list).toMatchObject({ ok: false })
-      expect(list.error).toContain('DINGCARD_SERVER_URL')
+      expect(list.error).toContain('FACET_SERVER_URL')
 
       const revoked = await call(client, 'share_document', { action: 'revoke', id: 'missing' })
       expect(revoked).toMatchObject({ ok: false })
-      expect(revoked.error).toContain('DINGCARD_SERVER_URL')
+      expect(revoked.error).toContain('FACET_SERVER_URL')
 
       const projects = await call(client, 'server_projects', { action: 'list' })
       expect(projects).toMatchObject({ ok: false })
-      expect(projects.error).toContain('DINGCARD_SERVER_URL')
+      expect(projects.error).toContain('FACET_SERVER_URL')
 
       const opened = await call(client, 'server_projects', { action: 'open', id: 'missing' })
       expect(opened).toMatchObject({ ok: false })
-      expect(opened.error).toContain('DINGCARD_SERVER_URL')
+      expect(opened.error).toContain('FACET_SERVER_URL')
 
       const saved = await call(client, 'server_projects', { action: 'save' })
       expect(saved).toMatchObject({ ok: false })
-      expect(saved.error).toContain('DINGCARD_SERVER_URL')
+      expect(saved.error).toContain('FACET_SERVER_URL')
     } finally {
-      if (saved !== undefined) process.env.DINGCARD_SERVER_URL = saved
+      if (saved !== undefined) process.env.FACET_SERVER_URL = saved
       await client.close()
     }
   })
@@ -153,10 +153,10 @@ describe('dingcard-mcp tool layer', () => {
     }) as typeof fetch
 
     const savedEnv: Record<string, string | undefined> = {}
-    savedEnv.DINGCARD_SERVER_URL = process.env.DINGCARD_SERVER_URL
-    savedEnv.DINGCARD_SERVER_TOKEN = process.env.DINGCARD_SERVER_TOKEN
-    process.env.DINGCARD_SERVER_URL = 'https://cards.example.com'
-    process.env.DINGCARD_SERVER_TOKEN = 'dc_test-token'
+    savedEnv.FACET_SERVER_URL = process.env.FACET_SERVER_URL
+    savedEnv.FACET_SERVER_TOKEN = process.env.FACET_SERVER_TOKEN
+    process.env.FACET_SERVER_URL = 'https://cards.example.com'
+    process.env.FACET_SERVER_TOKEN = 'dc_test-token'
     const client = await connect()
     try {
       const list = await call<{ ok: boolean; projects: Array<{ id: string; title: string; mode: string; updatedAt: number }> }>(
@@ -293,7 +293,7 @@ describe('dingcard-mcp tool layer', () => {
       client, 'get_document', { documentId: created.documentId },
     )
     expect(fetched.document.slides[0].nodes.find((node) => node.id === titleNode!.id)?.text).toBe('AI 改写的标题')
-    const file = path.join(mkdtempSync(path.join(tmpdir(), 'dingcard-doc-')), 'deck', 'cards.json')
+    const file = path.join(mkdtempSync(path.join(tmpdir(), 'facet-doc-')), 'deck', 'cards.json')
     const written = await call<{ ok: boolean; path: string; bytes: number }>(client, 'get_document', { documentId: created.documentId, path: file })
     expect(written).toMatchObject({ ok: true, path: file })
     expect(JSON.parse(readFileSync(file, 'utf8'))).toEqual(fetched.document)
@@ -321,7 +321,7 @@ describe('dingcard-mcp tool layer', () => {
 
   test('reads pictures given as file paths into the document', async () => {
     const client = await connect()
-    const folder = mkdtempSync(path.join(tmpdir(), 'dingcard-pictures-'))
+    const folder = mkdtempSync(path.join(tmpdir(), 'facet-pictures-'))
     const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64')
     writeFileSync(path.join(folder, 'dot.png'), png)
     const created = await call<{ documentId: string; slides: Array<{ id: string }> }>(client, 'create_document_from_template', { templateId: 'editorial-freeform' })
@@ -488,13 +488,13 @@ describe('dingcard-mcp tool layer', () => {
     const listing = await client.listResources()
     const uris = listing.resources.map((resource) => resource.uri).sort()
     expect(uris).toEqual([
-      'dingcard://decorations',
-      'dingcard://examples/freeform',
-      'dingcard://examples/markdown',
-      'dingcard://icons',
-      'dingcard://schema/actions',
-      'dingcard://schema/freeform',
-      'dingcard://templates',
+      'facet://decorations',
+      'facet://examples/freeform',
+      'facet://examples/markdown',
+      'facet://icons',
+      'facet://schema/actions',
+      'facet://schema/freeform',
+      'facet://templates',
     ])
     for (const resource of listing.resources) {
       expect(resource.description?.length ?? 0).toBeGreaterThan(4)
@@ -510,19 +510,19 @@ describe('dingcard-mcp tool layer', () => {
       return content.text
     }
 
-    const templates = JSON.parse(await readText('dingcard://templates')) as {
+    const templates = JSON.parse(await readText('facet://templates')) as {
       templates: Array<{ id: string }>
     }
     expect(templates.templates.map((template) => template.id)).toContain('editorial-freeform')
 
-    expect(await readText('dingcard://schema/freeform')).toContain('documentVersion')
-    expect(await readText('dingcard://schema/freeform')).toContain('- path: ')
-    expect(await readText('dingcard://schema/freeform')).toContain('highlight?')
-    expect(await readText('dingcard://schema/freeform')).toContain('paragraphSpacing?')
-    expect(await readText('dingcard://schema/freeform')).toContain('strike?')
-    expect(await readText('dingcard://schema/freeform')).toContain("{ type: 'image', src")
+    expect(await readText('facet://schema/freeform')).toContain('documentVersion')
+    expect(await readText('facet://schema/freeform')).toContain('- path: ')
+    expect(await readText('facet://schema/freeform')).toContain('highlight?')
+    expect(await readText('facet://schema/freeform')).toContain('paragraphSpacing?')
+    expect(await readText('facet://schema/freeform')).toContain('strike?')
+    expect(await readText('facet://schema/freeform')).toContain("{ type: 'image', src")
 
-    const icons = JSON.parse(await readText('dingcard://icons')) as {
+    const icons = JSON.parse(await readText('facet://icons')) as {
       style: { viewBox: { width: number } }
       icons: Array<{ id: string; d: string }>
     }
@@ -530,15 +530,15 @@ describe('dingcard-mcp tool layer', () => {
     expect(icons.icons.length).toBeGreaterThan(90)
     expect(icons.icons.every((icon) => icon.d.startsWith('M'))).toBe(true)
 
-    const decorations = JSON.parse(await readText('dingcard://decorations')) as { decorations: Array<{ id: string }> }
+    const decorations = JSON.parse(await readText('facet://decorations')) as { decorations: Array<{ id: string }> }
     expect(decorations.decorations.map((decoration) => decoration.id)).toContain('circle-scribble')
 
-    const document = JSON.parse(await readText('dingcard://examples/freeform')) as {
+    const document = JSON.parse(await readText('facet://examples/freeform')) as {
       documentVersion: number
     }
     expect(document.documentVersion).toBe(45)
 
-    const envelope = JSON.parse(await readText('dingcard://examples/markdown')) as {
+    const envelope = JSON.parse(await readText('facet://examples/markdown')) as {
       source: string
     }
     expect(envelope.source).toContain('#')
@@ -661,8 +661,8 @@ describe('dingcard-mcp tool layer', () => {
 
   test('open_in_editor hands the document to the editor at a loopback URL', async () => {
     // An editor of the client's own, so the test needs no built frontend; any free port.
-    process.env.DINGCARD_APP_URL = 'http://127.0.0.1:5173'
-    process.env.DINGCARD_APP_PORT = '0'
+    process.env.FACET_APP_URL = 'http://127.0.0.1:5173'
+    process.env.FACET_APP_PORT = '0'
     const client = await connect()
     const created = await call<{ documentId: string }>(client, 'create_document_from_template', { templateId: 'editorial-freeform' })
     const opened = await call<{ ok: boolean; url: string; documentUrl: string; appUrl: string; opened: boolean; documentId: string }>(

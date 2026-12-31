@@ -15,9 +15,9 @@ export interface BrowserLike {
   on(event: 'disconnected', listener: () => void): unknown
 }
 
-/** Idle lifetime before the shared browser closes: DINGCARD_BROWSER_IDLE_MS (ms; 0 disables reuse), else 60 s. */
+/** Idle lifetime before the shared browser closes: FACET_BROWSER_IDLE_MS (ms; 0 disables reuse), else 60 s. */
 export function browserIdleMs(env: NodeJS.ProcessEnv = process.env): number {
-  const raw = env.DINGCARD_BROWSER_IDLE_MS?.trim()
+  const raw = env.FACET_BROWSER_IDLE_MS?.trim()
   if (!raw) return DEFAULT_BROWSER_IDLE_MS
   if (!/^\d+$/.test(raw)) return DEFAULT_BROWSER_IDLE_MS
   const parsed = Number(raw)
@@ -26,7 +26,7 @@ export function browserIdleMs(env: NodeJS.ProcessEnv = process.env): number {
 
 /** Launch settings that require a fresh browser when they change between calls. */
 export function browserConfigKey(env: NodeJS.ProcessEnv = process.env): string {
-  return `${env.DINGCARD_CHROME_PATH?.trim() ?? ''}\0${env.DINGCARD_IMAGE === '1' ? '1' : '0'}`
+  return `${env.FACET_CHROME_PATH?.trim() ?? ''}\0${env.FACET_IMAGE === '1' ? '1' : '0'}`
 }
 
 export interface BrowserPoolOptions {

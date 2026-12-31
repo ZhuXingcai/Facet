@@ -859,7 +859,7 @@ test('number inspector preserves precision when an unchanged field blurs', async
   await expect(x).toHaveValue('495.12')
   await expect(page.getByTestId('editor-save-state')).toHaveText('已保存')
   const storedX = await page.evaluate(() => {
-    const key = Object.keys(localStorage).find((value) => value.startsWith('slicer.drafts.'))
+    const key = Object.keys(localStorage).find((value) => value.startsWith('facet.drafts.'))
     if (!key) throw new Error('draft storage key missing')
     const drafts = JSON.parse(localStorage.getItem(key) ?? '[]')
     const draft = drafts[0]
@@ -1000,7 +1000,7 @@ test('number inspector drops an old draft buffer when the draft identity changes
   const tree = page.getByRole('tree', { name: '图层树' })
 
   await page.evaluate(() => {
-    const key = Object.keys(localStorage).find((value) => value.startsWith('slicer.drafts.'))
+    const key = Object.keys(localStorage).find((value) => value.startsWith('facet.drafts.'))
     if (!key) throw new Error('draft storage key missing')
     const drafts = JSON.parse(localStorage.getItem(key) ?? '[]')
     const source = structuredClone(drafts[0])

@@ -216,7 +216,7 @@ describe('LocalStore pictures', () => {
 
     const saved = await store.drafts.save('guest', { mode: 'freeform-slide', document })
     expect(saved.mode === 'freeform-slide' && saved.document).toEqual(document)
-    const stored = values.get('slicer.drafts.guest') ?? ''
+    const stored = values.get('facet.drafts.guest') ?? ''
     expect(stored.length).toBeLessThan(LIMIT)
     expect(pictureRefsIn(stored)).toHaveLength(3)
     expect(backend.pictures.size).toBe(3)
@@ -242,8 +242,8 @@ describe('LocalStore pictures', () => {
     await vi.waitFor(() => expect(backend.pictures.size).toBe(1))
 
     const saved = await store.drafts.save('guest', { mode: 'freeform-slide', document: freeformDocument({ image: ref, fill: SMALL }) })
-    expect(values.get('slicer.drafts.guest')).toContain(`picture:${pictureKey(big)}`)
-    expect(values.get('slicer.drafts.guest')).not.toContain(big)
+    expect(values.get('facet.drafts.guest')).toContain(`picture:${pictureKey(big)}`)
+    expect(values.get('facet.drafts.guest')).not.toContain(big)
 
     // Past the grace, the picture of the removed project goes.
     for (const key of backend.stamps.keys()) backend.stamps.set(key, 0)

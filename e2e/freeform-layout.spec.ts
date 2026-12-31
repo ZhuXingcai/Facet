@@ -248,8 +248,8 @@ test('nothing runs under the stage: pages sit on the left and zoom alone in the 
 
 test('the settings panel follows the window width and its fields never spill out', async ({ page }) => {
   await page.addInitScript(() => {
-    localStorage.setItem('dingcard.lang.v1', 'en')
-    localStorage.setItem('slicer.freeform.prefs.v1', JSON.stringify({ panelOpen: true }))
+    localStorage.setItem('facet.lang.v1', 'en')
+    localStorage.setItem('facet.freeform.prefs.v1', JSON.stringify({ panelOpen: true }))
   })
   const panel = page.locator('.freeform-right-panel')
   const spill = () => panel.evaluate((node) => {

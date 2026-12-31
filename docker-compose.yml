@@ -1,6 +1,6 @@
 services:
   app:
-    image: ghcr.io/lottshin/dingcard:${DINGCARD_VERSION:-0.63.0}
+    image: ghcr.io/zhuxingcai/facet:${FACET_VERSION:-0.63.0}
     build:
       context: .
       args:
@@ -18,7 +18,7 @@ services:
       UNSPLASH_KEY: ${UNSPLASH_KEY:-}
       PEXELS_KEY: ${PEXELS_KEY:-}
       NODE_ENV: production
-      DINGCARD_IMAGE: "1"
+      FACET_IMAGE: "1"
       HOST: 0.0.0.0
       PORT: "3000"
       DATA_DIR: /data

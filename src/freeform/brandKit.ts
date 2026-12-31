@@ -6,7 +6,7 @@ import { isHexColor } from './paint'
 import { deckColors, deckFonts, FONT_SETS, PALETTES, type RestyleRequest } from './restyle'
 import type { FreeformDocument } from './types'
 
-export const BRAND_KITS_STORAGE_KEY = 'dingcard.brandKits.v1'
+export const BRAND_KITS_STORAGE_KEY = 'facet.brandKits.v1'
 export const MAX_BRAND_KITS = 12
 
 export interface BrandKit {

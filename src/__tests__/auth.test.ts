@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { current } from '../auth'
 
-const USERS_KEY = 'slicer.users.v1'
-const SESSION_KEY = 'slicer.session.v1'
+const USERS_KEY = 'facet.users.v1'
+const SESSION_KEY = 'facet.session.v1'
 
 function stubStorage(values: Record<string, string | null>) {
   vi.stubGlobal('localStorage', {

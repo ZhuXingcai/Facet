@@ -86,8 +86,8 @@ test('the dashboard page is a self-contained noindex form', async (t) => {
   assert.match(response.headers['content-type'], /text\/html/)
   assert.equal(response.headers['x-robots-tag'], 'noindex')
   const body = response.body
-  assert.ok(body.includes('叮卡实例总览'))
-  assert.ok(body.includes('DINGCARD_ADMIN_TOKEN'))
+  assert.ok(body.includes('琢面实例总览'))
+  assert.ok(body.includes('FACET_ADMIN_TOKEN'))
   assert.ok(body.includes('id="admin-form"'))
   assert.ok(body.includes('<meta name="robots" content="noindex">'))
   // The token travels only in the request the page itself makes.
