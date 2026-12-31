@@ -6,6 +6,7 @@
 // refs to IndexedDB (storage/localPictures.ts), which these functions never read.
 
 import { randomId } from './uid'
+import { isMarkdownTexture, type MarkdownTexture } from './freeform/svgTextures'
 import { normalizeFreeformDocument } from './freeform/sceneDocument'
 import type { FreeformDocument } from './freeform/types'
 import { collectImages } from './imageStore'
@@ -22,6 +23,8 @@ export interface MarkdownCardDocument {
   fontFamily: string
   profile: Profile
   radius: number
+  /** Optional pure-vector SVG micro-texture overlay (v0.65). */
+  texture?: MarkdownTexture
   /** ref -> dataURL for every image used in `source`, so drafts survive the
    *  session-scoped image store being cleared. */
   images?: Record<string, string>
@@ -111,6 +114,7 @@ export function isMarkdownDocument(value: unknown): value is MarkdownCardDocumen
     isString(value.fontFamily) &&
     isProfile(value.profile) &&
     isNumber(value.radius) &&
+    (value.texture === undefined || isMarkdownTexture(value.texture)) &&
     isImageMap(value.images)
   )
 }
@@ -123,6 +127,7 @@ function normalizeMarkdownDocument(raw: Record<string, unknown>): MarkdownCardDo
     fontFamily: raw.fontFamily,
     profile: raw.profile,
     radius: isNumber(raw.radius) ? raw.radius : DEFAULT_CARD_RADIUS,
+    ...(isMarkdownTexture(raw.texture) && raw.texture !== 'none' ? { texture: raw.texture } : {}),
     images: raw.images,
   }
   return isMarkdownDocument(document) ? document : null

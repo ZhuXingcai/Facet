@@ -107,7 +107,7 @@ export default async function deckRoutes(fastify, options = {}) {
     const kind = deckKind(document, mode)
     if (kind === null) {
       return reply.code(400).send({
-        error: 'document 必须是自由画布文档 JSON（v1–v20，MCP create_document_* 生成的那种）或 Markdown 卡片信封（Markdown 工作台 / render_markdown 用的那种）；不确定时用 mode 明说',
+        error: 'document 必须是自由画布文档 JSON（v1–v45，MCP create_document_* 生成的那种）或 Markdown 卡片信封（Markdown 工作台 / render_markdown 用的那种）；不确定时用 mode 明说',
       })
     }
     if (kind === 'freeform') {

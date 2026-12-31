@@ -23,6 +23,12 @@ import { Select } from '../../Select'
 import { downloadZip } from '../../exportZip'
 import { buildPdf, pdfPageFor, type PdfPage } from '../../exportPdf'
 import { onWhite } from '../../exportOpaque'
+import {
+  isMarkdownTexture,
+  MARKDOWN_TEXTURES,
+  VECTOR_TEXTURE_LABELS,
+  type MarkdownTexture,
+} from '../../freeform/svgTextures'
 import { deriveMarkdownTitle, type Draft, type MarkdownCardDocument } from '../../drafts'
 import { readLastSession, updateLastSession } from '../../lastSession'
 import { GUEST_OWNER_ID, isGuestOwner, storeFor } from '../../storage'
@@ -132,6 +138,7 @@ export function MarkdownWorkspace({
   const [themeId, setThemeId] = useState(THEMES[0].id)
   const [fontFamily, setFontFamily] = useState(FONTS[0].id)
   const [radius, setRadius] = useState(18)
+  const [texture, setTexture] = useState<MarkdownTexture>('none')
   const [previewScale, setPreviewScale] = useState(1)
   const [profile, setProfile] = useState<Profile>(DEFAULT_PROFILE)
   // The editor (and its CodeMirror chunk) mounts on first activation; once
@@ -191,8 +198,8 @@ export function MarkdownWorkspace({
   const theme = resolveTheme(themeId)
 
   const config: CardConfig = useMemo(
-    () => buildConfig(platform, theme, fontFamily),
-    [platform, theme, fontFamily],
+    () => buildConfig(platform, theme, fontFamily, texture),
+    [platform, theme, fontFamily, texture],
   )
   const runningTitle = useMemo(() => markdownRunningTitle(source), [source])
 
@@ -372,7 +379,7 @@ export function MarkdownWorkspace({
       scheduleSave(GUEST_OWNER_ID, null, {
         mode: 'markdown-card',
         ...(customTitle ? { title: customTitle } : {}),
-        document: { source, platformId, themeId, fontFamily, profile, radius },
+        document: { source, platformId, themeId, fontFamily, profile, radius, ...(texture !== 'none' ? { texture } : {}) },
       }, draftRevisionRef.current)
       releaseSave()
     }
@@ -401,9 +408,9 @@ export function MarkdownWorkspace({
     scheduleSave(ownerId, currentDraftIdRef.current, {
       mode: 'markdown-card',
       ...(customTitle ? { title: customTitle } : {}),
-      document: { source, platformId, themeId, fontFamily, profile, radius },
+      document: { source, platformId, themeId, fontFamily, profile, radius, ...(texture !== 'none' ? { texture } : {}) },
     }, draftRevisionRef.current)
-  }, [customTitle, dirty, fontFamily, ownerId, parkedFor, platformId, profile, radius, scheduleSave, source, themeId])
+  }, [customTitle, dirty, fontFamily, ownerId, parkedFor, platformId, profile, radius, scheduleSave, source, texture, themeId])
 
   useEffect(() => {
     if (active > pages.length - 1) setActive(Math.max(0, pages.length - 1))
@@ -760,6 +767,9 @@ export function MarkdownWorkspace({
       setFontFamily(document.fontFamily)
       setProfile(document.profile)
       setRadius(document.radius)
+      setTexture(isMarkdownTexture(document.texture) ? document.texture : 'none')
+    } else {
+      setTexture('none')
     }
     updateDraftId(project?.id ?? null)
     setSavedAt(project?.updatedAt ?? null)
@@ -825,7 +835,7 @@ export function MarkdownWorkspace({
   const derivedTitle = deriveMarkdownTitle(source)
   const documentTitle = customTitle ?? (derivedTitle === '未命名草稿' ? t('未命名') : derivedTitle)
   /** Identity of the document, so a remembered share follows it and not a reworked deck. */
-  const shareDocumentKey = JSON.stringify({ source, platformId, themeId, fontFamily, radius, profile })
+  const shareDocumentKey = JSON.stringify({ source, platformId, themeId, fontFamily, radius, profile, texture })
   const unsaved = dirty && (ownerId === null || parkedFor !== null || autosave.status === 'error')
   useEffect(() => {
     onMetaChange?.({ title: documentTitle, draftId, unsaved })
@@ -1027,6 +1037,20 @@ export function MarkdownWorkspace({
             title={t('字体')}
             previewFonts
             options={FONTS.map((f) => ({ id: f.id, label: t(f.label) }))}
+          />
+
+          <Select
+            value={texture}
+            onChange={(nextTexture) => {
+              if (!isMarkdownTexture(nextTexture) || nextTexture === texture) return
+              setTexture(nextTexture)
+              markDraftDirty()
+            }}
+            title={t('质感')}
+            options={MARKDOWN_TEXTURES.map((id) => ({
+              id,
+              label: id === 'none' ? t('无质感') : t(VECTOR_TEXTURE_LABELS[id]),
+            }))}
           />
 
           <ToolbarDivider />

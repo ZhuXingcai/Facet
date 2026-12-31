@@ -1,9 +1,11 @@
 import { forwardRef } from 'react'
 import type { SyntheticEvent } from 'react'
+import { markdownTextureOverlayStyle } from './freeform/svgTextures'
 import { MarkdownCardChrome } from './MarkdownCardChrome'
 import type { MarkdownPageRole } from './templates/markdownPresentation'
 import type { CardConfig, Profile } from './theme'
 import './markdownLooks.css'
+import './ui/freeform-v65.css'
 
 interface CardProps {
   html: string
@@ -153,6 +155,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
   ref,
 ) {
   const hasSocialHeader = showHeader && config.header !== 'none'
+  const textureStyle = markdownTextureOverlayStyle(config.texture, config.background)
 
   return (
     <div
@@ -165,6 +168,14 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
       data-page-count={pageCount}
       data-has-social-header={String(hasSocialHeader)}
     >
+      {textureStyle && (
+        <div
+          className="v65-card-texture"
+          data-card-texture={config.texture}
+          aria-hidden="true"
+          style={textureStyle}
+        />
+      )}
       <MarkdownCardChrome
         look={config.look}
         pageRole={pageRole}

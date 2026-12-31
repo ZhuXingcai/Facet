@@ -651,8 +651,8 @@ function MarkdownRenderApp({ markdown }: { markdown: MarkdownCardDocument }) {
   // it, and a new object on every render would lay the article out again
   // after every render — while the export is walking the pages.
   const config = useMemo(
-    () => buildConfig(platform, theme, markdown.fontFamily),
-    [platform, theme, markdown.fontFamily],
+    () => buildConfig(platform, theme, markdown.fontFamily, markdown.texture),
+    [platform, theme, markdown.fontFamily, markdown.texture],
   )
   // Same CSS variable set the workspace mounts around the Card, so the Card
   // renders with identical dimensions, colors, typography, and radius.

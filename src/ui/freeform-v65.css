@@ -232,3 +232,17 @@
   width: 100%;
   gap: 4px;
 }
+
+/* Independent pure-vector SVG texture overlay for Markdown cards (never clobbers --card-bg). */
+.v65-card-texture {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.card > *:not(.v65-card-texture) {
+  position: relative;
+  z-index: 1;
+}

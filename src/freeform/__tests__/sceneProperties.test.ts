@@ -99,7 +99,7 @@ function group(
 
 function documentWith(nodes: FreeformSceneNode[]): FreeformDocument {
   return {
-    documentVersion: 44,
+    documentVersion: 45,
     activeSlideId: 'slide',
     slides: [{
       id: 'slide',

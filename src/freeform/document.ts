@@ -175,7 +175,7 @@ export function createSlide(input: CreateSlideInput = {}): FreeformSlide {
 export function createFreeformDocument(): FreeformDocument {
   const slide = createSlide()
   return {
-    documentVersion: 44,
+    documentVersion: 45,
     activeSlideId: slide.id,
     slides: [slide],
   }

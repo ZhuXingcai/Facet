@@ -4,7 +4,7 @@
 // architectural colonnades, Song-Dynasty ink ridges, and chromatic screen
 // refraction). Zero raster images; every layer stays live in the editor.
 
-import { normalizeFreeformDocumentV44 } from '../freeform/sceneDocument'
+import { normalizeFreeformDocumentV45 } from '../freeform/sceneDocument'
 import type {
   BlendMode,
   ColorPaint,
@@ -203,8 +203,8 @@ function makeSlide(name: string, background: SlideBackground, nodes: FreeformSce
 }
 
 function buildDoc(slide: FreeformSlide): FreeformDocument {
-  return normalizeFreeformDocumentV44({
-    documentVersion: 44,
+  return normalizeFreeformDocumentV45({
+    documentVersion: 45,
     activeSlideId: slide.id,
     slides: [slide],
   })!

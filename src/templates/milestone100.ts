@@ -3,7 +3,7 @@
 // editorial thumbnail, 3-tier Pricing showcase, System Architecture pipeline,
 // and 4:5 App Showcase frame.
 
-import { normalizeFreeformDocumentV44 } from '../freeform/sceneDocument'
+import { normalizeFreeformDocumentV45 } from '../freeform/sceneDocument'
 import type {
   ColorPaint,
   FreeformDocument,
@@ -188,8 +188,8 @@ function makeSlide(name: string, size: { width: number; height: number }, backgr
 }
 
 function buildDoc(slides: FreeformSlide[]): FreeformDocument {
-  return normalizeFreeformDocumentV44({
-    documentVersion: 44,
+  return normalizeFreeformDocumentV45({
+    documentVersion: 45,
     activeSlideId: slides[0].id,
     slides,
   })!

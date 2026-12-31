@@ -1,5 +1,5 @@
 /** The documentVersion a fresh freeform document carries; older versions migrate to it. */
-export const FREEFORM_DOCUMENT_VERSION = 44
+export const FREEFORM_DOCUMENT_VERSION = 45
 
 export interface FreeformDocument {
   documentVersion: typeof FREEFORM_DOCUMENT_VERSION
@@ -54,15 +54,24 @@ export interface ImagePaint {
   framing: ImageFraming
 }
 
-/** A patterned page (v32): a flat base colour with one repeating motif over it. */
+/** A patterned page (v32 legacy CSS motifs + v45 pure-vector SVG micro-textures). */
 export interface PatternPaint {
   type: 'pattern'
   /** The flat colour under the motif. */
   color: string
   /** The colour the motif itself draws in. */
   patternColor: string
-  /** The motif drawn over the base. */
-  pattern: 'dots' | 'grid' | 'lines' | 'checks'
+  /** The motif drawn over the base (legacy v32 CSS or v45 pure-vector SVG texture). */
+  pattern:
+    | 'dots'
+    | 'grid'
+    | 'lines'
+    | 'checks'
+    | 'paper-grain'
+    | 'dot-matrix'
+    | 'fine-grid'
+    | 'notebook'
+    | 'dark-grid'
   /** One repeat of the motif, in px: 8–64. */
   size: number
 }

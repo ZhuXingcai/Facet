@@ -1,4 +1,11 @@
 import type { CSSProperties } from 'react'
+import { adaptivePatternColor } from './restyleShuffle'
+import {
+  isVectorTexturePattern,
+  svgTextureToCssBackground,
+  VECTOR_TEXTURE_LABELS,
+  VECTOR_TEXTURE_PATTERNS,
+} from './svgTextures'
 import type { ColorPaint, GradientStop, PatternPaint, ShapeFill, SlideBackground } from './types'
 
 export const DEFAULT_TEXT_PAINT: ColorPaint = { type: 'solid', color: '#18181b' }
@@ -105,12 +112,25 @@ export function slideBackgroundToCss(background: SlideBackground): string {
   return paintToCssBackground(background)
 }
 
-export const PAGE_PATTERNS = ['dots', 'grid', 'lines', 'checks'] as const
+export const LEGACY_PAGE_PATTERNS = ['dots', 'grid', 'lines', 'checks'] as const
+export type LegacyPagePattern = (typeof LEGACY_PAGE_PATTERNS)[number]
+
+export const PAGE_PATTERNS = [...LEGACY_PAGE_PATTERNS, ...VECTOR_TEXTURE_PATTERNS] as const
 export type PagePattern = (typeof PAGE_PATTERNS)[number]
-export const PAGE_PATTERN_LABELS = { dots: '圆点', grid: '网格', lines: '横线', checks: '方格' } as const
+export const PAGE_PATTERN_LABELS: Record<PagePattern, string> = {
+  dots: '圆点',
+  grid: '网格',
+  lines: '横线',
+  checks: '方格',
+  ...VECTOR_TEXTURE_LABELS,
+}
 export const PAGE_PATTERN_SIZE_MIN = 8
 export const PAGE_PATTERN_SIZE_MAX = 64
 export const PAGE_PATTERN_SIZE_DEFAULT = 20
+
+export function isValidLegacyPagePattern(value: unknown): value is LegacyPagePattern {
+  return typeof value === 'string' && (LEGACY_PAGE_PATTERNS as readonly string[]).includes(value)
+}
 
 export function isValidPagePattern(value: unknown): value is PagePattern {
   return typeof value === 'string' && (PAGE_PATTERNS as readonly string[]).includes(value)
@@ -131,6 +151,9 @@ export const PAGE_PATTERN_SIZE_LABELS = { 12: '小', 20: '中', 32: '大' } as c
  * from the same string.
  */
 export function patternPaintToCssBackground(paint: PatternPaint): string {
+  if (isVectorTexturePattern(paint.pattern)) {
+    return svgTextureToCssBackground(paint.pattern, paint.color, paint.patternColor, paint.size)
+  }
   const size = Math.round(paint.size)
   const motif = paint.patternColor
   const tile = `${size}px ${size}px`
@@ -168,7 +191,9 @@ export function pagePatternFor(background: SlideBackground, pattern: PagePattern
       : paintFallbackColor(background)
   const patternColor = background.type === 'pattern'
     ? background.patternColor
-    : isLightColor(color) ? '#18181b' : '#ffffff'
+    : isVectorTexturePattern(pattern)
+      ? adaptivePatternColor(color)
+      : isLightColor(color) ? '#18181b' : '#ffffff'
   const size = background.type === 'pattern' ? background.size : PAGE_PATTERN_SIZE_DEFAULT
   return { type: 'pattern', color, patternColor, pattern, size }
 }

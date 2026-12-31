@@ -16,6 +16,7 @@ import {
   DEFAULT_SHAPE_PAINT,
   DEFAULT_TEXT_PAINT,
   isHexColor,
+  isValidLegacyPagePattern,
   isValidPagePattern,
   isValidPagePatternSize,
   normalizeColorPaint,
@@ -44,6 +45,7 @@ import type {
   LineEndpointCap,
   LinePoint,
   PathFill,
+  PatternPaint,
   QrErrorCorrectionLevel,
   QrModuleStyle,
   RichTextSpan,
@@ -121,7 +123,7 @@ interface MigratedSlideCandidate {
   slide: Omit<FreeformSlide, 'id'>
 }
 
-type StrictDocumentVersion = 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 32 | 33 | 34 | 35 | 36 | 37 | 38 | 39 | 40 | 41 | 42 | 43 | 44
+type StrictDocumentVersion = 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 32 | 33 | 34 | 35 | 36 | 37 | 38 | 39 | 40 | 41 | 42 | 43 | 44 | 45
 
 const DOCUMENT_KEYS = new Set(['documentVersion', 'slides', 'activeSlideId'])
 const SLIDE_KEYS = new Set(['id', 'name', 'width', 'height', 'background', 'nodes'])
@@ -296,14 +298,17 @@ function cloneStrictSlideBackground(
   ) {
     return { type: 'transparent' }
   }
-  // A patterned page is v32-only; older input versions must reject it.
+  // A patterned page is v32+; pure-vector SVG micro-textures are v45-only.
   if (isRecord(value) && value.type === 'pattern') {
+    const patternOk = inputVersion >= 45
+      ? isValidPagePattern(value.pattern)
+      : isValidLegacyPagePattern(value.pattern)
     if (
       inputVersion < 32
       || !hasExactKeys(value, PATTERN_PAINT_KEYS)
       || !isHexColor(value.color)
       || !isHexColor(value.patternColor)
-      || !isValidPagePattern(value.pattern)
+      || !patternOk
       || !isValidPagePatternSize(value.size)
     ) {
       return null
@@ -312,7 +317,7 @@ function cloneStrictSlideBackground(
       type: 'pattern',
       color: value.color,
       patternColor: value.patternColor,
-      pattern: value.pattern,
+      pattern: value.pattern as PatternPaint['pattern'],
       size: value.size,
     }
   }
@@ -1299,7 +1304,7 @@ function normalizeStrictDocument(
 
   if (!slideIds.has(value.activeSlideId)) return null
   return {
-    documentVersion: 44,
+    documentVersion: 45,
     slides,
     activeSlideId: value.activeSlideId,
   }
@@ -1513,6 +1518,11 @@ export function normalizeFreeformDocumentV43(value: unknown): FreeformDocument |
 /** Strictly validates an already-v44 document (v44 styles table grid lines and text size). */
 export function normalizeFreeformDocumentV44(value: unknown): FreeformDocument | null {
   return normalizeStrictDocument(value, 44)
+}
+
+/** Strictly validates an already-v45 document (v45 adds pure-vector SVG page micro-textures). */
+export function normalizeFreeformDocumentV45(value: unknown): FreeformDocument | null {
+  return normalizeStrictDocument(value, 45)
 }
 
 function cloneLegacyBackground(value: unknown): SlideBackground {
@@ -1782,6 +1792,7 @@ export function migrateLegacyFreeformDocumentToV9(value: unknown): FreeformDocum
 /** Normalize any supported freeform document version to a fresh current-version object. */
 export function normalizeFreeformDocument(value: unknown): FreeformDocument | null {
   if (!isRecord(value)) return null
+  if (value.documentVersion === 45) return normalizeFreeformDocumentV45(value)
   if (value.documentVersion === 44) return normalizeFreeformDocumentV44(value)
   if (value.documentVersion === 43) return normalizeFreeformDocumentV43(value)
   if (value.documentVersion === 42) return normalizeFreeformDocumentV42(value)
@@ -1874,7 +1885,7 @@ export function mapFreeformDocumentLeaves(
   mapper: SceneLeafMapper,
 ): FreeformDocument {
   return {
-    documentVersion: 44,
+    documentVersion: 45,
     activeSlideId: document.activeSlideId,
     slides: document.slides.map((slide) => ({
       id: slide.id,
@@ -1907,7 +1918,7 @@ export async function mapFreeformDocumentLeavesAsync(
   })))
 
   return {
-    documentVersion: 44,
+    documentVersion: 45,
     activeSlideId: document.activeSlideId,
     slides,
   }

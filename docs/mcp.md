@@ -30,14 +30,14 @@ server_projects（list / open / save：人在编辑器里存的作品载入，�
 | `create_document_from_html` | 把你写的 HTML/CSS 网页转成能逐个修改的自由画布文档：每页一个 `<section>`，色块、文字、图片、SVG 图形读成形状、文字框、图片和图形节点，返回 `documentId`、每页尺寸和 `notes`（转不了、只能近似的地方），默认附缩略图（规则见下文「用网页写法出图」）。 |
 | `create_document_from_outline` | 同上，内容写成 Markdown 大纲（写法见下文）。 |
 | `check_document` | 在与导出相同的页面里排版后，逐页列出读者会注意到的问题（见下文「检查」），每条带图层名、节点路径和改法；`fix: true` 时把放不下的文字改成能放下的字号并返回改好的文档。 |
-| `validate_document` | 严格校验 v44 文档（v1–v43 输入自动迁移；精确键匹配、几何范围、id 唯一性），合法时保存在服务端并返回 `documentId`（`includeDocument: true` 时附上规范化后的文档）。 |
+| `validate_document` | 严格校验 v45 文档（v1–v44 输入自动迁移；精确键匹配、几何范围、id 唯一性），合法时保存在服务端并返回 `documentId`（`includeDocument: true` 时附上规范化后的文档）。 |
 | `inspect_document` | 输出页面摘要与递归节点树（id、name、type、几何、文本摘要；内置图标标出 `icon` id，装饰素材标出 `decoration` id（几部分组成的装饰标在组上），其他图形给出 `d` 开头），以及整套卡片的 `style`：用到的颜色（按面积排序，附占比 `share` 和用在哪：`background`/`fill`/`text`/`line`/`shadow`）、字体（几段文字用、最大字号）和正文字号 `bodySize`，为编辑提供目标。 |
 | `list_assets` | 查内置素材与样式清单，`kind` 选一类：`icons`（97 个线性图标：`query` 搜、`ids` 取，带路径数据 `d`、统一画法 `style` 和可直接插入的完整节点 `example`，见下文「图形与图标」）、`decorations`（48 个装饰素材：手绘线条、贴纸、标签，`query`/`category`/`ids`，见下文「装饰素材」）、`styles`（配色与字体组合，配合 `document/restyle`，见下文「整套换风格」）、`text_styles`（16 套现成花字：`patch` 直接作为 `node/update-style` 的补丁，见下文「花字与文字效果」）、`collages`（6 套拼图版式：`example` 是完整拼图组节点，格子 `fill` 换图片填充；可选 `pageWidth`/`pageHeight`）、`filter_presets`（8 个滤镜预设：`patch` 给 `node/update-style`，传 `null` 清除）。不给 `kind` 返回各类简介。 |
 | `add_decorations` | 把装饰素材放到一页上，一次可以放多个：每项给 `decoration`、`x`、`y`、`width`，可选 `color`、`text`、`rotation`、`below`（垫在某个顶层节点下面）；返回每个的 `nodeId`、`path` 和盒子。 |
 | `apply_actions` | 用与编辑器 UI 完全相同的 `FreeformAction` 归约器应用一串编辑，逐步报告是否生效；按 `documentId` 就地更新（`version` 加一）。 |
 | `get_document` | 取回完整文档 JSON，或用 `path` 写成 `.json` 文件（之后可拖进「我的项目」，或用 `documentPath` 传回来）。 |
 | `open_in_editor` | 在浏览器里的叮卡编辑器打开这份文档，存成一个新项目，人接着手改（见下文「在叮卡里打开」）。 |
-| `render_document` | 无头渲染自由画布 v44 文档，默认输出 `<baseName>-01.png`、`-02.png`… 到指定目录；`format: 'jpeg'` 输出白底 `.jpg`，`format: 'pdf'` 输出一个 `<baseName>.pdf`（每页一张，页面和卡片一样大），`long: true`（png / jpeg）把所有页从上到下拼成一张 `<baseName>-long.png`（太长时自动降低倍率，`files[0].scale` 是实际倍率），`grid: true`（png / jpeg，只用于正方形页面）把每页切成九宫格 `<baseName>-01-1.png` … `-01-9.png`（`files[i].tile` 是 1–9，从左到右、从上到下，按这个顺序发朋友圈拼回一整张），`scale: 2` 输出两倍像素，`quality` 是 JPEG 质量；`slideIds` 只渲染这些页，PDF 和长图也只放这些页。默认附上每页的 JPEG 缩略图（432 px 宽，最多 12 张）作为图片内容返回，模型可以直接看效果；`previews: false` 关掉。 |
+| `render_document` | 无头渲染自由画布 v45 文档，默认输出 `<baseName>-01.png`、`-02.png`… 到指定目录；`format: 'jpeg'` 输出白底 `.jpg`，`format: 'pdf'` 输出一个 `<baseName>.pdf`（每页一张，页面和卡片一样大），`long: true`（png / jpeg）把所有页从上到下拼成一张 `<baseName>-long.png`（太长时自动降低倍率，`files[0].scale` 是实际倍率），`grid: true`（png / jpeg，只用于正方形页面）把每页切成九宫格 `<baseName>-01-1.png` … `-01-9.png`（`files[i].tile` 是 1–9，从左到右、从上到下，按这个顺序发朋友圈拼回一整张），`scale: 2` 输出两倍像素，`quality` 是 JPEG 质量；`slideIds` 只渲染这些页，PDF 和长图也只放这些页。默认附上每页的 JPEG 缩略图（432 px 宽，最多 12 张）作为图片内容返回，模型可以直接看效果；`previews: false` 关掉。 |
 | `render_markdown` | 无头渲染 Markdown 文档信封为一套卡片 PNG：DOM 实测分页（`---` 为手动分页）、平台预设（`rednote`/`weibo`/`twitter`）、主题与个人资料头部、`pixelRatio: 3` 导出；页数由分页结果决定。同样附缩略图。 |
 | `share_document` | 把文档渲染上传到部署的叮卡服务端，生成一个不用登录就能打开的分享链接，并附上二维码图片给用户扫（见下文「分享给人」）；自由画布文档和 Markdown 卡片信封（与 `render_markdown` 的 `document` 相同）都可以。`action` 另选 `list`（列出账号已有的分享，含被打开次数）、`revoke`（按 `id` 撤销：链接立刻打不开）。需要环境变量 `DINGCARD_SERVER_URL` 加 `DINGCARD_SERVER_TOKEN`（API 令牌）或 `DINGCARD_SERVER_USERNAME` / `DINGCARD_SERVER_PASSWORD`。 |
 | `server_projects` | 管部署的叮卡服务端账号里存的作品（见下文「读账号里的作品」），`action` 选操作：`list` 列出作品（id、标题、类型 `markdown-card` / `freeform-slide`、更新时间，`query` 按标题过滤）、`open` 按 `id` 载入（自由画布作品返回 `documentId`，之后 `inspect_document` / `apply_actions` / `render_document` / `share_document` 都能用；Markdown 作品返回 `markdownDocument` 信封，交给 `render_markdown`）、`save` 把文档存回账号（不给 `projectId` 存成新作品，给 `open` 返回的 `projectId` 时覆盖那一份）。需要 `DINGCARD_SERVER_URL` 加 `DINGCARD_SERVER_TOKEN`（带 drafts 权限）或账号环境变量。 |
@@ -199,10 +199,10 @@ npx -y --package=dingcard-mcp dingcard outline ./notes.md --template editorial-f
 
 | URI | 内容 |
 | --- | --- |
-| `dingcard://schema/freeform` | 自由画布当前版本（v44）的文档模型与校验规则说明。 |
+| `dingcard://schema/freeform` | 自由画布当前版本（v45）的文档模型与校验规则说明。 |
 | `dingcard://schema/actions` | `FreeformAction` 动作联合类型说明（`apply_actions` 的入参结构）。 |
 | `dingcard://templates` | 内置模板全集：每个模板的完整信息（与 `list_templates` 用 `ids` 取到的相同）。 |
-| `dingcard://examples/freeform` | 完整自由画布 v44 文档示例（编辑部模板实例）。 |
+| `dingcard://examples/freeform` | 完整自由画布 v45 文档示例（编辑部模板实例）。 |
 | `dingcard://icons` | 内置图标全集：每个图标的 id、中英文名、关键词与 24×24 路径数据 `d`。 |
 | `dingcard://decorations` | 内置装饰素材全集（与 `list_assets` 的 `decorations` 不带筛选时相同）。 |
 | `dingcard://examples/markdown` | 完整 Markdown 文档信封示例（专栏模板实例）。 |
@@ -315,7 +315,7 @@ v20 起 `text` 里的每个换行分出一段：
 
 ## 回到编辑器精修
 
-最省事的是 `open_in_editor`（见上文）。也可以把 `get_document` 写出的 `.json` 文件导入：在工作台「我的项目」点击「导入 JSON」，或把文件拖进页面。自由画布文档（v1–v43，旧版自动迁移为 v44）和 Markdown 文档都会存为项目，并在对应的编辑器里打开；非法文件会给出可读的错误提示。由此形成完整闭环：
+最省事的是 `open_in_editor`（见上文）。也可以把 `get_document` 写出的 `.json` 文件导入：在工作台「我的项目」点击「导入 JSON」，或把文件拖进页面。自由画布文档（v1–v44，旧版自动迁移为 v45）和 Markdown 文档都会存为项目，并在对应的编辑器里打开；非法文件会给出可读的错误提示。由此形成完整闭环：
 
 ```text
 AI 生成文档 → 导入叮卡精修 → 编辑器导出 PNG
@@ -402,7 +402,7 @@ npm run mcp          # 等价于 npm --prefix mcp start，以 stdio 启动服务
 
 ## 当前限制
 
-- `render_document` 仅支持自由画布文档（v44 文档；v1–v43 输入自动迁移）；`render_markdown` 仅支持 Markdown 文档信封。
+- `render_document` 仅支持自由画布文档（v45 文档；v1–v44 输入自动迁移）；`render_markdown` 仅支持 Markdown 文档信封。
 - 自由画布文本节点的可选 `spans` 富文本片段（局部加粗、标色、高亮、下划线、删除线、字号）和段落排版（两端对齐、垂直位置、段间距、列表）在渲染与校验中与编辑器一致支持；编辑器内改动文字时片段会按编辑位置自动保留或收缩。
 - 模板只有仓库里内置的这几套（社区通过 PR 共建，见 docs/templates.md）。需要渲染自己的文档时，把文档直接传给 `render_document` / `render_markdown`。
 - 文档中的图片 `src`（自由画布）可以是浏览器可加载的 URL、data URL 或本机文件路径（自动嵌入）；Markdown 文档的图片通过信封的 `images` 映射（`img:<id>` → data URL）提供，本地文件请先转为 data URL。

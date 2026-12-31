@@ -59,7 +59,7 @@ describe('dingcard CLI', () => {
     const posterResult = JSON.parse(posterIo.stdout.join('\n')) as { ok: boolean; path: string }
     expect(posterResult.ok).toBe(true)
     const savedPoster = JSON.parse(readFileSync(posterDoc, 'utf8')) as { documentVersion: number; slides: unknown[] }
-    expect(savedPoster.documentVersion).toBe(44)
+    expect(savedPoster.documentVersion).toBe(45)
     expect(savedPoster.slides).toHaveLength(1)
 
     const outlinePath = path.join(dir, 'deck.md')

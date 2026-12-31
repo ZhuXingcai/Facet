@@ -597,4 +597,13 @@ export const editor: Record<string, Translation> = {
   '再点切换配色组合': 'Click again to shuffle colours',
   '轮换配色': 'Shuffle palette',
   '套用品牌风格': 'Apply brand style',
+
+  // v0.65 Vector micro-textures
+  '宣纸': 'Rice paper',
+  '细点阵': 'Dot matrix',
+  '细网格': 'Fine grid',
+  '手账线': 'Notebook',
+  '坐标格': 'Coord grid',
+  '质感': 'Texture',
+  '无质感': 'No texture',
 }

@@ -5,7 +5,7 @@
 // registry so every template works identically in the browser editor, MCP tools,
 // layout checks, and headless exports.
 
-import { normalizeFreeformDocumentV44 } from '../freeform/sceneDocument'
+import { normalizeFreeformDocumentV45 } from '../freeform/sceneDocument'
 import type {
   ColorPaint,
   FreeformChartElement,
@@ -225,8 +225,8 @@ function slide(
 }
 
 function documentFromSlides(slides: FreeformSlide[]): FreeformDocument {
-  const normalized = normalizeFreeformDocumentV44({
-    documentVersion: 44,
+  const normalized = normalizeFreeformDocumentV45({
+    documentVersion: 45,
     activeSlideId: slides[0]?.id ?? randomId(),
     slides,
   })

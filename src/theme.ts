@@ -1,4 +1,5 @@
 // Platform presets + visual themes for the cards.
+import type { MarkdownTexture } from './freeform/svgTextures'
 
 export type HeaderKind = 'none' | 'weibo' | 'twitter'
 
@@ -166,9 +167,16 @@ export interface CardConfig {
   fontSize: number
   lineHeight: number
   blockGap: number
+  /** Optional pure-vector SVG micro-texture overlay (v0.65). */
+  texture?: MarkdownTexture
 }
 
-export function buildConfig(platform: Platform, theme: Theme, fontFamily: string): CardConfig {
+export function buildConfig(
+  platform: Platform,
+  theme: Theme,
+  fontFamily: string,
+  texture?: MarkdownTexture,
+): CardConfig {
   return {
     themeId: theme.id,
     look: theme.look ?? null,
@@ -184,6 +192,7 @@ export function buildConfig(platform: Platform, theme: Theme, fontFamily: string
     fontSize: theme.type?.fontSize ?? FONT_SIZE,
     lineHeight: theme.type?.lineHeight ?? LINE_HEIGHT,
     blockGap: theme.type?.blockGap ?? BLOCK_GAP,
+    ...(texture && texture !== 'none' ? { texture } : {}),
   }
 }
 
